@@ -5,8 +5,13 @@ React + Vite, with Motion for animation. Hosted on Netlify.
     npm install
     npm run dev
 
-- Site text: `src/content.js`
+- Site text: `src/content/site.js` (text) and `src/content/menu.json` (menu)
 - Colours and styles: `src/styles.css`
 - Netlify settings: `netlify.toml`
 
 Merging to `main` publishes the site. Pull requests get a free preview link.
+
+## Before launch
+- Replace the cake pictures in `public/cakes` (AI preview images) with Nakshi's photos
+- Add her photo and story, and check the cake descriptions in `site.js`
+- Remove the `noindex` line in `index.html`
