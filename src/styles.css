@@ -48,12 +48,18 @@ h3 { font-size: 1.15rem; }
 
 /* ---------- Hero: 1 --u is half the width of the cake ---------- */
 .hero { --u: max(min(196px, calc((100svh - var(--bar) - 3rem) / 3.3)), 10.2vw); --x: 71%; height: calc(var(--u) * 3.3); overflow: hidden; background: #873952; color: #fff; }
-.hero picture img { position: absolute; left: calc(var(--x) - var(--u) * 7); top: calc(var(--u) * -1.05); width: calc(var(--u) * 10.7); max-width: none; }
+.hero picture img, .pour { position: absolute; left: calc(var(--x) - var(--u) * 7); top: calc(var(--u) * -1.05); width: calc(var(--u) * 10.7); max-width: none; }
 .hero::before { content: ''; position: absolute; z-index: 1; inset: 0 45% 0 0; background: linear-gradient(90deg, rgb(150 58 84 / 0.6) 45%, transparent); }
 .hero .inner { position: relative; z-index: 1; display: grid; align-items: center; height: 100%; }
 .hero h1 { color: #fff; }
 .about-us { max-width: 36ch; margin: 1rem 0 1.6rem; }
 .small { display: flex; align-items: center; gap: 0.6em; margin-bottom: 0.7rem; }
+
+.pour { height: auto; pointer-events: none; transition: opacity 0.7s; }
+.pour.done { opacity: 0; }
+.again { position: absolute; z-index: 2; right: max(1rem, calc((100vw - 1180px) / 2)); bottom: 0.9rem; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 246 244 / 0.16); color: #fff; }
+.again:hover { background: rgb(255 246 244 / 0.3); }
+.again svg { width: 22px; height: 22px; }
 
 /* ---------- Cravings: every category with its picture ---------- */
 .cravings { padding: clamp(2.8rem, 5.5vw, 4.6rem) clamp(1.25rem, 3.4vw, 3.4rem) clamp(3rem, 6vw, 5rem); background: var(--cream); }
@@ -147,9 +153,10 @@ h3 { font-size: 1.15rem; }
   /* headline top left, a smaller cake to the right: a pour can fall from the top edge past the words */
   .hero { --tall: calc(100svh - var(--bar)); --u: clamp(98px, min(32vw, calc((var(--tall) - 172px) / 3)), 200px); --x: min(65%, calc(var(--u) * 2.28)); --front: 92px; height: max(var(--tall), 440px); }
   .hero::before { display: none; }
-  .hero picture img { left: calc(var(--x) - var(--u) * 2.3); top: auto; bottom: calc(var(--front) - var(--u) * 1.807); width: calc(var(--u) * 4.6); }
+  .hero picture img, .pour { left: calc(var(--x) - var(--u) * 2.3); top: auto; bottom: calc(var(--front) - var(--u) * 1.807); width: calc(var(--u) * 4.6); }
   .hero .inner { display: block; padding-top: clamp(1rem, 4.4svh, 2.8rem); }
   .hero h1 { font-size: clamp(2.45rem, min(11.2vw, 7.4svh), 4.6rem); line-height: 1; }
+  .again { inset: 0.7rem 0.7rem auto auto; }
   .small { align-items: baseline; max-width: 12.5rem; text-wrap: balance; margin-bottom: 0.7rem; line-height: 1.4; }
   .about-us { display: none; }
   .hero .button { position: absolute; inset: auto 1.25rem calc((var(--front) - 52px) / 2); min-height: 52px; }

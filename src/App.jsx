@@ -4,8 +4,44 @@ import { cravings, custom, hero, nakshi, promise, wa } from './content/site.js';
 import { Chat, Footer, Header, hello, useGoToHash } from './shared.jsx';
 import { Button, Star, url } from './ui.jsx';
 
-/* The cake stands on a counter in window light. Both pictures come from one scene, measured in --u (half a cake
-   width), so a pour video of the middle part can sit exactly on top of either. Above the cake is kept clear for it. */
+/* The pour. It covers the finished-cake picture with the same scene, plays once, then fades away to leave
+   the picture. If it can't play (data saver, low power mode, reduced motion) the finished cake simply shows. */
+function Pour() {
+  const [kind] = useState(() => (matchMedia('(max-width: 819px)').matches ? 'phone' : 'desk'));
+  const [show, setShow] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData);
+  const [state, setState] = useState('playing');
+  const film = useRef(null);
+  useEffect(() => {
+    const v = film.current;
+    if (!v) return undefined;
+    v.muted = true; // React leaves this off the tag, and phones only autoplay muted films
+    v.play().catch(() => setShow(false));
+    const slow = setTimeout(() => { if (!v.currentTime) setShow(false); }, 7000);
+    // turning the phone changes which picture is underneath, so finish early
+    const wide = matchMedia('(max-width: 819px)');
+    const stop = () => setShow(false);
+    wide.addEventListener('change', stop);
+    return () => { clearTimeout(slow); wide.removeEventListener('change', stop); };
+  }, []);
+  if (!show) return null;
+  const press = () => {
+    const v = film.current;
+    if (state === 'playing') { v.pause(); setState('paused'); } else { v.play(); setState('playing'); }
+  };
+  const label = { playing: 'Pause the pour', paused: 'Carry on', done: 'Pour again' }[state];
+  return (
+    <>
+      <video ref={film} className={`pour ${state}`} src={url(`hero/pour-${kind}.mp4`)} poster={url(`hero/start-${kind}.webp`)} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} onEnded={() => setState('done')} onError={() => setShow(false)} />
+      <button type="button" className="again" onClick={press} aria-label={label} title={label}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {{ playing: <path d="M9 7v10M15 7v10" />, paused: <path d="M9 6.5v11l8.5-5.5z" />, done: <path d="M6 12a6.5 6.5 0 1 0 2.2-4.9M8.500 3.500v4h4" /> }[state]}
+        </svg>
+      </button>
+    </>
+  );
+}
+
+/* The cake stands on a counter in window light. Everything is measured in --u, half the width of the cake. */
 function Hero() {
   return (
     <section className="hero" id="top">
@@ -13,6 +49,7 @@ function Hero() {
         <source media="(max-width: 819px)" srcSet={`${url('hero/room-phone-1100.webp')} 1100w, ${url('hero/room-phone.webp')} 1840w`} sizes="180vw" width="1840" height="3020" />
         <img src={url('hero/room-3300.webp')} srcSet={`${url('hero/room-1800.webp')} 1800w, ${url('hero/room-3300.webp')} 3317w`} sizes="150vw" width="3317" height="1767" alt={hero.alt} fetchPriority="high" />
       </picture>
+      <Pour />
       <div className="inner">
         <div className="hero-text">
           <p className="small"><Star />{hero.small}</p>
