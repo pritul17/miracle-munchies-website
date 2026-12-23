@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import menu from './content/menu.json';
 import { custom, menuText, nakshi, order, orderLink, site, wa } from './content/site.js';
-import { CakeImage, WhatsAppIcon, url } from './ui.jsx';
+import { CakeImage, Title, WhatsAppIcon, url } from './ui.jsx';
 
 export function FullMenu() {
   const [active, setActive] = useState(menu[0].id);
@@ -10,7 +10,7 @@ export function FullMenu() {
   return (
     <section className="menu" id="menu">
       <div className="inner">
-        <h2>{menuText.title}</h2>
+        <Title>{menuText.title}</Title>
         <p className="lead">{menuText.intro}</p>
         <div className="chips" role="group" aria-label="Menu categories">
           {menu.map((g) => (
@@ -45,7 +45,7 @@ export function Custom() {
           <img src={url('cakes/tier-548.webp')} srcSet={`${url('cakes/tier-360.webp')} 360w, ${url('cakes/tier-548.webp')} 548w`} sizes="(min-width: 900px) 380px, 60vw" width="548" height="703" loading="lazy" alt="Two-tier rose pink celebration cake with sugar flowers" />
         </div>
         <div>
-          <h2>{custom.title}</h2>
+          <Title>{custom.title}</Title>
           <p className="lead">{custom.text}</p>
           <div className="chips" role="group" aria-label="Occasion">
             {custom.occasions.map((o) => (
@@ -64,7 +64,7 @@ export function Nakshi() {
     <section className="nakshi" id="nakshi">
       <div className="inner nakshi-grid">
         <div>
-          <h2>{nakshi.title}</h2>
+          <Title>{nakshi.title}</Title>
           <p className="lead">{nakshi.placeholder}</p>
           <p className="todo">{nakshi.todo}</p>
         </div>
@@ -81,10 +81,10 @@ export function Order() {
   const x = useTransform(scrollYProgress, [0.2, 1], ['0%', still ? '0%' : '13%']);
   const y = useTransform(scrollYProgress, [0.2, 1], ['0%', still ? '0%' : '-8%']);
   return (
-    <footer className="order" id="order">
+    <footer className="order grain" id="order">
       <div className="inner order-grid">
         <div>
-          <h2>{order.title}</h2>
+          <Title>{order.title}</Title>
           <ol>{order.steps.map((s) => <li key={s}>{s}</li>)}</ol>
           <a className="button button-light" href={wa("Hi Miracle Munchies! I'd like to order ")} target="_blank" rel="noopener"><WhatsAppIcon />Order on WhatsApp</a>
         </div>

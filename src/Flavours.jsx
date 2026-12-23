@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, m, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { cakes, flavours, orderLink, promise } from './content/site.js';
-import { CakeImage, WhatsAppIcon, url } from './ui.jsx';
+import { CakeImage, Title, WhatsAppIcon, url } from './ui.jsx';
 
 const spring = { type: 'spring', stiffness: 80, damping: 17 };
 // Fixed directions so the crumbs look scattered but are the same every time
@@ -11,9 +11,10 @@ const bits = Array.from({ length: 22 }, (_, i) => {
   return { x: Math.cos(a) * r, y: Math.sin(a) * r, size: 6 + ((i * 5) % 11), turn: (i % 2 ? 1 : -1) * (120 + i * 14) };
 });
 
-export function Flavours() {
+export function Flavours({ paused }) {
   const [[index, dir], setState] = useState([0, 1]);
   const [burst, setBurst] = useState(0);
+  const [touched, setTouched] = useState(false); // stop changing by itself once a visitor chooses
   const cake = cakes[index];
   const still = useReducedMotion();
   const ref = useRef(null);
@@ -21,7 +22,16 @@ export function Flavours() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const rotate = useTransform(scrollYProgress, [0, 1], still ? [0, 0] : [-70, 70]);
 
+  const seen = useInView(ref, { amount: 0.5 });
+  const auto = seen && !touched && !paused && !still;
+  useEffect(() => {
+    if (!auto) return undefined;
+    const id = setTimeout(() => { setState([(index + 1) % cakes.length, 1]); setBurst((b) => b + 1); }, 4200);
+    return () => clearTimeout(id);
+  }, [auto, index]);
+
   const choose = (i) => {
+    setTouched(true);
     const next = (i + cakes.length) % cakes.length;
     if (next === index) return;
     setState([next, i > index ? 1 : -1]);
@@ -29,7 +39,7 @@ export function Flavours() {
   };
 
   return (
-    <section className="flavours" id="flavours" ref={ref} style={{ '--deep': cake.deep, '--dark': cake.dark }}>
+    <section className="flavours grain" id="flavours" ref={ref} style={{ '--deep': cake.deep, '--dark': cake.dark }}>
       <div className="flavours-cake"
         onPointerDown={(e) => { swipe.current = [e.clientX, e.clientY]; }}
         onPointerUp={(e) => {
@@ -64,7 +74,7 @@ export function Flavours() {
       </div>
       <div className="flavours-text">
         <h2 className="quiet">{flavours.title}</h2>
-        <div aria-live="polite">
+        <div aria-live={auto ? 'off' : 'polite'}>
           <p className="flavour-name" key={cake.id}>
             {cake.name.map((word, i) => (
               <span className="line" key={word}>
@@ -95,7 +105,7 @@ export function Promise() {
     <>
       <section className="promise">
         <div className="inner">
-          <h2>{promise.title}</h2>
+          <Title>{promise.title}</Title>
           <dl>{promise.points.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
         </div>
       </section>

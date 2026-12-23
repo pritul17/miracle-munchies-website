@@ -13,15 +13,18 @@ export const wa = (text) =>
 export const orderLink = (item) =>
   wa(`Hi Miracle Munchies! I'd like to order: ${item}.`);
 
-export const making = {
+// The opening film. `from` = the second at which each step starts in the video.
+export const film = {
+  title: ['Addictively', 'delicious'],
+  text: '100% eggless cakes, baked at home in Ahmedabad.',
+  alt: 'Melted chocolate pours over a tall rose cake, a chocolate crown lands on top, and the cake is packed in a Miracle Munchies box',
+  length: 15.79,
   steps: [
-    { title: 'Addictively delicious', text: '100% eggless cakes, baked at home in Ahmedabad.' },
-    { title: 'First, the pour', text: 'Warm dark chocolate over smooth rose cream, left to run wherever it likes.' },
-    { title: 'Then, the crown', text: 'Chocolate shards, raspberries, sugar roses and a little gold. Placed one by one.' },
-    { title: 'Ready', text: 'Every cake is made to order, for one celebration: yours.' },
-    { title: 'Packed for you', text: 'Boxed, sealed and waiting for its big moment.' },
+    { name: 'Pour', from: 0, text: 'Dark chocolate over rose cream' },
+    { name: 'Crown', from: 5.38, text: 'Shards, berries and sugar roses' },
+    { name: 'Ready', from: 7.29, text: 'Made to order, just for you' },
+    { name: 'Pack', from: 9.96, text: 'Boxed and on its way' },
   ],
-  track: ['Poured', 'Crowned', 'Ready', 'Packed'],
 };
 
 export const flavours = {
