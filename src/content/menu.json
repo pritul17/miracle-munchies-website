@@ -1,0 +1,14 @@
+[
+  {"id":"cakes","name":"Cakes","items":["Midnight Velvet","Mocha Maestro","Truffle Tango","Cookies & Dreams","KitKat Concerto","Cocoa Noir","Hazelnut Halo","Choco-Chip Hooray","Nutella Hazelnut","Classic Black Forest","Dark Chocolate Truffle","Vanilla Bliss","Pineapple Infused","Fruit Medley Melody","Strawberry Cake","Biscoff Brilliance","Coconut Cascade","Almond Allegro","Red Velvet Reverie","Vanilla Flavor Based","Saffron Pistachio"]},
+  {"id":"cheesecakes","name":"Cheesecakes","items":["Nutella Nocturne","Chocolate Rhapsody","Cookies & Cream","KitKat Crescendo","Lotus Biscoff","Mango Tango","Ferrero Fusion","Berry Symphony"]},
+  {"id":"brownies","name":"Brownies","items":["Belgian Bliss","Chunky Chocolate","Nutella Nirvana","Biscoff Bonanza","Chocolate Chip","Oreo Overload","KitKat Krunch","Millionaire's Mocha"]},
+  {"id":"jar-cakes","name":"Jar cakes","items":["Red Velvet Romance","Cookies & Cream","Blueberry Bliss","Fruit Fiesta","Mocha Moment","Tiramisu To-Go","Mango Coconut","Biscoff Bonanza","Truffle Treasure","Fudge Fantasy","Vanilla Cloud","Cookie Delight","Oreo Obsession","KitKat Kaleidoscope","Nutella Nirvana"]},
+  {"id":"tea-cakes","name":"Tea cakes","items":["Chip-Chip Hurray","Nutella Nirvana","Biscoff Bliss","Rosy Pistachio Paradise","Nordic Almond Delight","Pineapple Flip","Strawberry Fields Forever","Chocolate Trinity"]},
+  {"id":"cookies","name":"Cookies","items":["Chocolate Chip","Buttercream Cookies","Nutella Surprise","Oatmeal Cranberry","Double Chocolate","Jeera Jubilee","Nankhatai Nostalgia","Rajbhog Royale","Pinacolada Cookies","Fruity Jam","Australian Adventure","Coffeehouse Comfort"]},
+  {"id":"savoury","name":"Savoury crisps","items":["Pepper Parmesan Crisps","Schezwan Spice Discs","Masala Magic Rounds","Peri-Peri Thins"]},
+  {"id":"petite","name":"Petite pleasures","items":["Brownie Bon-Bons","Cupcake Carousel","Mousse Cups of Joy","Fruity Fun Shots","Chocolate Chip Minis","Tart-tastic Treats","Mango Coconut","Biscoff Bonanza"]},
+  {"id":"chocolates","name":"Chocolates","items":["Coco-Date Fusion","Chip-Chip Hooray","Mini Brownie Bites","Nutella Eruption","Biscoff Bliss Bites","Espresso Buttons","Nutty Nirvana Bars","Personalized Name Bars"]},
+  {"id":"breads","name":"Artisan breads","items":["Multigrain Marvel","Ladi Pav Luxury","Garlic Butter Bliss","Herbal Essence Loaf","Cheesy Pizza Poppers","Classic White Cloud","Whole Wheat Warrior","Cheese Chutney Bombs","Fantastic Focaccia","Marvelous Maska Buns"]},
+  {"id":"healthy","name":"Healthy horizons","items":["Jaggery Wheat Cake","Wholesome Oat Cookies","Coconut-Date Boosters","Protein Powerhouse Bites","Ragi Crunch Crackers","Apple Truffle Mousse","Whole Wheat Wonders","Dark Chocolate Delight"]},
+  {"id":"gifting","name":"Corporate gifting","items":["Gourmet Cookie Collection","Artisanal Tea Cake Sampler","Signature Chocolate Box","Granola Goodness","Protein-Packed Bites","Fabulous Florentines","Brownie Bonanza Box"]}
+]

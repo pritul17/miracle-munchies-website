@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/bagel-fat-one/latin-400.css';
+import '@fontsource/caprasimo/latin-400.css';
 import '@fontsource/poppins/latin-400.css';
 import '@fontsource/poppins/latin-700.css';
 import './styles.css';
