@@ -17,9 +17,9 @@ export const orderLink = (item) =>
 // (public/scene), so changing a title here also needs a new film.
 export const film = {
   pages: [
-    { id: 'pour', title: ['Addictively', 'delicious'], text: '100% eggless cakes, baked at home in Ahmedabad.', alt: 'Melted chocolate pours over a tall rose cake on an ivory stand' },
-    { id: 'crown', title: ['Crowned', 'by hand'], text: 'Chocolate shards, raspberries, sugar roses and a little gold.', alt: 'Chocolates, raspberries and sugar roses land on the cake' },
-    { id: 'box', title: ['Packed', 'for you'], text: 'Boxed and ready for your celebration.', alt: 'The cake is packed in a rose Miracle Munchies box with a clear window' },
+    { id: 'pour', title: ['Addictively', 'delicious'], text: '100% eggless cakes, baked at home in Ahmedabad.', alt: 'Four chocolate cake layers bounce together and melted chocolate pours over them' },
+    { id: 'decor', title: ['Crowned', 'by hand'], text: 'Sugar flowers, chocolate curls, fresh berries and a little gold.', alt: 'Sugar flowers, berries, chocolate curls and gold leaf land on the cake' },
+    { id: 'pack', title: ['Packed', 'for you'], text: 'Boxed and ready for your celebration.', alt: 'A rose Miracle Munchies box with a clear window comes down over the cake' },
   ],
 };
 
