@@ -17,15 +17,22 @@ export const hero = {
   small: '100% eggless, baked in Ahmedabad',
   title: ['Addictively', 'Delicious'],
   text: 'Celebration cakes, cheesecakes, brownies and gift boxes, made fresh in Nakshi’s home kitchen.',
-  alt: 'Red velvet cake with ivory cream, glossy dark red sauce, chocolate truffles and sugar flowers, standing in a pool of sauce',
+  alt: 'Red velvet cake with ivory cream, glossy dark red sauce, chocolate truffles and sugar flowers',
 };
 
-export const box = {
-  title: 'Packed with love',
-  text: 'Every cake leaves the kitchen in its own Miracle Munchies box, ready for your celebration.',
-  note: 'Cake and box pictures on this page are computer-made previews. Photos of Nakshi’s own cakes will replace them.',
-  alt: 'Rose Miracle Munchies box with a clear window and the red velvet cake inside',
+// Every name below is on her menu (menu.json). PICTURES: AI previews, replace with her photos before launch.
+export const cravings = {
+  title: 'What are you craving?',
+  text: 'Tap one and tell us which cake you’d like.',
+  items: [
+    { id: 'strawberry', name: 'Something fruity', cakes: 'Strawberry, Pineapple, Fruit Medley', ask: 'a fruity cake' },
+    { id: 'truffle', name: 'All chocolate', cakes: 'Dark Truffle, Cocoa Noir, Mocha Maestro', ask: 'a chocolate cake' },
+    { id: 'pistachio', name: 'A little nutty', cakes: 'Saffron Pistachio, Hazelnut, Almond', ask: 'a nutty cake' },
+    { id: 'biscoff', name: 'Biscuit crunch', cakes: 'Biscoff, KitKat, Cookies & Dreams', ask: 'a biscuit cake' },
+  ],
 };
+
+export const note = 'Cake pictures on this page are computer-made previews. Photos of Nakshi’s own cakes will replace them.';
 
 // Not on the page for now. Kept for the menu page, which is still to be designed (full list in menu.json).
 // DRAFT: Nakshi to check each line. PICTURES: AI preview images, replace with her photos before launch.
@@ -52,8 +59,8 @@ export const menuText = {
 };
 
 export const custom = {
-  title: 'Got a cake in your head?',
-  text: 'Tell us your dream dessert and we’ll make it a reality. What are you celebrating?',
+  title: 'Your dream cake, your design',
+  text: 'Pick the occasion and send us your idea or a photo. We’ll confirm the price and date on WhatsApp.',
   occasions: ['Birthday', 'Wedding', 'Engagement', 'Anniversary', 'Something else'],
 };
 
@@ -62,10 +69,4 @@ export const nakshi = {
   title: 'Baked by Nakshi',
   placeholder: 'Nakshi Shah runs Miracle Munchies from her home kitchen in Ahmedabad.',
   todo: 'Her story, in her own words, goes here.',
-  photo: 'Nakshi’s photo goes here',
-};
-
-export const order = {
-  title: 'Shall we save you a slice?',
-  steps: ['Pick what you’re craving', 'Send it to us on WhatsApp', 'We’ll confirm the price, date and pick-up or delivery'],
 };
