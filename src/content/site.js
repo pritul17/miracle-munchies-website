@@ -23,7 +23,7 @@ export const hero = {
 // Every name below is on her menu (menu.json). PICTURES: AI previews, replace with her photos before launch.
 export const cravings = {
   title: 'What are you craving?',
-  text: 'Tap one and tell us which cake you’d like.',
+  text: 'Tap a cake to ask for it on WhatsApp.',
   items: [
     { id: 'strawberry', name: 'Something fruity', cakes: 'Strawberry, Pineapple, Fruit Medley', ask: 'a fruity cake' },
     { id: 'truffle', name: 'All chocolate', cakes: 'Dark Truffle, Cocoa Noir, Mocha Maestro', ask: 'a chocolate cake' },
@@ -59,8 +59,8 @@ export const menuText = {
 };
 
 export const custom = {
-  title: 'Your dream cake, your design',
-  text: 'Pick the occasion and send us your idea or a photo. We’ll confirm the price and date on WhatsApp.',
+  title: 'You dream it, we decorate it',
+  text: 'Every custom cake starts plain. Tell us the occasion, send your idea or a photo, and we’ll confirm the price and date on WhatsApp.',
   occasions: ['Birthday', 'Wedding', 'Engagement', 'Anniversary', 'Something else'],
 };
 

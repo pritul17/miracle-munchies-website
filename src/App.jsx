@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cravings, custom, hero, nakshi, note, promise, site, wa } from './content/site.js';
 import { Button, Star, WhatsAppIcon, url } from './ui.jsx';
 
@@ -50,22 +50,54 @@ function Hero() {
 function Cravings() {
   return (
     <section className="cravings" id="cravings">
-      <div className="inner">
+      <div className="inner head">
         <h2>{cravings.title}</h2>
-        <p className="lead">{cravings.text}</p>
-        <ul className="cards">
-          {cravings.items.map((c) => (
-            <li key={c.id}>
-              <a className="card" href={wa(`Hi Miracle Munchies! I'd like ${c.ask}. Which ones can you make for me?`)} target="_blank" rel="noopener">
-                <span className="plate"><img src={url(`cakes/${c.id}-480.webp`)} width="480" height="480" loading="lazy" alt="" /></span>
-                <h3>{c.name}</h3>
-                <p>{c.cakes}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <p>{cravings.text}</p>
       </div>
+      <ul className="wall">
+        {cravings.items.map((c) => (
+          <li key={c.id}>
+            <a href={wa(`Hi Miracle Munchies! I'd like ${c.ask}. Which ones can you make for me?`)} target="_blank" rel="noopener">
+              <img src={url(`cakes/close-${c.id}.webp`)} width="860" height="1125" loading="lazy" alt="" />
+              <div><h3>{c.name}</h3><p>{c.cakes}</p></div>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
+  );
+}
+
+/* A plain cake that turns into the finished one. It plays once when seen, then you can drag it. */
+function Reveal() {
+  const [cut, setCut] = useState(88);
+  const box = useRef(null);
+  const touched = useRef(false);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setCut(45); return undefined; }
+    let frame;
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      const start = performance.now();
+      const step = (now) => {
+        if (touched.current) return;
+        const t = Math.min((now - start) / 2600, 1);
+        setCut(88 - 58 * (t * t * (3 - 2 * t)));
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    }, { threshold: 0.55 });
+    seen.observe(box.current);
+    return () => { seen.disconnect(); cancelAnimationFrame(frame); };
+  }, []);
+  return (
+    <div className="reveal" ref={box} style={{ '--cut': `${cut}%` }}>
+      <img src={url('hero/plain.webp')} width="1000" height="980" loading="lazy" alt="Plain ivory cake" />
+      <img className="made" src={url('hero/made.webp')} width="1000" height="980" loading="lazy" alt="The same cake finished with dark red glaze, truffles and sugar flowers" />
+      <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></i>
+      <input type="range" min="0" max="100" value={Math.round(cut)} aria-label="Slide to decorate the cake" onPointerDown={() => { touched.current = true; }} onChange={(e) => { touched.current = true; setCut(Number(e.target.value)); }} />
+    </div>
   );
 }
 
@@ -76,16 +108,16 @@ function Custom() {
     : `Hi Miracle Munchies! I'd like a custom cake for: ${occasion}. Here's my idea: `;
   return (
     <section className="custom" id="custom">
-      <div className="ghosts" aria-hidden="true">
-        {['strawberry', 'redvelvet'].map((g) => <img key={g} src={url(`cakes/${g}-480.webp`)} width="480" height="480" loading="lazy" alt="" />)}
-      </div>
       <div className="inner">
-        <h2>{custom.title}</h2>
-        <p className="lead">{custom.text}</p>
-        <div className="chips" role="group" aria-label="Occasion">
-          {custom.occasions.map((o) => <button key={o} type="button" aria-pressed={o === occasion} onClick={() => setOccasion(o)}>{o}</button>)}
+        <Reveal />
+        <div>
+          <h2>{custom.title}</h2>
+          <p className="lead">{custom.text}</p>
+          <div className="picks" role="group" aria-label="Occasion">
+            {custom.occasions.map((o) => <button key={o} type="button" aria-pressed={o === occasion} onClick={() => setOccasion(o)}>{o}</button>)}
+          </div>
+          <Button href={wa(text)} light>Send us your idea</Button>
         </div>
-        <Button href={wa(text)} light>Send us your idea</Button>
       </div>
     </section>
   );
@@ -94,20 +126,11 @@ function Custom() {
 function Nakshi() {
   return (
     <section className="nakshi" id="nakshi">
-      <div className="inner">
-        <div className="about">
-          <h2>{nakshi.title}</h2>
-          <p className="lead">{nakshi.placeholder} <em>{nakshi.todo}</em></p>
-          <ul className="promise">{promise.points.map(([t]) => <li key={t}><Star />{t}</li>)}</ul>
-        </div>
-        <address className="contact">
-          <h3>Say hello</h3>
-          <a href={`tel:+${site.whatsapp}`}>{site.phone}</a>
-          <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <span>{site.area}</span>
-        </address>
-        <img className="tier" src={url('cakes/tier-548.webp')} width="548" height="703" loading="lazy" alt="Two-tier celebration cake with sugar flowers" />
+      <img src={url('cakes/close-redvelvet.webp')} width="1150" height="934" loading="lazy" alt="Swirls of ivory cream on a red velvet cake" />
+      <div className="about">
+        <h2>{nakshi.title}</h2>
+        <p className="lead">{nakshi.placeholder} <em>{nakshi.todo}</em></p>
+        <dl>{promise.points.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </div>
     </section>
   );
@@ -118,11 +141,21 @@ export default function App() {
     <>
       <Header />
       <main><Hero /><Cravings /><Custom /><Nakshi /></main>
-      <footer className="foot"><div className="inner">
-        <img src={url('brand/logo-white.webp')} width="480" height="487" loading="lazy" alt="Miracle Munchies, Addictively Delicious" />
-        <p>{note}</p>
-        <a href="https://nyxtree.com/work/miracle-munchies" target="_blank" rel="noopener">Website by NyxTree</a>
-      </div></footer>
+      <footer className="foot">
+        <div className="inner">
+          <img src={url('brand/logo-white.webp')} width="480" height="487" loading="lazy" alt="Miracle Munchies, Addictively Delicious" />
+          <address>
+            <a href={`tel:+${site.whatsapp}`}>{site.phone}</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+            <span>{site.area}</span>
+          </address>
+          <div className="fine">
+            <p>{note}</p>
+            <a href="https://nyxtree.com/work/miracle-munchies" target="_blank" rel="noopener">Website by NyxTree</a>
+          </div>
+        </div>
+      </footer>
       <a className="chat" href={hello} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><WhatsAppIcon /></a>
     </>
   );
