@@ -9,7 +9,7 @@ export function FullMenu() {
   const group = menu.find((g) => g.id === active);
   return (
     <section className="menu" id="menu">
-      <div className="inner">
+      <div className="inner card">
         <Title>{menuText.title}</Title>
         <p className="lead">{menuText.intro}</p>
         <div className="chips" role="group" aria-label="Menu categories">
@@ -40,7 +40,7 @@ export function Custom() {
     : `Hi Miracle Munchies! I'd like a custom cake for: ${occasion}. Here's my idea: `;
   return (
     <section className="custom" id="custom">
-      <div className="inner custom-grid">
+      <div className="inner custom-grid moulding">
         <div className="custom-cake">
           <img src={url('cakes/tier-548.webp')} srcSet={`${url('cakes/tier-360.webp')} 360w, ${url('cakes/tier-548.webp')} 548w`} sizes="(min-width: 900px) 380px, 60vw" width="548" height="703" loading="lazy" alt="Two-tier rose pink celebration cake with sugar flowers" />
         </div>
@@ -81,12 +81,12 @@ export function Order() {
   const x = useTransform(scrollYProgress, [0.2, 1], ['0%', still ? '0%' : '13%']);
   const y = useTransform(scrollYProgress, [0.2, 1], ['0%', still ? '0%' : '-8%']);
   return (
-    <footer className="order grain" id="order">
+    <footer className="order" id="order">
       <div className="inner order-grid">
         <div>
           <Title>{order.title}</Title>
           <ol>{order.steps.map((s) => <li key={s}>{s}</li>)}</ol>
-          <a className="button button-light" href={wa("Hi Miracle Munchies! I'd like to order ")} target="_blank" rel="noopener"><WhatsAppIcon />Order on WhatsApp</a>
+          <a className="button light" href={wa("Hi Miracle Munchies! I'd like to order ")} target="_blank" rel="noopener"><WhatsAppIcon />Order on WhatsApp</a>
         </div>
         <div className="slice-cake" ref={ref}>
           <CakeImage className="cake-rest" id="redvelvet" sizes="(min-width: 900px) 460px, 78vw" loading="lazy" alt="Red velvet cake with one slice being taken out" />

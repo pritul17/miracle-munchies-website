@@ -28,16 +28,6 @@ export function WhatsAppIcon() {
   );
 }
 
-// Hand-drawn line that draws itself under a word
-export function Underline() {
-  return (
-    <svg className="underline" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" fill="none">
-      <m.path d="M3 12C48 5 96 4 148 8s100 4 149-3" stroke="currentColor" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke"
-        initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, delay: 0.9, ease: 'easeInOut' }} />
-    </svg>
-  );
-}
-
 // Section headings rise into place the first time they are seen
 export function Title({ children, className }) {
   return (
@@ -65,9 +55,4 @@ export function Glow() {
     return () => { window.removeEventListener('pointermove', move); cancelAnimationFrame(id); };
   }, []);
   return <div className="glow" ref={ref} aria-hidden="true" />;
-}
-
-export function Marquee({ items }) {
-  const row = (hidden) => <ul aria-hidden={hidden}>{items.map((t) => <li key={t}>{t}<span aria-hidden="true">✦</span></li>)}</ul>;
-  return <div className="marquee grain"><div>{row(false)}{row(true)}</div></div>;
 }

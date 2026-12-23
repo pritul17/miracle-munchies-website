@@ -7,8 +7,8 @@ React + Vite, with Motion for animation. Hosted on Netlify.
 
 - Site text: `src/content/site.js` (text) and `src/content/menu.json` (menu)
 - Colours and styles: `src/styles.css`
-- Opening film: `public/scene/film-d.mp4` (wide) and `film-m.mp4` (phones). Step times are in `site.js`
-- Fonts: Recoleta and Gordita in `src/fonts`, from the NyxTree library. Check the licence covers this domain before launch
+- Opening films: `public/scene/pour|crown|box`, `-d` for wide screens and `-m` for phones. The wide films have the headline built into the picture
+- Fonts: Bodoni Moda and Jost, both free (SIL Open Font License)
 - Netlify settings: `netlify.toml`
 
 Merging to `main` publishes the site. Pull requests get a free preview link.

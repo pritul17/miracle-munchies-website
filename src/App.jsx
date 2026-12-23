@@ -3,8 +3,7 @@ import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
 import Film from './Film.jsx';
 import { Flavours, Promise } from './Flavours.jsx';
 import { Custom, FullMenu, Nakshi, Order } from './Sections.jsx';
-import { Glow, Marquee } from './ui.jsx';
-import menu from './content/menu.json';
+import { Glow } from './ui.jsx';
 
 export default function App() {
   // One switch for everything that moves by itself
@@ -16,7 +15,6 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <main>
           <Film paused={paused} setPaused={setPaused} />
-          <Marquee items={menu[0].items.slice(0, 12)} />
           <Flavours paused={paused} />
           <Promise />
           <FullMenu />

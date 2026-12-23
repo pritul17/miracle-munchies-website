@@ -39,7 +39,7 @@ export function Flavours({ paused }) {
   };
 
   return (
-    <section className="flavours grain" id="flavours" ref={ref} style={{ '--deep': cake.deep, '--dark': cake.dark }}>
+    <section className="flavours" id="flavours" ref={ref}>
       <div className="flavours-cake"
         onPointerDown={(e) => { swipe.current = [e.clientX, e.clientY]; }}
         onPointerUp={(e) => {
@@ -84,7 +84,7 @@ export function Flavours({ paused }) {
           </p>
           <p className="flavour-line">{cake.line}</p>
         </div>
-        <a className="button button-light" href={orderLink(cake.item)} target="_blank" rel="noopener"><WhatsAppIcon />Ask about this cake</a>
+        <a className="button" href={orderLink(cake.item)} target="_blank" rel="noopener"><WhatsAppIcon />Ask about this cake</a>
         <div className="swatches" role="group" aria-label="Choose a flavour">
           {cakes.map((c, i) => (
             <button key={c.id} type="button" aria-pressed={i === index} aria-label={c.item} onClick={() => choose(i)}><CakeImage id={c.id} sizes="64px" loading="lazy" /></button>
