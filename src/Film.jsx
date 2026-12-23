@@ -1,27 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'motion/react';
 import { film, wa } from './content/site.js';
-import { WhatsAppIcon, url } from './ui.jsx';
+import { Art, WhatsAppIcon, url, useMedia } from './ui.jsx';
 import { makePlayer } from './player.js';
+import { makeSteps } from './steps.js';
 
-const upright = '(max-aspect-ratio: 13/10)';
 const clips = ['join', 'pour', 'decor', 'decor-back'];
+const LAST = film.pages.length - 1;
 
 /*
   Three full pages and one cake that travels down through them.
   1 Hero: the layers bounce together and chocolate keeps pouring.
   2 The same cake comes down onto page 2, and the decor lands on it.
   3 The finished cake comes down into the open box, and the lid closes.
-  All positions below are in the pixels of the 1920 x 1080 room picture.
+  Pages and cake move with the Web Animations API, which the graphics chip runs
+  by itself, so a busy phone does not make them stutter.
+  Positions are in the pixels of the original 1920 wide picture; the cake stands
+  at x 1340 and its board touches the ground at y 1005.
 */
-
-// Scroll, in screens: rest, travel, rest, travel, rest
-const REST = [0.08, 0.2, 0.3];
-const STOPS = [0, 1 + REST[0] + REST[1] / 2, 2 + REST[0] + REST[1] + 0.1];
-const HEIGHT = 1 + 2 + REST[0] + REST[1] + REST[2];
-const place = (y) => (y < REST[0] ? 0 : Math.min(1, y - REST[0]) + Math.min(Math.max(y - 1 - REST[0] - REST[1], 0), 1));
-
-// The box, as the camera sees it
 const SMALL = 0.88, FOOT = [1340, 1005];
 const HALF = 1.29, TALL = 4.52, TURN = (-9 * Math.PI) / 180;
 const project = (x, y, z) => {
@@ -35,44 +30,34 @@ function lidAt(angle) {
   const y = HALF - 2 * HALF * Math.cos(angle), z = TALL + 2 * HALF * Math.sin(angle);
   const a = project(-HALF, HALF, TALL), b = project(HALF, HALF, TALL), c = project(HALF, y, z), d = project(-HALF, y, z);
   const area = (b[0] - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (b[1] - a[1]);
-  const e = project(HALF, y, z - 0.035), f = project(-HALF, y, z - 0.035);
-  return { top: points([a, b, c, d]), edge: points([d, c, e, f]), outside: area > 0 };
+  return { top: points([a, b, c, d]), edge: points([d, c, project(HALF, y, z - 0.035), project(-HALF, y, z - 0.035)]), outside: area > 0 };
 }
-
-const clamp = (x, a = 0, b = 1) => Math.min(Math.max(x, a), b);
 const ease = (t) => t * t * (3 - 2 * t);
+const MOVE = 1050; // milliseconds from page to page
+const GLIDE = 'cubic-bezier(0.62, 0.02, 0.18, 1)';
 
 export default function Film({ paused, setPaused }) {
-  const reduced = useReducedMotion();
+  const reduced = useMedia('(prefers-reduced-motion: reduce)');
   const [flat, setFlat] = useState(false); // no WebGL: show still pictures
   const still = reduced || flat;
-  const [set, setSet] = useState(() => (window.matchMedia(upright).matches ? 'm' : 'd'));
   const [page, setPage] = useState(0);
-  const el = useRef({ pages: [], shadows: [], lids: [], videos: {} }).current;
+  const el = useRef({ lids: [], videos: {} }).current;
   const player = useRef(null);
-  const glide = useRef(() => {});
+  const go = useRef(() => {});
 
   useEffect(() => {
-    const mq = window.matchMedia(upright);
-    const f = () => setSet(mq.matches ? 'm' : 'd');
-    mq.addEventListener('change', f);
-    return () => mq.removeEventListener('change', f);
-  }, []);
-
-  useEffect(() => {
-    let frame, gliding, idle, vh = 1, s = 1, touching = false, goal = 0, way = 0, turn = 0, at = null, last = 0, rest = 0, landing = 0, lid = OPEN, lidDrawn = null, shut = false;
-    const top = () => el.root.offsetTop;
-    const aim = () => place((window.scrollY - top()) / vh);
+    let at = 0, moving = false, landed = true, landedAt = 0, frame = 0, last = 0, lid = OPEN, lidDrawn = null, shut = false, dressed = false;
 
     const layout = () => {
-      const w = el.stage.clientWidth, h = el.stage.clientHeight, m = window.matchMedia(upright).matches;
-      vh = h;
-      const hp = m ? el.picture.clientHeight : h;
-      s = m ? Math.max(w / 980, hp / 1096) : Math.max(w / 1920, h / 1080);
-      const ox = m ? (w - 980 * s) / 2 - 848 * s : (w - 1920 * s) * 0.18;
-      const oy = m ? (hp - 1096 * s) * 0.6 : (h - 1080 * s) * 0.7;
-      el.stage.style.setProperty('--world', `translate(${ox}px, ${oy}px) scale(${s})`);
-      at = null;
+      const w = el.stage.clientWidth, h = el.stage.clientHeight, head = document.querySelector('.top').offsetHeight;
+      const tall = w / h < 1;
+      const foot = tall ? h - Math.max(150, h * 0.2) : h * 0.935;
+      const s = tall ? Math.min((foot - head - h * 0.115) / 910, (w * 0.8) / 565) : Math.min((foot - head - 6) / 910, w / 1600);
+      const set = (k, v) => el.stage.style.setProperty(k, v);
+      set('--world', `translate(${w / 2 - FOOT[0] * s}px, ${foot - FOOT[1] * s}px) scale(${s})`);
+      set('--floor', `${foot - 118 * s}px`); // where the hero's colour ends and the cake stands on cream
+      set('--cake-top', `${foot - 606 * s}px`);
+      set('--gap', `${Math.round(565 * s)}px`);
     };
 
     const drawLid = (angle) => {
@@ -86,95 +71,73 @@ export default function Film({ paused, setPaused }) {
         g.children[1].setAttribute('points', l.edge);
       });
     };
-
     const tick = (now) => {
       frame = requestAnimationFrame(tick);
       const dt = Math.min(now - last, 60); last = now;
-      const away = window.scrollY > top() + (HEIGHT - 0.1) * vh;
+      if (still) return;
+      const away = window.scrollY > window.innerHeight * 0.9;
       player.current?.pause(away, 'away');
-      if (away && at === 2 && shut) return;
-
-      const to = aim();
-      const before = at;
-      if (at === null || still) at = to; else { at += (to - at) * (1 - Math.exp(-dt / 90)); if (Math.abs(to - at) < 0.0015) at = to; }
-
-      // Which page we are heading for: a small push is enough
-      if (to % 1 === 0) { way = 0; turn = to; } else {
-        if (way === 1) turn = Math.max(turn, to); else if (way === -1) turn = Math.min(turn, to);
-        if (to - turn >= 0.12) { way = 1; turn = to; } else if (turn - to >= 0.12) { way = -1; turn = to; }
-      }
-      const g = way > 0 ? Math.ceil(to) : way < 0 ? Math.floor(to) : to % 1 ? goal : to;
-      if (g !== goal) { goal = g; setPage(g); player.current?.goTo(g); }
-
-      const settled = at === 0 || at === 1 || at === 2;
-      if (settled && before !== null && before !== at) landing = now;
-      const since = now - landing;
-
-      if (before !== at) {
-        el.pages.forEach((p, i) => { p.style.transform = `translate3d(0,${(i - at) * 100}%,0)`; p.style.visibility = Math.abs(i - at) < 1 ? 'visible' : 'hidden'; });
-        el.front.style.transform = el.pages[2].style.transform; el.front.style.visibility = el.pages[2].style.visibility;
-        el.shadows.forEach((d, i) => { d.style.opacity = clamp(1 - (Math.abs(i - at) * vh) / (s * 420)) ** 2; });
-      }
-
-      // The cake: lifts a little, leans, comes down and lands with some weight
-      const f = at % 1, second = at > 1;
-      const lift = -Math.sin(Math.PI * f) * (second ? 26 : 44);
-      const lean = second ? 0 : Math.sin(2 * Math.PI * f) * -1.1;
-      const size = 1 - (1 - SMALL) * ease(clamp((at - 1) / 0.24));
-      const squash = settled && since < 620 && landing ? Math.exp(-since / 150) * Math.sin(since / 52) * 0.022 : 0;
-      el.cake.style.transform = `translate(0px,${lift.toFixed(2)}px) rotate(${lean.toFixed(3)}deg) scale(${(size * (1 + squash * 0.7)).toFixed(4)},${(size * (1 - squash)).toFixed(4)})`;
-
-      if (still) {
-        el.stills[0].style.opacity = at < 0.5 ? 1 : 0; el.stills[1].style.opacity = at < 0.5 ? 0 : 1;
-        drawLid(at === 2 ? 0 : OPEN);
-        return;
-      }
-      const wantRest = settled && at < 2 && (since > 420 || !landing) ? 1 : 0;
-      rest += clamp(wantRest - rest, -dt / 70, dt / 260);
-      const dressed = player.current?.draw(rest, at >= 0.985) ?? false;
-
+      if (away) return;
+      dressed = player.current?.draw(landed && at > 0) ?? false;
       // The lid closes when the finished cake stands in the box, and opens to let it out
-      const close = at > 1.996 && dressed && since > 380;
-      lid = clamp(lid + (close ? -dt / 620 : dt / 160), 0, OPEN);
+      const close = at === 2 && landed && dressed && now - landedAt > 260;
+      lid = Math.min(Math.max(lid + (close ? -dt / 420 : dt / 110), 0), OPEN);
       drawLid(OPEN * ease(lid / OPEN));
       if (shut !== (lid === 0)) { shut = lid === 0; el.front.classList.toggle('shut', shut); }
     };
 
-    // Let go halfway and the page carries on to where it was heading
-    const stopGlide = () => { cancelAnimationFrame(gliding); gliding = null; };
-    const glideTo = (i) => {
-      const y0 = window.scrollY, y1 = top() + STOPS[i] * vh, ms = clamp(500 + Math.abs(y1 - y0) * 0.9, 600, 1700);
-      stopGlide();
-      if (still) { window.scrollTo({ top: y1, behavior: 'instant' }); return; }
-      let t0;
-      const step = (now) => {
-        t0 ??= now;
-        const t = clamp((now - t0) / ms);
-        window.scrollTo({ top: y0 + (y1 - y0) * (1 - (1 - t) ** 3), behavior: 'instant' });
-        gliding = t < 1 ? requestAnimationFrame(step) : null;
-      };
-      gliding = requestAnimationFrame(step);
+    // Where everything stands when a page is at rest
+    const settle = (i) => {
+      el.strip.style.transform = `translate3d(0, ${(-i * 100) / film.pages.length}%, 0)`;
+      el.front.style.transform = `translate3d(0, ${(2 - i) * 100}%, 0)`;
+      el.cake.style.transform = `translate3d(0, 0, 0) scale(${i === 2 ? SMALL : 1})`;
+      if (still) { el.stills[0].style.opacity = i ? 0 : 1; el.stills[1].style.opacity = i ? 1 : 0; drawLid(i === 2 ? 0 : OPEN); }
     };
-    glide.current = glideTo;
-    const settle = () => {
-      clearTimeout(idle);
-      if (still || gliding) return;
-      idle = setTimeout(() => { if (!touching && !gliding && aim() % 1 !== 0) glideTo(goal); }, 170);
+    const move = (to) => {
+      if (moving || to < 0 || to > LAST || to === at) return;
+      const from = at;
+      at = to; setPage(to); player.current?.goTo(to);
+      if (still) { settle(to); return; }
+      moving = true; landed = false;
+      const ms = MOVE + (Math.abs(to - from) - 1) * 350, before = [el.strip, el.front].map((n) => n.style.transform);
+      settle(to);
+      [el.strip, el.front].forEach((n, i) => n.animate([{ transform: before[i] }, { transform: n.style.transform }], { duration: ms, easing: GLIDE }));
+      // The cake lifts off, comes down with the page, and lands with a little weight.
+      // It is already box-sized before it reaches the box.
+      const a = from === 2 ? SMALL : 1, b = to === 2 ? SMALL : 1;
+      const k = (y, sx, sy, offset, easing) => ({ transform: `translate3d(0, ${y}px, 0) scale(${sx}, ${sy})`, offset, easing });
+      const soft = to === 2 || from === 2 ? 0.55 : 1;
+      const cake = el.cake.animate([
+        k(0, a, a, 0, 'cubic-bezier(0.4, 0, 0.3, 1)'),
+        k(-46 * soft, to === 2 ? b : a, to === 2 ? b : a, 0.34, 'cubic-bezier(0.45, 0, 0.6, 1)'),
+        k(-34 * soft, to === 2 ? b : a, to === 2 ? b : a, 0.6, 'cubic-bezier(0.5, 0, 0.9, 0.6)'),
+        k(0, b, b, 0.84, 'ease-out'),
+        k(0, b * 1.012, b * 0.982, 0.9, 'ease-in-out'),
+        k(0, b * 0.997, b * 1.005, 0.96, 'ease-in-out'),
+        k(0, b, b, 1),
+      ], { duration: ms * 1.12 });
+      el.shadow.animate([{ opacity: 1 }, { opacity: 0, offset: 0.16 }, { opacity: 0, offset: 0.6 }, { opacity: 1, offset: 0.84 }, { opacity: 1 }], { duration: ms * 1.12 });
+      cake.finished.catch(() => {}).then(() => { moving = false; landed = true; landedAt = performance.now(); });
     };
-    const hand = () => { stopGlide(); settle(); };
-    const down = () => { touching = true; stopGlide(); };
-    const up = () => { touching = false; settle(); };
-    const on = [['scroll', settle], ['wheel', hand], ['keydown', hand], ['touchstart', down], ['touchend', up], ['touchcancel', up], ['resize', layout]];
-    on.forEach(([n, fn]) => window.addEventListener(n, fn, { passive: true }));
+    // Changes page while the opening is out of sight
+    const jump = (i) => { if (i === at) return; at = i; landed = true; setPage(i); settle(i); player.current?.goTo(i); };
 
     layout();
-    goal = Math.round(aim()); turn = goal; setPage(goal);
+    const sized = new ResizeObserver(layout);
+    sized.observe(el.stage);
+    if (window.scrollY > window.innerHeight * 0.5) at = LAST; // opened further down: the cake is already packed
+    settle(at); setPage(at); drawLid(at === 2 ? 0 : OPEN); if (at === 2) lid = 0;
     if (!still) {
       player.current = makePlayer({ canvas: el.canvas, videos: el.videos, onFirstFrame: () => { el.start.style.display = 'none'; }, onRefused: () => setPaused(true), onFail: () => setFlat(true) });
-      if (player.current) { if (goal) el.start.style.display = 'none'; player.current.start(goal); } else setFlat(true);
+      if (player.current) { if (at) el.start.style.display = 'none'; player.current.start(at); } else setFlat(true);
     }
+    const steps = makeSteps({ sections: () => document.querySelectorAll('[data-step]'), film: { page: () => at, last: LAST, go: move, busy: () => moving, leave: () => { if (window.scrollY > window.innerHeight * 0.9) jump(LAST); } }, still });
+    go.current = (i) => {
+      if (window.scrollY > window.innerHeight * 0.9) jump(i); else move(i);
+      if (window.scrollY > 2) steps.glide(0);
+    };
     frame = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(frame); stopGlide(); clearTimeout(idle); on.forEach(([n, fn]) => window.removeEventListener(n, fn)); player.current?.stop(); player.current = null; };
+    return () => { cancelAnimationFrame(frame); sized.disconnect(); steps.stop(); player.current?.stop(); player.current = null; };
   }, [still, el, setPaused]);
 
   useEffect(() => { player.current?.pause(paused); }, [paused, still]);
@@ -182,61 +145,61 @@ export default function Film({ paused, setPaused }) {
   const lidShape = (i) => <svg className="lid" viewBox="0 0 1920 1080" aria-hidden="true"><g ref={(g) => { el.lids[i] = g; }}><polygon /><polygon className="lid-edge" /></g></svg>;
 
   return (
-    <section className="film" id="top" ref={(n) => { el.root = n; }} style={{ '--screens': HEIGHT }} aria-label="How your cake is made">
-      <div className="stage" ref={(n) => { el.stage = n; }}>
-        {film.pages.map((p, i) => {
-          const H = i === 0 ? 'h1' : 'h2';
-          return (
-            <div key={p.id} className="page" ref={(n) => { el.pages[i] = n; }} inert={i !== page} style={{ transform: `translateY(${i * 100}%)` }}>
-              <div className="picture" role="img" aria-label={p.alt} ref={i === 0 ? (n) => { el.picture = n; } : undefined}>
-                <div className="world">
-                  <img className="room" src={url(`scene/room-${set === 'd' ? `${i + 1}-d` : 'm'}.webp`)} alt="" />
-                  <div className="shadow" ref={(n) => { el.shadows[i] = n; }} />
-                  {i === 2 && <>{lidShape(0)}<img className="box-back" src={url('scene/box-back.webp')} alt="" /></>}
-                </div>
-              </div>
-              <div className="counter">
-                <H className="in-scene">{p.title[0]} <em>{p.title[1]}</em></H>
-                <p>{p.text}</p>
-                {i !== 1 && <a className="button" href={wa("Hi Miracle Munchies! I'd like to order ")} target="_blank" rel="noopener"><WhatsAppIcon />Order on WhatsApp</a>}
-                {i === 1 && <a className="button line" href="#flavours">See the flavours</a>}
-              </div>
-            </div>
-          );
-        })}
+    <>
+      <header className="top">
+        <a className="mark" href="#top" aria-label="Miracle Munchies home" onClick={(e) => { e.preventDefault(); go.current(0); }}><img src={url('brand/icon-white.webp')} width="240" height="175" alt="" /><span>Miracle Munchies</span></a>
+        <nav aria-label="Main">
+          <a className="wide" href="#flavours">Flavours</a><a href="#menu">Menu</a><a className="wide" href="#custom">Custom cakes</a><a className="wide" href="#nakshi">About</a>
+          <a className="button" href="#order">Order</a>
+        </nav>
+      </header>
 
-        <div className="carry" aria-hidden="true">
-          <div className="world">
-            <div className="cake" ref={(n) => { el.cake = n; }}>
-              {still
-                ? [1, 2].map((n, i) => <img key={n} src={url(`scene/cake-${n}.webp`)} alt="" ref={(x) => { (el.stills ??= [])[i] = x; }} />)
-                : <><canvas width="752" height="1040" ref={(n) => { el.canvas = n; }} /><img src={url('scene/start.webp')} alt="" ref={(n) => { el.start = n; }} /></>}
+      <section className="film" id="top" data-step="" aria-label="How your cake is made">
+        <div className="stage" ref={(n) => { el.stage = n; }}>
+          <div className="strip" ref={(n) => { el.strip = n; }}>
+            {film.pages.map((p, i) => {
+              const H = i === 0 ? 'h1' : 'h2';
+              return (
+                <div key={p.id} className={`page guides page-${p.id}`} inert={i !== page}>
+                  <Art name={['berries', 'sprig', 'slice'][i]} className="art-left" />
+                  <Art name={['sprig', 'berries', 'sprig'][i]} className="art-right" />
+                  <H className="big"><span>{p.title[0]}</span> <span>{p.title[1]}</span></H>
+                  <p className="side">{p.text}</p>
+                  {i !== 1 && <a className="button" href={wa("Hi Miracle Munchies! I'd like to order ")} target="_blank" rel="noopener"><WhatsAppIcon />Order on WhatsApp</a>}
+                  {i === 1 && <a className="button" href="#flavours">See the flavours</a>}
+                  {i === 2 && <div className="world">{lidShape(0)}<img className="box-back" src={url('scene/box-back.webp')} alt="" /></div>}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="carry" role="img" aria-label={film.pages[page].alt}>
+            <div className="world">
+              <div className="shadow" ref={(n) => { el.shadow = n; }} />
+              <div className="cake" ref={(n) => { el.cake = n; }}>
+                {still
+                  ? [1, 2].map((n, i) => <img key={n} src={url(`scene/cake-${n}.webp`)} alt="" ref={(x) => { (el.stills ??= [])[i] = x; }} />)
+                  : <><canvas width="752" height="1440" ref={(n) => { el.canvas = n; }} /><img src={url('scene/start.webp')} alt="" ref={(n) => { el.start = n; }} /></>}
+              </div>
             </div>
           </div>
-        </div>
-        <div className="front" aria-hidden="true" ref={(n) => { el.front = n; }}>
-          <div className="world"><img className="box-front" src={url('scene/box-front.webp')} alt="" /><i className="glint" />{lidShape(1)}</div>
-        </div>
-        {!still && clips.map((n) => (
-          <video key={n} className="source" ref={(v) => { if (v) el.videos[n] = v; }} muted playsInline preload="auto" loop={n === 'pour'} tabIndex={-1} aria-hidden="true" />
-        ))}
+          <div className="front" aria-hidden="true" ref={(n) => { el.front = n; }}>
+            <div className="world"><img className="box-front" src={url('scene/box-front.webp')} alt="" /><i className="glint" />{lidShape(1)}</div>
+          </div>
+          {!still && clips.map((n) => (
+            <video key={n} className="source" ref={(v) => { if (v) el.videos[n] = v; }} muted playsInline preload="auto" loop={n === 'pour'} tabIndex={-1} aria-hidden="true" />
+          ))}
 
-        <header className="top">
-          <a className="mark" href="#top" aria-label="Miracle Munchies home"><img src={url('brand/icon-white.webp')} width="240" height="175" alt="" /><span>Miracle Munchies</span></a>
-          <nav aria-label="Main">
-            <a className="wide" href="#flavours">Flavours</a><a href="#menu">Menu</a><a className="wide" href="#custom">Custom cakes</a><a href="#order">Order</a>
-          </nav>
-        </header>
-
-        <div className="pages">
-          {film.pages.map((p, i) => <button key={p.id} type="button" aria-label={`Page ${i + 1}: ${p.title.join(' ')}`} aria-current={i === page ? 'step' : undefined} onClick={() => glide.current(i)}><i /></button>)}
-          {!still && (
-            <button type="button" className="pause" onClick={() => setPaused(!paused)} aria-label={paused ? 'Play motion' : 'Pause motion'}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">{paused ? <path d="M8 5v14l11-7z" /> : <path d="M8 6h2.5v12H8zM13.5 6H16v12h-2.5z" />}</svg>
-            </button>
-          )}
+          <div className={`dots on-${film.pages[page].id}`}>
+            {film.pages.map((p, i) => <button key={p.id} type="button" aria-label={`Page ${i + 1}: ${p.title.join(' ')}`} aria-current={i === page ? 'step' : undefined} onClick={() => go.current(i)}><i /></button>)}
+            {!still && (
+              <button type="button" className="pause" onClick={() => setPaused(!paused)} aria-label={paused ? 'Play motion' : 'Pause motion'}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">{paused ? <path d="M8 5v14l11-7z" /> : <path d="M8 6h2.5v12H8zM13.5 6H16v12h-2.5z" />}</svg>
+              </button>
+            )}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

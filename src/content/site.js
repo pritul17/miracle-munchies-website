@@ -13,18 +13,18 @@ export const wa = (text) =>
 export const orderLink = (item) =>
   wa(`Hi Miracle Munchies! I'd like to order: ${item}.`);
 
-// The three opening pages. On computers the title is part of the film itself
-// (public/scene), so changing a title here also needs a new film.
+// The three opening pages. The cake stands between the two halves of each title.
 export const film = {
   pages: [
-    { id: 'pour', title: ['Addictively', 'delicious'], text: '100% eggless cakes, baked at home in Ahmedabad.', alt: 'Four chocolate cake layers bounce together and melted chocolate pours over them' },
+    { id: 'pour', title: ['Addictively', 'Delicious'], text: '100% eggless cakes, baked at home in Ahmedabad.', alt: 'Four chocolate cake layers bounce together and melted chocolate pours over them' },
     { id: 'decor', title: ['Crowned', 'by hand'], text: 'Sugar flowers, chocolate curls, fresh berries and a little gold.', alt: 'Sugar flowers, berries, chocolate curls and gold leaf land on the cake' },
-    { id: 'pack', title: ['Packed', 'for you'], text: 'Boxed and ready for your celebration.', alt: 'A rose Miracle Munchies box with a clear window comes down over the cake' },
+    { id: 'pack', title: ['Packed', 'for you'], text: 'Boxed and ready for your celebration.', alt: 'The cake comes down into a rose Miracle Munchies box with a clear window, and the lid closes' },
   ],
 };
 
 export const flavours = {
-  title: 'Choose your flavour',
+  title: 'Pick your flavour',
+  text: 'Tap a cake to ask about it on WhatsApp.',
   note: 'Pictures on this page are computer-made previews. Photos of Nakshi’s own cakes will replace them.',
 };
 
@@ -39,7 +39,6 @@ export const cakes = [
 ];
 
 export const promise = {
-  title: 'All of it eggless. All of it made with care.',
   points: [
     ['100% eggless', 'Every cake, cookie and brownie on the menu. No need to ask.'],
     ['Top-notch quality', 'Good ingredients and precision in everything we bake.'],
@@ -49,7 +48,7 @@ export const promise = {
 
 export const menuText = {
   title: 'The whole menu',
-  intro: 'All the cakes, plus brownies, breads and even crisps. Choose a shelf, then tap anything to ask about it on WhatsApp.',
+  intro: 'All the cakes, plus brownies, breads and even crisps. Open a shelf, then tap anything to ask about it on WhatsApp.',
 };
 
 export const custom = {

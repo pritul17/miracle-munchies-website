@@ -7,7 +7,7 @@ React + Vite, with Motion for animation. Hosted on Netlify.
 
 - Site text: `src/content/site.js` (text) and `src/content/menu.json` (menu)
 - Colours and styles: `src/styles.css`
-- Opening: `src/Film.jsx` (the three pages, the cake that travels through them, the box) and `src/player.js` (plays the cake films). In `public/scene`, `join`, `pour`, `decor` and `decor-back` hold the picture on top and the cake outline below. `room-*` are the page backgrounds; the wide ones have the headline built in
+- Opening: `src/Film.jsx` (three pages, the cake that travels through them, the box), `src/player.js` (plays the cake films) and `src/steps.js` (one scroll moves one section). In `public/scene`, `join`, `pour`, `decor` and `decor-back` hold the picture on top and the cake outline below
 - Fonts: Bodoni Moda and Jost, both free (SIL Open Font License)
 - Netlify settings: `netlify.toml`
 
