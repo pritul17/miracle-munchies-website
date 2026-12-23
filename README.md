@@ -12,6 +12,6 @@ React + Vite, with Motion for animation. Hosted on Netlify.
 Merging to `main` publishes the site. Pull requests get a free preview link.
 
 ## Before launch
-- Replace the cake pictures in `public/cakes` (AI preview images) with Nakshi's photos
+- The cake pictures in `public/cakes` and the scroll film in `public/scene` are AI made. Replace them with Nakshi's own cakes, or keep the note that says so
 - Add her photo and story, and check the cake descriptions in `site.js`
 - Remove the `noindex` line in `index.html`

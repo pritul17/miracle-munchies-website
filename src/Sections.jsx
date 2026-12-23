@@ -2,14 +2,13 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import menu from './content/menu.json';
 import { custom, menuText, nakshi, order, orderLink, site, wa } from './content/site.js';
-import { CakeImage, Wave, WhatsAppIcon } from './ui.jsx';
+import { CakeImage, WhatsAppIcon, url } from './ui.jsx';
 
 export function FullMenu() {
   const [active, setActive] = useState(menu[0].id);
   const group = menu.find((g) => g.id === active);
   return (
     <section className="menu" id="menu">
-      <Wave color="var(--cream)" />
       <div className="inner">
         <h2>{menuText.title}</h2>
         <p className="lead">{menuText.intro}</p>
@@ -43,7 +42,7 @@ export function Custom() {
     <section className="custom" id="custom">
       <div className="inner custom-grid">
         <div className="custom-cake">
-          <img src="/cakes/tier-548.webp" srcSet="/cakes/tier-360.webp 360w, /cakes/tier-548.webp 548w" sizes="(min-width: 900px) 380px, 60vw" width="548" height="703" loading="lazy" alt="Two-tier rose pink celebration cake with sugar flowers" />
+          <img src={url('cakes/tier-548.webp')} srcSet={`${url('cakes/tier-360.webp')} 360w, ${url('cakes/tier-548.webp')} 548w`} sizes="(min-width: 900px) 380px, 60vw" width="548" height="703" loading="lazy" alt="Two-tier rose pink celebration cake with sugar flowers" />
         </div>
         <div>
           <h2>{custom.title}</h2>
@@ -83,7 +82,6 @@ export function Order() {
   const y = useTransform(scrollYProgress, [0.2, 1], ['0%', still ? '0%' : '-8%']);
   return (
     <footer className="order" id="order">
-      <Wave color="var(--deep-rose)" />
       <div className="inner order-grid">
         <div>
           <h2>{order.title}</h2>
@@ -98,7 +96,7 @@ export function Order() {
         </div>
       </div>
       <div className="inner foot">
-        <img src="/brand/logo-white.webp" width="480" height="487" loading="lazy" alt="Miracle Munchies, Addictively Delicious" />
+        <img src={url('brand/logo-white.webp')} width="480" height="487" loading="lazy" alt="Miracle Munchies, Addictively Delicious" />
         <address>
           <a href={`tel:+${site.whatsapp}`}>{site.phone}</a>
           <a href={site.instagram} target="_blank" rel="noopener">Instagram @miracle_munchies</a>

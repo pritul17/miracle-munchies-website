@@ -1,8 +1,11 @@
+// Picture addresses, so the site also works from a sub-folder
+export const url = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 export function CakeImage({ id, sizes, alt = '', ...rest }) {
   return (
     <img
-      src={`/cakes/${id}-480.webp`}
-      srcSet={`/cakes/${id}-160.webp 160w, /cakes/${id}-480.webp 480w, /cakes/${id}-900.webp 900w`}
+      src={`${url(`cakes/${id}-480.webp`)}`}
+      srcSet={`${url(`cakes/${id}-160.webp`)} 160w, ${url(`cakes/${id}-480.webp`)} 480w, ${url(`cakes/${id}-900.webp`)} 900w`}
       sizes={sizes}
       width="900"
       height="900"
@@ -10,15 +13,6 @@ export function CakeImage({ id, sizes, alt = '', ...rest }) {
       draggable="false"
       {...rest}
     />
-  );
-}
-
-// Icing edge between two sections. `color` is the section it belongs to.
-export function Wave({ color, flip }) {
-  return (
-    <svg className={flip ? 'wave wave-flip' : 'wave'} viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-      <path fill={color} d="M0 90V46c90-34 170-34 260-4s170 34 270 2 180-40 280-8 170 36 270 6 200-34 360 2v46z" />
-    </svg>
   );
 }
 
