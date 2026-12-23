@@ -13,29 +13,26 @@ export const wa = (text) =>
 export const orderLink = (item) =>
   wa(`Hi Miracle Munchies! I'd like to order: ${item}.`);
 
-// The three opening pages.
-export const film = {
-  pages: [
-    { id: 'pour', title: ['Addictively', 'Delicious'], text: '100% eggless cakes, baked at home in Ahmedabad.', alt: 'An ivory and red velvet cake drops in, and thick red velvet sauce pours over it without stopping' },
-    { id: 'decor', title: ['Crowned', 'by hand'], text: 'Truffles, chocolate curls, sugar flowers and a little gold.', alt: 'Red chocolate truffles, curls, sugar flowers and gold pearls land on the cake' },
-    { id: 'pack', title: ['Packed', 'for you'], text: 'Boxed and ready for your celebration.', alt: 'The cake comes down into a rose Miracle Munchies box with a clear window, and the lid closes' },
-  ],
+export const hero = {
+  small: '100% eggless, baked in Ahmedabad',
+  title: ['Addictively', 'Delicious'],
+  text: 'Celebration cakes, cheesecakes, brownies and gift boxes, made fresh in Nakshi’s home kitchen.',
+  alt: 'Red velvet cake with ivory cream, glossy dark red sauce, chocolate truffles and sugar flowers, standing in a pool of sauce',
 };
 
 export const flavours = {
-  title: 'Pick your flavour',
-  text: 'Tap a cake to ask about it on WhatsApp.',
-  note: 'Pictures on this page are computer-made previews. Photos of Nakshi’s own cakes will replace them.',
+  title: 'Signature flavours',
+  note: 'Cake pictures on this page are computer-made previews. Photos of Nakshi’s own cakes will replace them.',
 };
 
 // DRAFT: Nakshi to check each line. PICTURES: AI preview images, replace with her photos before launch.
 export const cakes = [
-  { id: 'strawberry', item: 'Strawberry Cake', name: ['Strawberry', 'Cake'], line: 'Soft pink cream with a flower of fresh strawberries.', crumbs: ['#D8323C', '#F3B4BF', '#FFF3F1'] },
-  { id: 'truffle', item: 'Dark Chocolate Truffle', name: ['Dark Choc', 'Truffle'], line: 'Glossy dark ganache, chocolate curls and a ring of truffles.', crumbs: ['#3A1F19', '#7A4A36', '#D9A441'] },
-  { id: 'pistachio', item: 'Saffron Pistachio', name: ['Saffron', 'Pistachio'], line: 'Crushed pistachio, strands of saffron and rose petals.', crumbs: ['#7D9438', '#C4D07A', '#A81E4B'] },
-  { id: 'pineapple', item: 'Pineapple Infused', name: ['Pineapple', 'Infused'], line: 'Juicy pineapple, whipped cream and a cherry on every swirl.', crumbs: ['#F2C230', '#FFF6DC', '#C81E25'] },
-  { id: 'redvelvet', item: 'Red Velvet Reverie', name: ['Red Velvet', 'Reverie'], line: 'Deep red sponge crumbs around swirls of ivory cream.', crumbs: ['#7B1F2B', '#A93240', '#FFF4DF'] },
-  { id: 'biscoff', item: 'Biscoff Brilliance', name: ['Biscoff', 'Brilliance'], line: 'Caramel biscuit glaze, piped cream and plenty of crunch.', crumbs: ['#A8622A', '#D99C5C', '#F6DDB9'] },
+  { id: 'strawberry', item: 'Strawberry Cake', line: 'Soft pink cream with a flower of fresh strawberries.' },
+  { id: 'truffle', item: 'Dark Chocolate Truffle', line: 'Glossy dark ganache, chocolate curls and a ring of truffles.' },
+  { id: 'pistachio', item: 'Saffron Pistachio', line: 'Crushed pistachio, strands of saffron and rose petals.' },
+  { id: 'pineapple', item: 'Pineapple Infused', line: 'Juicy pineapple, whipped cream and a cherry on every swirl.' },
+  { id: 'redvelvet', item: 'Red Velvet Reverie', line: 'Deep red sponge crumbs around swirls of ivory cream.' },
+  { id: 'biscoff', item: 'Biscoff Brilliance', line: 'Caramel biscuit glaze, piped cream and plenty of crunch.' },
 ];
 
 export const promise = {
@@ -48,7 +45,7 @@ export const promise = {
 
 export const menuText = {
   title: 'The whole menu',
-  intro: 'All the cakes, plus brownies, breads and even crisps. Open a shelf, then tap anything to ask about it on WhatsApp.',
+  intro: 'Tap anything to ask about it on WhatsApp.',
 };
 
 export const custom = {
