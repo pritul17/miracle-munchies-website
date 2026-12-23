@@ -114,6 +114,16 @@ h1 span { display: block; }
 }
 @media (max-width: 1099px) { .cue { display: none; } .hero-text { width: 35vw; } }
 /* Phones: text above, cake below */
+/* Small tablets: words first, cake underneath */
+@media (min-width: 600px) and (max-width: 819px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; height: auto; max-height: none; background: #e3d5c6; }
+  .hero-text { z-index: 1; width: auto; margin-inline: var(--side); padding-top: 150px; }
+  .hero picture { position: static; display: block; }
+  .hero .scene { position: static; display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 100% 50%; -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+  .hero picture { order: 2; margin-top: -1.5rem; }
+  .hero .bits { display: none; }
+}
+
 @media (max-width: 599px) {
   .hero { align-items: start; height: 94svh; max-height: 212vw; min-height: 208vw; }
   .scene { object-position: 50% 100%; }
