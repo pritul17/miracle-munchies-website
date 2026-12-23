@@ -45,15 +45,33 @@ h2 .line > span { display: block; white-space: normal; }
 .glow { position: fixed; z-index: 20; left: -260px; top: -260px; width: 520px; height: 520px; border-radius: 50%; pointer-events: none; mix-blend-mode: soft-light; background: radial-gradient(closest-side, rgb(255 205 150 / 0.5), rgb(255 205 150 / 0)); transform: translate(-600px, -600px); }
 
 /* ---------- Three opening pages ---------- */
-.film { height: 300vh; background: var(--wine); }
+.film { height: calc(var(--screens) * 100vh); height: calc(var(--screens) * 100svh); background: var(--wine); }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: clip; background: var(--wine); }
-.picture { position: absolute; inset: 0; }
-.picture > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 18% 70%; visibility: hidden; }
-.picture > .under { visibility: visible; z-index: 1; }
-.picture > .on { visibility: visible; z-index: 2; }
-.picture > .soft { animation: arrive 0.28s linear; }
-@keyframes arrive { from { opacity: 0; } }
-.picture::after { content: ''; position: absolute; z-index: 3; inset: 0 0 auto; height: 130px; background: linear-gradient(rgb(38 14 12 / 0.6), rgb(38 14 12 / 0)); }
+/* The pages slide past; the cake (.carry) stays with the visitor and lands on each one */
+.page, .carry, .front { position: absolute; inset: 0; will-change: transform; }
+.page { background: var(--ivory); }
+.carry, .front { pointer-events: none; }
+.front { visibility: hidden; }
+.picture { position: absolute; inset: 0; overflow: hidden; }
+.world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: var(--world); transform-origin: 0 0; }
+.world > * { position: absolute; }
+.world img { max-width: none; }
+.room { left: 0; top: 0; width: 1920px; height: 1080px; }
+.shadow { left: 1000px; top: 868px; width: 650px; height: 168px; opacity: 0; background: radial-gradient(closest-side, rgb(30 12 8 / 0.8) 30%, rgb(30 12 8 / 0.42) 68%, transparent); }
+.cake { left: 1000px; top: 0; width: 752px; height: 1040px; transform-origin: 340px 1005px; will-change: transform; }
+.cake > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.box-back { left: 1010px; top: 130px; width: 630px; height: 930px; }
+.box-front { left: 1010px; top: 130px; width: 750px; height: 930px; }
+.lid { inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.lid-in { fill: #c99a90; stroke: #a8595d; stroke-width: 5; stroke-linejoin: round; } .lid-out { fill: #c17776; } .lid-edge { fill: #a8595d; }
+.glint { inset: 0; clip-path: polygon(1118px 238px, 1540px 242px, 1540px 958px, 1118px 950px); opacity: 0; background: linear-gradient(112deg, transparent 44%, rgb(255 240 228 / 0.3) 48%, rgb(255 240 228 / 0.08) 51%, rgb(255 240 228 / 0.2) 52.5%, transparent 55%) 0 0 / 200% 100%; }
+.shut .glint { animation: glint 1.5s 0.1s ease-in-out; }
+@keyframes glint { from { opacity: 1; background-position: 78% 0; } to { opacity: 1; background-position: 8% 0; } }
+.source { position: absolute; left: 0; bottom: 0; width: 2px; height: 2px; opacity: 0.01; pointer-events: none; }
+.stage::after { content: ''; position: absolute; z-index: 5; inset: 0 0 auto; height: 130px; pointer-events: none; background: linear-gradient(rgb(38 14 12 / 0.6), rgb(38 14 12 / 0)); }
+/* The edge of the counter, and its shade on the wall of the page below */
+.page::before { content: ''; position: absolute; z-index: 1; inset: -14px 0 auto; height: 14px; background: linear-gradient(#efe3d6, #b9a595); }
+.page::after { content: ''; position: absolute; inset: 0 0 auto; height: 90px; background: linear-gradient(rgb(20 7 6 / 0.55), transparent); pointer-events: none; }
 
 .top { position: absolute; z-index: 8; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1.4rem var(--gutter) 0; color: var(--ivory); }
 .mark { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; font: 420 1.5rem/1 var(--display); text-decoration: none; }
@@ -170,7 +188,8 @@ h2 .line > span { display: block; white-space: normal; }
 @media (max-aspect-ratio: 13/10) {
   .stage { min-height: 600px; background: var(--ivory) url('/scene/marble.webp') center / cover; }
   .picture { inset: 0 0 auto; aspect-ratio: 640 / 1000; max-height: calc(100svh - 236px); width: 100%; -webkit-mask: linear-gradient(#000 93%, transparent); mask: linear-gradient(#000 93%, transparent); }
-  .picture > * { object-position: 50% 60%; }
+  .page { background: var(--ivory) url('/scene/marble.webp') center / cover; }
+  .room { left: 848px; width: 980px; height: 1096px; }
   .top { padding-top: 0.9rem; }
   .counter { inset: auto var(--gutter) 1.6rem; justify-items: stretch; gap: 0.9rem; text-align: center; }
   .counter p { max-width: none; font-size: 1.125rem; }
@@ -180,7 +199,7 @@ h2 .line > span { display: block; white-space: normal; }
 }
 @media (max-aspect-ratio: 13/10) and (max-height: 700px) {
   .picture { max-height: calc(100svh - 200px); }
-  .page-2 .counter p, .page-3 .counter p { display: none; }
+  .page:nth-child(n+2) .counter p { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -193,4 +212,4 @@ h1, h2, h3, .flavour-name, .mark, .promise dt, .items a, .photo-slot p, .order l
 
 @media (max-width: 380px) { .mark { font-size: 1.0625rem; gap: 0.45rem; } .mark img { width: 38px; } .top nav { gap: 0.9rem; } }
 /* Very wide, short windows: the marble is too shallow for two lines on page 2 */
-@media (min-aspect-ratio: 19/10) { .page-2 .counter p { display: none; } }
+@media (min-aspect-ratio: 19/10) { .page:nth-child(2) .counter p { display: none; } }
