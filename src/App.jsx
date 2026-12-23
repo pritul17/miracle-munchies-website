@@ -10,7 +10,7 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <picture>
-        <source media="(max-width: 819px)" srcSet={`${url('hero/room-phone-1000.webp')} 1000w, ${url('hero/room-phone.webp')} 1760w`} sizes="150vw" width="1760" height="1914" />
+        <source media="(max-width: 819px)" srcSet={`${url('hero/room-phone-1100.webp')} 1100w, ${url('hero/room-phone.webp')} 1840w`} sizes="180vw" width="1840" height="3020" />
         <img src={url('hero/room-3300.webp')} srcSet={`${url('hero/room-1800.webp')} 1800w, ${url('hero/room-3300.webp')} 3317w`} sizes="150vw" width="3317" height="1767" alt={hero.alt} fetchPriority="high" />
       </picture>
       <div className="inner">

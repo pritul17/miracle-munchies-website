@@ -144,15 +144,15 @@ h3 { font-size: 1.15rem; }
   .bar nav { gap: 0; }
   .bar nav a:not(:first-child) { display: none; }
   .bar { gap: 1.2rem; }
-  /* the words sit on the front of the counter, under the cake */
-  .hero { --u: clamp(112px, min(39.5vw, calc((100svh - var(--bar) - 212px) / 2.56)), 220px); --x: 50%; display: flex; flex-direction: column; justify-content: flex-end; height: auto; min-height: calc(100svh - var(--bar)); padding-top: calc(var(--u) * 2.56 + 14px); }
+  /* headline top left, a smaller cake to the right: a pour can fall from the top edge past the words */
+  .hero { --tall: calc(100svh - var(--bar)); --u: clamp(98px, min(32vw, calc((var(--tall) - 172px) / 3)), 200px); --x: min(65%, calc(var(--u) * 2.28)); --front: 92px; height: max(var(--tall), 440px); }
   .hero::before { display: none; }
-  .hero picture img { left: calc(50% - var(--u) * 2); top: 0; width: calc(var(--u) * 4); }
-  .hero .inner { display: block; width: 100%; height: auto; padding-bottom: 1.25rem; text-align: center; }
-  .hero h1 { font-size: clamp(2.3rem, min(12vw, 6.6svh), 4rem); line-height: 1; }
-  .small { justify-content: center; margin-bottom: 0.45rem; }
+  .hero picture img { left: calc(var(--x) - var(--u) * 2.3); top: auto; bottom: calc(var(--front) - var(--u) * 1.807); width: calc(var(--u) * 4.6); }
+  .hero .inner { display: block; padding-top: clamp(1rem, 4.4svh, 2.8rem); }
+  .hero h1 { font-size: clamp(2.45rem, min(11.2vw, 7.4svh), 4.6rem); line-height: 1; }
+  .small { align-items: baseline; max-width: 12.5rem; text-wrap: balance; margin-bottom: 0.7rem; line-height: 1.4; }
   .about-us { display: none; }
-  .hero .button { margin-top: 1.1rem; }
+  .hero .button { position: absolute; inset: auto 1.25rem calc((var(--front) - 52px) / 2); min-height: 52px; }
   .head { display: block; margin-bottom: 1rem; }
   .wall { grid-template-columns: 1fr 1fr; gap: 1.4rem 0.8rem; }
   .wall h3 { margin-top: 0.6rem; }
@@ -178,4 +178,4 @@ h3 { font-size: 1.15rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media (max-width: 430px) { .group ul { grid-template-columns: 1fr; } .tray .button { padding-inline: 1rem; } .tray { width: calc(100vw - 1.5rem); } .tray p { margin-right: auto; } .tray p span { display: none; } .tray .button { white-space: nowrap; } }
-@media (min-width: 600px) and (max-width: 819px) { .about-us { display: block; margin: 0.7rem auto 0; } .hero { min-height: 0; } .hero .inner { padding-bottom: 2.4rem; } }
+@media (min-width: 600px) and (max-width: 819px) { .hero { --tall: min(calc(100svh - var(--bar)), 820px); --x: 56%; } .hero .button { right: auto; min-width: 320px; } }
