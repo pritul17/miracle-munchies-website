@@ -42,6 +42,22 @@ export const custom = {
   occasions: ['Birthday', 'Wedding', 'Engagement', 'Anniversary', 'Something else'],
 };
 
+export const gifting = {
+  title: 'Gifts they’ll open first',
+  text: 'Cookies, brownies, tea cakes and chocolates, boxed for festivals, celebrations and offices. Tell us how many you need and when.',
+  ask: "Hi Miracle Munchies! I'd like to order gift boxes. How many and for when: ",
+  alt: 'Open rose gift box tied with an ivory ribbon, filled with cookies, truffles and brownies',
+};
+
+export const how = {
+  title: 'How to order',
+  steps: [
+    ['Pick your treats', 'Tap what you like on the menu.'],
+    ['Send your list', 'It opens in WhatsApp, ready to send.'],
+    ['We confirm', 'Price, date, and pick-up or delivery.'],
+  ],
+};
+
 // PLACEHOLDER: swap for Nakshi's photo and her own words.
 export const nakshi = {
   title: 'Baked by Nakshi',

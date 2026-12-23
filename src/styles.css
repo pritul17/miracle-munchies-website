@@ -125,6 +125,23 @@ h3 { font-size: 1.15rem; }
 .picks button:not([aria-pressed='true']) { color: #edb9c0; }
 .hero :focus-visible, .custom :focus-visible, .foot :focus-visible { outline-color: #fff; }
 
+/* ---------- Gifting, How to order ---------- */
+.gifting { display: grid; grid-template-columns: 1fr 1fr; background: var(--cream); }
+.gifting .about { justify-self: end; width: 100%; }
+.gifting > img { width: 100%; height: 100%; min-height: 460px; max-height: 660px; object-fit: cover; object-position: 50% 60%; }
+.gifting ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin-top: 1.4rem; }
+.gifting li { padding-block: 0.6rem; border-bottom: 1px solid rgb(139 58 80 / 0.18); color: var(--ink); line-height: 1.35; }
+.pair { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; margin-top: 1.8rem; }
+.pair a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; color: var(--rose); text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.button:not(.light):hover { background: #732d41; }
+.how { background: var(--rose); color: #f9dfe1; }
+.how .inner { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem clamp(2rem, 5vw, 4.5rem); padding-block: 2.4rem; }
+.how h2, .how h3 { color: #fff; }
+.how ol { counter-reset: n; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem 2rem; margin: 0; padding: 0; list-style: none; }
+.how li { counter-increment: n; display: flex; gap: 0.9rem; }
+.how li::before { content: counter(n); min-width: 0.55em; color: #f3b9c2; font: 330 2.3rem/1 var(--display); }
+.how li p { margin-top: 0.15rem; font-size: 0.9375rem; line-height: 1.4; }
+
 /* ---------- Nakshi ---------- */
 .nakshi { display: grid; grid-template-columns: 1fr 1fr; background: var(--blush); }
 .nakshi > img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; }
@@ -172,6 +189,12 @@ h3 { font-size: 1.15rem; }
   .custom { background: radial-gradient(80% 36% at 50% 24%, #b8405a, transparent 85%), #7d2438; }
   .custom .inner { grid-template-columns: 1fr; gap: 1.8rem; padding-block: 1.6rem 2.8rem; }
   .reveal { width: min(100%, 460px); margin-inline: auto; }
+  .gifting { grid-template-columns: 1fr; }
+  .gifting > img { order: -1; min-height: 0; aspect-ratio: 1.15; }
+  .gifting ul { gap: 0 1.2rem; }
+  .gifting li { font-size: 0.9375rem; }
+  .how .inner { grid-template-columns: 1fr; padding-block: 2.2rem; }
+  .how ol { grid-template-columns: 1fr; gap: 1rem; }
   .nakshi { grid-template-columns: 1fr; }
   .nakshi > img { min-height: 0; aspect-ratio: 1.35; }
   .about dl div { grid-template-columns: 1fr; gap: 0.15rem; }

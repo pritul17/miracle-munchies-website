@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import menu from './content/menu.json';
-import { cravings, custom, hero, nakshi, promise, wa } from './content/site.js';
+import { cravings, custom, gifting, hero, how, nakshi, promise, wa } from './content/site.js';
 import { Chat, Footer, Header, hello, useGoToHash } from './shared.jsx';
 import { Button, Star, url } from './ui.jsx';
 
@@ -139,6 +139,35 @@ function Custom() {
   );
 }
 
+function Gifting() {
+  const items = menu.find((c) => c.id === 'gifting').items;
+  return (
+    <section className="gifting" id="gifting">
+      <div className="about">
+        <h2>{gifting.title}</h2>
+        <p className="lead">{gifting.text}</p>
+        <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
+        <div className="pair">
+          <Button href={wa(gifting.ask)}>Ask about gifting</Button>
+          <a href={url('menu/#gifting')}>See it on the menu</a>
+        </div>
+      </div>
+      <img src={url('menu/gifting-900.webp')} width="900" height="900" loading="lazy" alt={gifting.alt} />
+    </section>
+  );
+}
+
+function How() {
+  return (
+    <section className="how" id="how">
+      <div className="inner">
+        <h2>{how.title}</h2>
+        <ol>{how.steps.map(([t, d]) => <li key={t}><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+      </div>
+    </section>
+  );
+}
+
 function Nakshi() {
   return (
     <section className="nakshi" id="nakshi">
@@ -157,7 +186,7 @@ export default function App() {
   return (
     <>
       <Header home />
-      <main><Hero /><Cravings /><Custom /><Nakshi /></main>
+      <main><Hero /><Cravings /><Custom /><Gifting /><How /><Nakshi /></main>
       <Footer />
       <Chat />
     </>

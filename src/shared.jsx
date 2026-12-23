@@ -22,7 +22,7 @@ export function Header({ home }) {
     <header className={`bar ${solid ? 'solid' : ''}`}>
       <a className="brand" href={home ? '#top' : url('')} aria-label="Miracle Munchies home"><img src={url('brand/logo-rose.webp')} width="480" height="487" alt="Miracle Munchies, Addictively Delicious" /></a>
       <nav aria-label="Main">
-        <a href={url('menu/')} aria-current={home ? undefined : 'page'}>Menu</a><a href={at('#custom')}>Custom cakes</a><a href={at('#nakshi')}>About</a>
+        <a href={url('menu/')} aria-current={home ? undefined : 'page'}>Menu</a><a href={at('#custom')}>Custom cakes</a><a href={at('#gifting')}>Gifting</a><a href={at('#nakshi')}>About</a>
       </nav>
       <a className="pill" href={hello} target="_blank" rel="noopener">Order now</a>
     </header>
