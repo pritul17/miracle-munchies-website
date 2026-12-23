@@ -1,8 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/caprasimo/latin-400.css';
-import '@fontsource/poppins/latin-400.css';
-import '@fontsource/poppins/latin-700.css';
+import '@fontsource/italiana/latin-400.css';
+import '@fontsource-variable/source-serif-4/wght.css';
 import './styles.css';
 import App from './App.jsx';
 

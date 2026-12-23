@@ -13,39 +13,42 @@ export const wa = (text) =>
 export const orderLink = (item) =>
   wa(`Hi Miracle Munchies! I'd like to order: ${item}.`);
 
-export const hero = {
-  headline: '100% eggless cakes, baked at home in Ahmedabad',
-  cta: 'Order on WhatsApp',
+// The three opening pages. The cake stands between the two halves of each title.
+export const film = {
+  pages: [
+    { id: 'pour', title: ['Addictively', 'Delicious'], text: '100% eggless cakes, baked at home in Ahmedabad.', alt: 'Four chocolate cake layers bounce together and melted chocolate pours over them' },
+    { id: 'decor', title: ['Crowned', 'by hand'], text: 'Sugar flowers, chocolate curls, fresh berries and a little gold.', alt: 'Sugar flowers, berries, chocolate curls and gold leaf land on the cake' },
+    { id: 'pack', title: ['Packed', 'for you'], text: 'Boxed and ready for your celebration.', alt: 'The cake comes down into a rose Miracle Munchies box with a clear window, and the lid closes' },
+  ],
 };
 
-// deep = panel colour (white text must stay readable on it), tint = page and card colour.
+export const flavours = {
+  title: 'Pick your flavour',
+  text: 'Tap a cake to ask about it on WhatsApp.',
+  note: 'Pictures on this page are computer-made previews. Photos of Nakshi’s own cakes will replace them.',
+};
+
 // DRAFT: Nakshi to check each line. PICTURES: AI preview images, replace with her photos before launch.
 export const cakes = [
-  { id: 'strawberry', item: 'Strawberry Cake', name: ['Strawberry', 'Cake'], line: 'Soft pink cream with a flower of fresh strawberries.', deep: '#A2485F', tint: '#FBE3E6', crumbs: ['#D8323C', '#F3B4BF', '#FFF3F1'] },
-  { id: 'truffle', item: 'Dark Chocolate Truffle', name: ['Dark Choc', 'Truffle'], line: 'Glossy dark ganache, chocolate curls and a ring of truffles.', deep: '#4B2C25', tint: '#EFE0D6', crumbs: ['#3A1F19', '#7A4A36', '#D9A441'] },
-  { id: 'pistachio', item: 'Saffron Pistachio', name: ['Saffron', 'Pistachio'], line: 'Crushed pistachio, strands of saffron and rose petals.', deep: '#5C692F', tint: '#ECEFD3', crumbs: ['#7D9438', '#C4D07A', '#A81E4B'] },
-  { id: 'pineapple', item: 'Pineapple Infused', name: ['Pineapple', 'Infused'], line: 'Juicy pineapple, whipped cream and a cherry on every swirl.', deep: '#95600C', tint: '#FCEDC4', crumbs: ['#F2C230', '#FFF6DC', '#C81E25'] },
-  { id: 'redvelvet', item: 'Red Velvet Reverie', name: ['Red Velvet', 'Reverie'], line: 'Deep red sponge crumbs around swirls of ivory cream.', deep: '#7B1F2B', tint: '#F7E0DB', crumbs: ['#7B1F2B', '#A93240', '#FFF4DF'] },
-  { id: 'biscoff', item: 'Biscoff Brilliance', name: ['Biscoff', 'Brilliance'], line: 'Caramel biscuit glaze, piped cream and plenty of crunch.', deep: '#874C1F', tint: '#F8E3CB', crumbs: ['#A8622A', '#D99C5C', '#F6DDB9'] },
+  { id: 'strawberry', item: 'Strawberry Cake', name: ['Strawberry', 'Cake'], line: 'Soft pink cream with a flower of fresh strawberries.', crumbs: ['#D8323C', '#F3B4BF', '#FFF3F1'] },
+  { id: 'truffle', item: 'Dark Chocolate Truffle', name: ['Dark Choc', 'Truffle'], line: 'Glossy dark ganache, chocolate curls and a ring of truffles.', crumbs: ['#3A1F19', '#7A4A36', '#D9A441'] },
+  { id: 'pistachio', item: 'Saffron Pistachio', name: ['Saffron', 'Pistachio'], line: 'Crushed pistachio, strands of saffron and rose petals.', crumbs: ['#7D9438', '#C4D07A', '#A81E4B'] },
+  { id: 'pineapple', item: 'Pineapple Infused', name: ['Pineapple', 'Infused'], line: 'Juicy pineapple, whipped cream and a cherry on every swirl.', crumbs: ['#F2C230', '#FFF6DC', '#C81E25'] },
+  { id: 'redvelvet', item: 'Red Velvet Reverie', name: ['Red Velvet', 'Reverie'], line: 'Deep red sponge crumbs around swirls of ivory cream.', crumbs: ['#7B1F2B', '#A93240', '#FFF4DF'] },
+  { id: 'biscoff', item: 'Biscoff Brilliance', name: ['Biscoff', 'Brilliance'], line: 'Caramel biscuit glaze, piped cream and plenty of crunch.', crumbs: ['#A8622A', '#D99C5C', '#F6DDB9'] },
 ];
 
 export const promise = {
-  title: 'All of it is eggless. All of it is delicious.',
   points: [
     ['100% eggless', 'Every cake, cookie and brownie on the menu. No need to ask.'],
-    ['Made with care', 'Top-notch quality and precision in everything we bake.'],
+    ['Top-notch quality', 'Good ingredients and precision in everything we bake.'],
     ['Clean kitchen', 'Strict hygiene at every stage, from mixing to packing.'],
   ],
 };
 
-export const shelf = {
-  title: 'Pick your cake',
-  note: 'Preview pictures. Photos of Nakshi’s own cakes will go here.',
-};
-
 export const menuText = {
-  title: 'And here’s the whole menu',
-  intro: 'All the cakes, plus brownies, breads and even crisps. Choose a shelf, then tap anything to ask about it on WhatsApp.',
+  title: 'The whole menu',
+  intro: 'All the cakes, plus brownies, breads and even crisps. Open a shelf, then tap anything to ask about it on WhatsApp.',
 };
 
 export const custom = {
