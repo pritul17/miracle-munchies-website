@@ -20,11 +20,14 @@ export const hero = {
   alt: 'Red velvet cake with ivory cream, glossy dark red sauce, chocolate truffles and sugar flowers, standing in a pool of sauce',
 };
 
-export const flavours = {
-  title: 'Signature flavours',
-  note: 'Cake pictures on this page are computer-made previews. Photos of Nakshi’s own cakes will replace them.',
+export const box = {
+  title: 'Packed with love',
+  text: 'Every cake leaves the kitchen in its own Miracle Munchies box, ready for your celebration.',
+  note: 'Cake and box pictures on this page are computer-made previews. Photos of Nakshi’s own cakes will replace them.',
+  alt: 'Rose Miracle Munchies box with a clear window and the red velvet cake inside',
 };
 
+// Not on the page for now. Kept for the menu page, which is still to be designed (full list in menu.json).
 // DRAFT: Nakshi to check each line. PICTURES: AI preview images, replace with her photos before launch.
 export const cakes = [
   { id: 'strawberry', item: 'Strawberry Cake', line: 'Soft pink cream with a flower of fresh strawberries.' },

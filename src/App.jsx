@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import menu from './content/menu.json';
-import { cakes, custom, flavours, hero, menuText, nakshi, order, orderLink, promise, site, wa } from './content/site.js';
-import { Button, CakeImage, Chevron, WhatsAppIcon, url } from './ui.jsx';
+import { useEffect, useState } from 'react';
+import { box, custom, hero, nakshi, order, promise, site, wa } from './content/site.js';
+import { Button, Star, WhatsAppIcon, url } from './ui.jsx';
 
 const hello = wa("Hi Miracle Munchies! I'd like to order ");
 
@@ -15,9 +14,9 @@ function Header() {
   }, []);
   return (
     <header className={`bar ${solid ? 'solid' : ''}`}>
-      <a className="brand" href="#top" aria-label="Miracle Munchies home">Miracle Munchies<small>Addictively Delicious</small></a>
+      <a className="brand" href="#top" aria-label="Miracle Munchies home"><img src={url('brand/logo-rose.webp')} width="480" height="487" alt="Miracle Munchies, Addictively Delicious" /></a>
       <nav aria-label="Main">
-        <a className="wide" href="#flavours">Flavours</a><a href="#menu">Menu</a><a className="wide" href="#custom">Custom cakes</a><a className="wide" href="#nakshi">About</a>
+        <a href="#custom">Custom cakes</a><a className="wide" href="#nakshi">About</a>
       </nav>
       <a className="pill" href="#order">Order</a>
     </header>
@@ -47,59 +46,26 @@ function Hero() {
         ))}
       </div>
       <div className="hero-text">
-        <p className="small">{hero.small}</p>
+        <p className="small"><Star />{hero.small}</p>
         <h1>{hero.title[0]} <span>{hero.title[1]}</span></h1>
         <p>{hero.text}</p>
         <Button href={hello}>Order on WhatsApp <span aria-hidden="true">→</span></Button>
       </div>
-      <a className="cue" href="#flavours"><i aria-hidden="true" />See the flavours</a>
+      <a className="cue" href="#packed"><i aria-hidden="true" />See more</a>
     </section>
   );
 }
 
-function Flavours() {
-  const row = useRef(null);
-  const [edge, setEdge] = useState([true, false]);
-  const look = () => { const r = row.current; setEdge([r.scrollLeft < 4, r.scrollLeft + r.clientWidth > r.scrollWidth - 4]); };
-  const slide = (d) => { const r = row.current; r.scrollBy({ left: d * (r.firstElementChild.offsetWidth + 24), behavior: 'smooth' }); };
+function Packed() {
   return (
-    <section className="flavours" id="flavours">
-      <h2>{flavours.title}</h2>
-      <div className="slider">
-        <button type="button" className="arrow" aria-label="Previous cakes" disabled={edge[0]} onClick={() => slide(-1)}><Chevron back /></button>
-        <ul ref={row} onScroll={look} tabIndex={-1}>
-          {cakes.map((c) => (
-            <li key={c.id}>
-              <a href={orderLink(c.item)} target="_blank" rel="noopener" aria-label={`Ask about ${c.item} on WhatsApp`}>
-                <span className="tile"><CakeImage id={c.id} sizes="(min-width: 900px) 24vw, 62vw" /></span>
-                <h3>{c.item}</h3>
-                <p>{c.line}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <button type="button" className="arrow" aria-label="Next cakes" disabled={edge[1]} onClick={() => slide(1)}><Chevron /></button>
-      </div>
-      <p className="note">{flavours.note}</p>
-    </section>
-  );
-}
-
-function Menu() {
-  const [open, setOpen] = useState(menu[0].id);
-  const shelf = menu.find((g) => g.id === open);
-  return (
-    <section className="menu" id="menu">
-      <div className="inner">
-        <div className="menu-head"><h2>{menuText.title}</h2><p>{menuText.intro}</p></div>
-        <div className="menu-body">
-          <div className="shelves" role="group" aria-label="Menu sections">
-            {menu.map((g) => <button key={g.id} type="button" aria-pressed={g.id === open} onClick={() => setOpen(g.id)}>{g.name}</button>)}
-          </div>
-          <ul className="items" key={open} aria-label={shelf.name} aria-live="polite">
-            {shelf.items.map((item) => <li key={item}><a href={orderLink(`${item} (${shelf.name})`)} target="_blank" rel="noopener">{item}</a></li>)}
-          </ul>
+    <section className="packed" id="packed">
+      <div className="inner split">
+        <div>
+          <h2>{box.title}</h2>
+          <p className="lead">{box.text}</p>
+          <p className="note">{box.note}</p>
         </div>
+        <img src={url('hero/box.webp')} width="1103" height="1050" loading="lazy" alt={box.alt} />
       </div>
     </section>
   );
@@ -168,7 +134,7 @@ export default function App() {
   return (
     <>
       <Header />
-      <main><Hero /><Flavours /><Menu /><Custom /><Nakshi /></main>
+      <main><Hero /><Packed /><Custom /><Nakshi /></main>
       <Order />
       <a className="chat" href={hello} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><WhatsAppIcon /></a>
     </>

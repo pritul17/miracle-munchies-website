@@ -1,15 +1,8 @@
 // Picture addresses, so the site also works from a sub-folder
 export const url = (path) => `${import.meta.env.BASE_URL}${path}`;
 
-export function CakeImage({ id, sizes, alt = '' }) {
-  return (
-    <img
-      src={url(`cakes/${id}-480.webp`)}
-      srcSet={`${url(`cakes/${id}-480.webp`)} 480w, ${url(`cakes/${id}-900.webp`)} 900w`}
-      sizes={sizes} width="900" height="900" alt={alt} loading="lazy" draggable="false"
-    />
-  );
-}
+// The four-point star from her logo
+export const Star = () => <svg className="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7.6 4.4 11 12 12-7.600 1-11 4.400-12 12-1-7.600-4.400-11-12-12C7.600 11 11 7.600 12 0z" fill="currentColor" /></svg>;
 
 export function WhatsAppIcon() {
   return (
@@ -19,8 +12,6 @@ export function WhatsAppIcon() {
     </svg>
   );
 }
-
-export const Chevron = ({ back }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={back ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} /></svg>;
 
 export function Button({ href, children, light }) {
   const out = href.startsWith('http');
