@@ -31,7 +31,7 @@ function Pour() {
   const label = { playing: 'Pause the pour', paused: 'Carry on', done: 'Pour again' }[state];
   return (
     <>
-      <video ref={film} className={`pour ${state}`} src={url(`hero/pour-${kind}.mp4`)} poster={url(`hero/start-${kind}.webp`)} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} onEnded={() => setState('done')} onError={() => setShow(false)} />
+      <video ref={film} className={`pour ${state}`} src={url(`hero/pour-${kind}-2.mp4`)} poster={url(`hero/start-${kind}-2.webp`)} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} onEnded={() => setState('done')} onError={() => setShow(false)} />
       <button type="button" className="again" onClick={press} aria-label={label} title={label}>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           {{ playing: <path d="M9 7v10M15 7v10" />, paused: <path d="M9 6.5v11l8.5-5.5z" />, done: <path d="M6 12a6.5 6.5 0 1 0 2.2-4.9M8.500 3.500v4h4" /> }[state]}
@@ -46,8 +46,8 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <picture>
-        <source media="(max-width: 819px)" srcSet={`${url('hero/room-phone-1100.webp')} 1100w, ${url('hero/room-phone.webp')} 1840w`} sizes="180vw" width="1840" height="3020" />
-        <img src={url('hero/room-3300.webp')} srcSet={`${url('hero/room-1800.webp')} 1800w, ${url('hero/room-3300.webp')} 3317w`} sizes="150vw" width="3317" height="1767" alt={hero.alt} fetchPriority="high" />
+        <source media="(max-width: 819px)" srcSet={`${url('hero/cake-phone-1100.webp')} 1100w, ${url('hero/cake-phone.webp')} 1840w`} sizes="180vw" width="1840" height="3020" />
+        <img src={url('hero/cake-3300.webp')} srcSet={`${url('hero/cake-1800.webp')} 1800w, ${url('hero/cake-3300.webp')} 3317w`} sizes="150vw" width="3317" height="1767" alt={hero.alt} fetchPriority="high" />
       </picture>
       <Pour />
       <div className="inner">
