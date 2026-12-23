@@ -1,27 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { cravings, custom, hero, nakshi, note, promise, site, wa } from './content/site.js';
-import { Button, Star, WhatsAppIcon, url } from './ui.jsx';
-
-const hello = wa("Hi Miracle Munchies! I'd like to order ");
-
-function Header() {
-  const [solid, setSolid] = useState(false);
-  useEffect(() => {
-    const f = () => setSolid(window.scrollY > 300);
-    f();
-    window.addEventListener('scroll', f, { passive: true });
-    return () => window.removeEventListener('scroll', f);
-  }, []);
-  return (
-    <header className={`bar ${solid ? 'solid' : ''}`}>
-      <a className="brand" href="#top" aria-label="Miracle Munchies home"><img src={url('brand/logo-rose.webp')} width="480" height="487" alt="Miracle Munchies, Addictively Delicious" /></a>
-      <nav aria-label="Main">
-        <a href="#cravings">Our cakes</a><a href="#custom">Custom cakes</a><a href="#nakshi">About</a>
-      </nav>
-      <a className="pill" href={hello} target="_blank" rel="noopener">Order now</a>
-    </header>
-  );
-}
+import menu from './content/menu.json';
+import { cravings, custom, hero, nakshi, promise, wa } from './content/site.js';
+import { Chat, Footer, Header, hello, useGoToHash } from './shared.jsx';
+import { Button, Star, url } from './ui.jsx';
 
 /* Crumbs and truffles drifting round the cake: [picture, left %, top %, size %, turn, seconds] */
 const bits = [[4, 86, 6, 6, 0, 9], [0, 4, 14, 4.4, 20, 8], [2, 91, 38, 3.4, 140, 7], [3, 14, 2, 2.4, 200, 10], [1, 76, 1, 2, 80, 8]];
@@ -50,16 +31,17 @@ function Hero() {
 function Cravings() {
   return (
     <section className="cravings" id="cravings">
-      <div className="inner head">
+      <div className="head">
         <h2>{cravings.title}</h2>
-        <p>{cravings.text}</p>
+        <a href={url('menu/')}>See the full menu</a>
       </div>
       <ul className="wall">
-        {cravings.items.map((c) => (
+        {menu.map((c) => (
           <li key={c.id}>
-            <a href={wa(`Hi Miracle Munchies! I'd like ${c.ask}. Which ones can you make for me?`)} target="_blank" rel="noopener">
-              <img src={url(`cakes/close-${c.id}.webp`)} width="860" height="1125" loading="lazy" alt="" />
-              <div><h3>{c.name}</h3><p>{c.cakes}</p></div>
+            <a href={url(`menu/#${c.id}`)}>
+              <span><img src={url(`menu/${c.id}-480.webp`)} srcSet={`${url(`menu/${c.id}-480.webp`)} 480w, ${url(`menu/${c.id}-900.webp`)} 900w`} sizes="(max-width: 819px) 46vw, 23vw" width="900" height="900" loading="lazy" alt="" /></span>
+              <h3>{c.name}</h3>
+              <p>{c.items.length} to choose from</p>
             </a>
           </li>
         ))}
@@ -137,26 +119,13 @@ function Nakshi() {
 }
 
 export default function App() {
+  useGoToHash();
   return (
     <>
-      <Header />
+      <Header home />
       <main><Hero /><Cravings /><Custom /><Nakshi /></main>
-      <footer className="foot">
-        <div className="inner">
-          <img src={url('brand/logo-white.webp')} width="480" height="487" loading="lazy" alt="Miracle Munchies, Addictively Delicious" />
-          <address>
-            <a href={`tel:+${site.whatsapp}`}>{site.phone}</a>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
-            <span>{site.area}</span>
-          </address>
-          <div className="fine">
-            <p>{note}</p>
-            <a href="https://nyxtree.com/work/miracle-munchies" target="_blank" rel="noopener">Website by NyxTree</a>
-          </div>
-        </div>
-      </footer>
-      <a className="chat" href={hello} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><WhatsAppIcon /></a>
+      <Footer />
+      <Chat />
     </>
   );
 }
