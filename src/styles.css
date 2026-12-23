@@ -1,0 +1,53 @@
+:root {
+  --rose: #b5627a;
+  --deep-rose: #8b3a50;
+  --cream: #f5ede3;
+  --white: #ffffff;
+  --cocoa: #5a3e34;
+  --caramel: #c0763a;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--cocoa);
+  font: 400 1.0625rem/1.6 Poppins, system-ui, sans-serif;
+}
+
+main {
+  min-height: 100svh;
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+h1 {
+  margin: 1.25rem 0 0.5rem;
+  color: var(--deep-rose);
+  font: 400 clamp(3rem, 13vw, 7rem)/0.95 'Bagel Fat One', system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+.badge { padding: 0.35rem 1rem; border: 2px solid var(--deep-rose); border-radius: 99px; color: var(--deep-rose); font-weight: 700; }
+.tagline { font-size: 1.375rem; font-weight: 700; }
+.intro { max-width: 32ch; margin-top: 0.75rem; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 2rem;
+  padding: 0 1.75rem;
+  border-radius: 99px;
+  background: var(--deep-rose);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:focus-visible { outline: 3px solid var(--cocoa); outline-offset: 3px; }
