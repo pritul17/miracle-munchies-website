@@ -4,8 +4,9 @@ import { cravings, custom, hero, nakshi, promise, wa } from './content/site.js';
 import { Chat, Footer, Header, hello, useGoToHash } from './shared.jsx';
 import { Button, Star, url } from './ui.jsx';
 
-/* Crumbs and truffles drifting round the cake: [picture, left %, top %, size %, turn, seconds] */
-const bits = [[4, 86, 6, 6, 0, 9], [0, 4, 14, 4.4, 20, 8], [2, 91, 38, 3.4, 140, 7], [3, 14, 2, 2.4, 200, 10], [1, 76, 1, 2, 80, 8]];
+/* The stage is a square picture that starts right under the header. The cake stands low in it, so there is
+   a clear path above for sauce to be poured from the top. A square video can replace the picture as it is. */
+const bits = [[4, 80, 21, 6, 0, 9], [0, 9, 33, 4.6, 20, 8], [2, 90, 47, 3.4, 140, 7], [3, 20, 17, 2.6, 200, 10], [1, 71, 13, 2.2, 80, 8]];
 
 function Hero() {
   return (
@@ -14,11 +15,11 @@ function Hero() {
         <div className="hero-text">
           <p className="small"><Star />{hero.small}</p>
           <h1>{hero.title[0]} <span>{hero.title[1]}</span></h1>
-          <p>{hero.text}</p>
+          <p className="about-us">{hero.text}</p>
           <Button href={hello} light>Order on WhatsApp</Button>
         </div>
-        <div className="hero-cake">
-          <img src={url('hero/cake.webp')} srcSet={`${url('hero/cake-900.webp')} 900w, ${url('hero/cake.webp')} 1500w`} sizes="(max-width: 819px) 125vw, 68vw" width="1500" height="1120" alt={hero.alt} fetchPriority="high" />
+        <div className="stage">
+          <img src={url('hero/stage.webp')} srcSet={`${url('hero/stage-900.webp')} 900w, ${url('hero/stage.webp')} 1400w`} sizes="(max-width: 819px) 118vw, 640px" width="1400" height="1400" alt={hero.alt} fetchPriority="high" />
           <div className="bits" aria-hidden="true">
             {bits.map(([n, x, y, w, turn, s], i) => <img key={i} src={url(`hero/bit-${n}.webp`)} width="180" height="180" alt="" style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, '--turn': `${turn}deg`, animationDuration: `${s}s`, animationDelay: `${-i * 2}s` }} />)}
           </div>
