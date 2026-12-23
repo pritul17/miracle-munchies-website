@@ -67,32 +67,28 @@ h3 { color: var(--ink); font-size: 1.125rem; font-weight: 600; line-height: 1.3;
 .page-pack { background: var(--blush); }
 .page::after { top: auto; bottom: 0; }
 .page-pour::after { display: none; }
-.page .art-left { top: 62%; } .page .art-right { top: 12%; }
-.page-pour .art-left { top: 46%; }
+.page .art-left { top: 67%; } .page .art-right { top: 12%; }
+.page-pour .art-left { left: -3.5vw; top: 13%; }
 
-.big { position: absolute; z-index: 1; color: var(--ink); font-size: min(7.9vw, 17.5vh); line-height: 0.95; letter-spacing: -0.015em; white-space: nowrap; }
-.page:not(.page-pour) .big { inset: 0; }
-.page:not(.page-pour) .big span { position: absolute; top: 33%; width: calc(50% - var(--gap) / 2 - var(--gutter)); text-align: center; }
-.page:not(.page-pour) .big span:first-child { left: var(--gutter); }
-.page:not(.page-pour) .big span:last-child { right: var(--gutter); }
-.page-pour .big { inset: auto 0; bottom: calc(100% - var(--cake-top) - 0.2em); color: var(--cream); font-size: min(9.7vw, 25vh); text-align: center; word-spacing: 0.08em; transform: translateX(-0.3em); }
-.side { position: absolute; z-index: 1; left: var(--gutter); top: 60%; width: calc(50% - var(--gap) / 2 - var(--gutter)); padding-inline: 1.5rem; font-size: clamp(1.25rem, 1.35vw, 1.7rem); line-height: 1.45; text-align: center; text-wrap: balance; }
-.page > .button { position: absolute; z-index: 1; right: calc(var(--gutter) + (50% - var(--gap) / 2 - var(--gutter)) / 2); top: 60%; transform: translateX(50%); white-space: nowrap; }
+.big { position: absolute; z-index: 1; inset: calc(var(--bar) + 2.4vh) 0 auto; color: var(--ink); font-size: min(9vw, 15.5vh); line-height: 0.95; letter-spacing: -0.015em; text-align: center; white-space: nowrap; }
+.page-pour .big { color: var(--cream); word-spacing: 0.2em; transform: translateX(-0.33em); }
+.side { position: absolute; z-index: 1; left: var(--gutter); top: 57%; width: calc(50% - var(--gap) / 2 - var(--gutter)); padding-inline: 1.5rem; font-size: clamp(1.25rem, 1.35vw, 1.7rem); line-height: 1.45; text-align: center; text-wrap: balance; }
+.page > .button { position: absolute; z-index: 1; right: calc(var(--gutter) + (50% - var(--gap) / 2 - var(--gutter)) / 2); top: 57%; transform: translateX(50%); white-space: nowrap; }
 
 .carry, .front { position: absolute; inset: 0; pointer-events: none; }
 .front { will-change: transform; }
-.world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: var(--world); transform-origin: 0 0; }
+.world { position: absolute; left: 0; top: 0; width: 704px; height: 800px; transform: var(--world); transform-origin: 0 0; }
 .world > * { position: absolute; }
 .world img { max-width: none; }
-.shadow { left: 1025px; top: 905px; width: 630px; height: 130px; background: radial-gradient(closest-side, rgb(50 14 20 / 0.62) 30%, rgb(50 14 20 / 0.26) 70%, transparent); }
-.cake { left: 1000px; top: 0; width: 752px; height: 1040px; transform-origin: 340px 1005px; will-change: transform; }
+.shadow { left: -40px; top: 590px; width: 786px; height: 250px; background: radial-gradient(closest-side, rgb(50 14 20 / 0.6) 45%, rgb(50 14 20 / 0.24) 78%, transparent); }
+.cake { inset: 0; transform-origin: 353px 688px; will-change: transform; }
 .cake > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cake canvas { top: -400px; height: 1440px; }
-.box-back { left: 1010px; top: 130px; width: 630px; height: 930px; }
-.box-front { left: 1010px; top: 130px; width: 630px; height: 930px; }
-.lid { inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.cake canvas { top: -400px; height: 1200px; }
+.box-back { left: -7px; top: 119px; width: 709px; height: 718px; }
+.box-front { left: 17px; top: 158px; width: 671px; height: 646px; }
+.lid { inset: 0; width: 704px; height: 800px; overflow: visible; }
 .lid-in { fill: #d9b0a8; } .lid-out { fill: #c17776; } .lid-edge { fill: #a8595d; }
-.glint { inset: 0; clip-path: polygon(1118px 238px, 1540px 242px, 1540px 958px, 1118px 950px); opacity: 0; background: linear-gradient(112deg, transparent 44%, rgb(255 240 228 / 0.3) 48%, rgb(255 240 228 / 0.08) 51%, rgb(255 240 228 / 0.2) 52.5%, transparent 55%) 0 0 / 200% 100%; }
+.glint { inset: 0; clip-path: polygon(64px 347px, 525px 380px, 525px 738px, 64px 705px); opacity: 0; background: linear-gradient(112deg, transparent 44%, rgb(255 240 228 / 0.3) 48%, rgb(255 240 228 / 0.08) 51%, rgb(255 240 228 / 0.2) 52.5%, transparent 55%) 0 0 / 200% 100%; }
 .shut .glint { animation: glint 1.4s ease-in-out; }
 @keyframes glint { from { opacity: 1; background-position: 78% 0; } to { opacity: 1; background-position: 8% 0; } }
 .source { position: absolute; left: 0; bottom: 0; width: 2px; height: 2px; opacity: 0.01; pointer-events: none; }
@@ -228,14 +224,14 @@ h3 { color: var(--ink); font-size: 1.125rem; font-weight: 600; line-height: 1.3;
 
 /* Upright screens: lettering above the cake, words and button below it */
 @media (max-aspect-ratio: 1/1) {
-  .page .big, .page:not(.page-pour) .big { inset: calc(var(--bar) + 2.4vh) 0 auto; font-size: min(12.6vw, 7.4vh); text-align: center; }
-  .page:not(.page-pour) .big span { position: static; }
+  .big { font-size: min(12.6vw, 7.4vh); }
   .page-pour .big { font-size: min(19.5vw, 10vh); line-height: 0.92; white-space: normal; transform: none; }
   .page-pour .big span { display: block; }
   .side { inset: auto 0 calc(max(1.2rem, 2.4vh) + 62px); width: auto; padding-inline: 1.75rem; color: var(--cocoa); font-size: 1.125rem; line-height: 1.35; }
   .page > .button { inset: auto 1.5rem max(1.2rem, 2.4vh); transform: none; }
-  .dots { right: 0.35rem; top: 44%; }
-  .page .art-left { top: 52%; } .page .art-right { top: 24%; }
+  .dots { inset: auto 0 calc(max(1.2rem, 2.4vh) + 112px); display: flex; justify-content: center; transform: none; color: var(--deep) !important; }
+  .dots button { height: 36px; }
+  .page .art-left, .page-pour .art-left { top: 17%; } .page .art-right { top: 19%; }
 }
 
 @media (max-width: 380px) { .mark { font-size: 1.05rem; } .mark img { width: 34px; } .top nav { gap: 0.7rem; } .top .button { padding-inline: 0.8rem; } }

@@ -14,13 +14,13 @@ export function makeSteps({ sections, film, still }) {
   const busy = () => gliding || film.busy();
 
   const glide = (to) => {
-    const from = y(), t0 = performance.now(), ms = still ? 1 : Math.min(850 + Math.abs(to - from) * 0.08, 1300);
+    const from = y(), t0 = performance.now(), ms = still ? 1 : Math.min(560 + Math.abs(to - from) * 0.06, 950);
     cancelAnimationFrame(gliding);
     const step = (now) => {
       const t = Math.min(Math.max((now - t0) / ms, 0), 1);
       const e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
       window.scrollTo({ top: from + (to - from) * e, behavior: 'instant' });
-      if (t < 1) gliding = requestAnimationFrame(step); else { gliding = 0; calm = now + 60; if (y() > 2) film.leave(); }
+      if (t < 1) gliding = requestAnimationFrame(step); else { gliding = 0; calm = now + 30; if (y() > 2) film.leave(); }
     };
     gliding = requestAnimationFrame(step);
   };

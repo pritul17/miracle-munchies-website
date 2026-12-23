@@ -13,11 +13,11 @@ export const wa = (text) =>
 export const orderLink = (item) =>
   wa(`Hi Miracle Munchies! I'd like to order: ${item}.`);
 
-// The three opening pages. The cake stands between the two halves of each title.
+// The three opening pages.
 export const film = {
   pages: [
-    { id: 'pour', title: ['Addictively', 'Delicious'], text: '100% eggless cakes, baked at home in Ahmedabad.', alt: 'Four chocolate cake layers bounce together and melted chocolate pours over them' },
-    { id: 'decor', title: ['Crowned', 'by hand'], text: 'Sugar flowers, chocolate curls, fresh berries and a little gold.', alt: 'Sugar flowers, berries, chocolate curls and gold leaf land on the cake' },
+    { id: 'pour', title: ['Addictively', 'Delicious'], text: '100% eggless cakes, baked at home in Ahmedabad.', alt: 'An ivory and red velvet cake drops in, and thick red velvet sauce pours over it without stopping' },
+    { id: 'decor', title: ['Crowned', 'by hand'], text: 'Truffles, chocolate curls, sugar flowers and a little gold.', alt: 'Red chocolate truffles, curls, sugar flowers and gold pearls land on the cake' },
     { id: 'pack', title: ['Packed', 'for you'], text: 'Boxed and ready for your celebration.', alt: 'The cake comes down into a rose Miracle Munchies box with a clear window, and the lid closes' },
   ],
 };

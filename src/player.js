@@ -11,9 +11,10 @@ import { url } from './ui.jsx';
 const vert = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 const frag = `precision highp float;varying vec2 v;uniform sampler2D t;uniform float pour;
 void main(){
-  float y=(v.y*1440.-400.)/1040.;
-  float k=clamp(y,mix(.004,.11,pour),.996)*.5;
+  float y=(v.y*1200.-400.)/800.;
+  float k=clamp(y,mix(.004,.03,pour),.996)*.5;
   vec3 c=texture2D(t,vec2(v.x,k)).rgb;
+  c=mix(c,1.-(1.-c)*(1.-c),.2);
   float a=smoothstep(.12,.88,texture2D(t,vec2(v.x,.5+k)).r);
   a*=max(pour,smoothstep(0.,.05,y));
   gl_FragColor=vec4(c*a,a);
@@ -45,16 +46,16 @@ function painter(canvas) {
 
 /*
   The order of the films: join > pour (repeats) > decor. Each starts on the
-  picture the last one ends on. The decor waits until the cake has landed.
-  Scrolling back up takes the decor off again.
+  picture the last one ends on. Going to page 2 lets the pour finish its round
+  and then the decor lands. Scrolling back up takes the decor off again.
 */
 const arrives = { join: 0, pour: 0, 'decor-back': 0, decor: 1 };
-const POUR_ENDED = 0.86; // seconds into `decor`: the pour has stopped, nothing has dropped yet
+const SPEED = { join: 1.2, pour: 1, decor: 1.45, 'decor-back': 1.2 };
 
 export function makePlayer({ canvas, videos, onFirstFrame, onRefused, onFail }) {
   const paint = painter(canvas);
   if (!paint) return null;
-  const s = { now: null, coming: null, goal: 0, paused: false, away: false, held: false, waiting: false };
+  const s = { now: null, coming: null, goal: 0, paused: false, away: false, held: false };
   let drawn = '';
   const load = (...names) => names.forEach((n) => { const v = videos[n]; if (!v.getAttribute('src')) v.src = url(`scene/${n}.mp4`); });
   const stopped = () => s.paused || s.away;
@@ -68,11 +69,11 @@ export function makePlayer({ canvas, videos, onFirstFrame, onRefused, onFail }) 
   const show = (name, { from = 0, atEnd } = {}) => {
     load(name);
     const v = videos[name];
-    s.coming = name; s.held = !!atEnd && name !== 'pour'; s.waiting = false; v.muted = true;
+    s.coming = name; s.held = !!atEnd && name !== 'pour'; v.muted = true;
     const ready = () => {
       if (s.coming !== name) return;
       const to = atEnd ? (name === 'pour' ? 0 : v.duration - 0.03) : Math.max(0, typeof from === 'function' ? from(v.duration) : from);
-      v.playbackRate = !atEnd && arrives[name] !== s.goal ? 2 : 1;
+      v.loop = name === 'pour'; v.playbackRate = SPEED[name] * (!atEnd && arrives[name] !== s.goal ? 1.7 : 1);
       if (Math.abs(v.currentTime - to) > 0.01) { v.addEventListener('seeked', () => swap(name), { once: true }); v.currentTime = to; } else if (v.readyState >= 2) swap(name); else v.addEventListener('loadeddata', () => swap(name), { once: true });
       if (!atEnd || name === 'pour') play(v);
     };
@@ -91,7 +92,12 @@ export function makePlayer({ canvas, videos, onFirstFrame, onRefused, onFail }) 
   videos.join.addEventListener('playing', () => load('pour', 'decor'), { once: true });
 
   return {
-    start(goal) { s.goal = Math.min(goal, 1); if (s.goal) show('decor', { atEnd: true }); else show('join'); },
+    start(goal, wait = 0) {
+      s.goal = Math.min(goal, 1);
+      if (s.goal) { show('decor', { atEnd: true }); return; }
+      load('join');
+      setTimeout(() => { if (!s.over && !s.now && !s.coming) show(s.goal ? 'decor' : 'join'); }, wait); // after the cake has bounced
+    },
     goTo(to) {
       const goal = Math.min(to, 1);
       if (goal === s.goal) return;
@@ -100,37 +106,34 @@ export function makePlayer({ canvas, videos, onFirstFrame, onRefused, onFail }) 
       if (!name) return;
       const v = videos[name];
       if (s.paused) show(goal ? 'decor' : 'pour', { atEnd: true });
-      else if (s.held || name === 'pour') onward(arrives[name]);
-      else if (name === 'decor') { const t = v.currentTime; show('decor-back', { from: (d) => d - t / 2 - 0.02 }); } // turn round on the spot
-      else if (name === 'decor-back') { const left = v.duration - v.currentTime; show('decor', { from: left * 2 }); }
-      else v.playbackRate = arrives[name] === goal ? 1 : 2;
+      else if (s.held) onward(arrives[name]);
+      else if (name === 'pour') { v.loop = !goal; v.playbackRate = goal ? 2 : 1; } // finish this round first
+      else if (name === 'decor') { const t = v.currentTime; show('decor-back', { from: (d) => d - t / 3 - 0.02 }); } // turn round on the spot
+      else if (name === 'decor-back') { const left = v.duration - v.currentTime; show('decor', { from: left * 3 }); }
+      else v.playbackRate = SPEED[name] * (arrives[name] === goal ? 1 : 1.7);
     },
     pause(on, why = 'paused') {
       if (s[why] === on) return;
       s[why] = on;
       const v = videos[s.coming ?? s.now];
       if (!v) return;
-      if (stopped()) v.pause(); else if (!v.ended && !s.held && !s.waiting) play(v);
+      if (stopped()) v.pause(); else if (!v.ended && !s.held) play(v);
     },
     // Called before every screen refresh; only paints when the film has a new picture.
     // Returns true once the cake is fully dressed.
-    draw(landed) {
+    draw() {
       const v = videos[s.now];
       if (!v || v.readyState < 2) return false;
       const t = v.currentTime;
-      if (s.now === 'decor' && !s.coming) {
-        if (!landed && !s.waiting && !s.held && t >= POUR_ENDED && t < 1.6) { s.waiting = true; v.pause(); if (t > 0.95) v.currentTime = 0.92; }
-        if (landed && s.waiting) { s.waiting = false; play(v); }
-      }
       const key = s.now + Math.floor(t * 24 + 0.01);
       if (key !== drawn) {
-        const pouring = s.now === 'decor' ? t < 0.93 : s.now === 'decor-back' ? t > v.duration - 0.45 : true;
+        const pouring = s.now === 'decor' ? t < 1.4 : s.now === 'decor-back' ? t > v.duration - 0.47 : true;
         try { paint(v, pouring ? 1 : 0); } catch { onFail(); return false; }
         if (!drawn) onFirstFrame();
         drawn = key;
       }
       return s.now === 'decor' && (v.ended || s.held);
     },
-    stop() { Object.values(videos).forEach((v) => { v.onended = null; v.pause(); }); s.coming = null; },
+    stop() { Object.values(videos).forEach((v) => { v.onended = null; v.pause(); }); s.coming = null; s.over = true; },
   };
 }

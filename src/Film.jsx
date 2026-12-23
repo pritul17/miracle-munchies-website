@@ -9,20 +9,19 @@ const LAST = film.pages.length - 1;
 
 /*
   Three full pages and one cake that travels down through them.
-  1 Hero: the layers bounce together and chocolate keeps pouring.
+  1 Hero: the cake drops in, bounces, and red velvet sauce keeps pouring.
   2 The same cake comes down onto page 2, and the decor lands on it.
   3 The finished cake comes down into the open box, and the lid closes.
   Pages and cake move with the Web Animations API, which the graphics chip runs
   by itself, so a busy phone does not make them stutter.
-  Positions are in the pixels of the original 1920 wide picture; the cake stands
-  at x 1340 and its board touches the ground at y 1005.
+  Positions are in the pixels of the cake film, 704 x 800. The middle of the
+  cake's base is at FOOT, and its front edge touches the ground at FRONT.
 */
-const SMALL = 0.88, FOOT = [1340, 1005];
-const HALF = 1.29, TALL = 4.52, TURN = (-9 * Math.PI) / 180;
+const FOOT = [353, 688], FRONT = 791, SMALL = 0.76;
+const HALF = 1.17, TALL = 2.03, TURN = (-12 * Math.PI) / 180, VIEW = (19.6 * Math.PI) / 180, UNIT = 316 * SMALL;
 const project = (x, y, z) => {
-  const X = x * Math.cos(TURN) - y * Math.sin(TURN), Y = x * Math.sin(TURN) + y * Math.cos(TURN) + 24.6;
-  const px = 960 + (4976 * (X + 1.88)) / Y, py = -409.5 + (4976 * (6.65 - z)) / Y;
-  return [FOOT[0] + (px - FOOT[0]) * SMALL, FOOT[1] + (py - FOOT[1]) * SMALL];
+  const X = x * Math.cos(TURN) - y * Math.sin(TURN), Y = x * Math.sin(TURN) + y * Math.cos(TURN);
+  return [FOOT[0] + UNIT * X, FOOT[1] - UNIT * (Y * Math.sin(VIEW) + z * Math.cos(VIEW))];
 };
 const points = (list) => list.map((p) => p.map((n) => n.toFixed(1)).join()).join(' ');
 const OPEN = 1.9; // radians
@@ -30,10 +29,10 @@ function lidAt(angle) {
   const y = HALF - 2 * HALF * Math.cos(angle), z = TALL + 2 * HALF * Math.sin(angle);
   const a = project(-HALF, HALF, TALL), b = project(HALF, HALF, TALL), c = project(HALF, y, z), d = project(-HALF, y, z);
   const area = (b[0] - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (b[1] - a[1]);
-  return { top: points([a, b, c, d]), edge: points([d, c, project(HALF, y, z - 0.035), project(-HALF, y, z - 0.035)]), outside: area > 0 };
+  return { top: points([a, b, c, d]), edge: points([d, c, project(HALF, y, z - 0.03), project(-HALF, y, z - 0.03)]), outside: area > 0 };
 }
 const ease = (t) => t * t * (3 - 2 * t);
-const MOVE = 1050; // milliseconds from page to page
+const MOVE = 720; // milliseconds from page to page
 const GLIDE = 'cubic-bezier(0.62, 0.02, 0.18, 1)';
 
 export default function Film({ paused, setPaused }) {
@@ -50,14 +49,14 @@ export default function Film({ paused, setPaused }) {
 
     const layout = () => {
       const w = el.stage.clientWidth, h = el.stage.clientHeight, head = document.querySelector('.top').offsetHeight;
-      const tall = w / h < 1;
-      const foot = tall ? h - Math.max(150, h * 0.2) : h * 0.935;
-      const s = tall ? Math.min((foot - head - h * 0.115) / 910, (w * 0.8) / 565) : Math.min((foot - head - 6) / 910, w / 1600);
+      const tall = w / h < 1, title = tall ? h * 0.115 : Math.min(w * 0.09, h * 0.155) * 0.93 + h * 0.03;
+      const low = tall ? h - Math.max(150, h * 0.2) : h * 0.945;
+      const s = Math.min((low - head - title) / 672, tall ? (w * 0.9) / 665 : (w * 0.4) / 632);
+      const foot = low - Math.max(0, low - head - title - 672 * s) * (tall ? 0.4 : 0.3); // centre it when there is room to spare
       const set = (k, v) => el.stage.style.setProperty(k, v);
-      set('--world', `translate(${w / 2 - FOOT[0] * s}px, ${foot - FOOT[1] * s}px) scale(${s})`);
-      set('--floor', `${foot - 118 * s}px`); // where the hero's colour ends and the cake stands on cream
-      set('--cake-top', `${foot - 606 * s}px`);
-      set('--gap', `${Math.round(565 * s)}px`);
+      set('--world', `translate(${w / 2 - FOOT[0] * s}px, ${foot - FRONT * s}px) scale(${s})`);
+      set('--floor', `${foot - 112 * s}px`); // where the hero's colour ends and the cake stands on cream
+      set('--gap', `${Math.round(690 * s)}px`);
     };
 
     const drawLid = (angle) => {
@@ -78,7 +77,7 @@ export default function Film({ paused, setPaused }) {
       const away = window.scrollY > window.innerHeight * 0.9;
       player.current?.pause(away, 'away');
       if (away) return;
-      dressed = player.current?.draw(landed && at > 0) ?? false;
+      dressed = player.current?.draw() ?? false;
       // The lid closes when the finished cake stands in the box, and opens to let it out
       const close = at === 2 && landed && dressed && now - landedAt > 260;
       lid = Math.min(Math.max(lid + (close ? -dt / 420 : dt / 110), 0), OPEN);
@@ -96,10 +95,12 @@ export default function Film({ paused, setPaused }) {
     const move = (to) => {
       if (moving || to < 0 || to > LAST || to === at) return;
       const from = at;
-      at = to; setPage(to); player.current?.goTo(to);
+      at = to; setPage(to);
+      // The sauce pours all the way to page 2; the decor comes once the cake has landed
+      if (from !== 0 || to !== 1) player.current?.goTo(to);
       if (still) { settle(to); return; }
       moving = true; landed = false;
-      const ms = MOVE + (Math.abs(to - from) - 1) * 350, before = [el.strip, el.front].map((n) => n.style.transform);
+      const ms = MOVE + (Math.abs(to - from) - 1) * 220, before = [el.strip, el.front].map((n) => n.style.transform);
       settle(to);
       [el.strip, el.front].forEach((n, i) => n.animate([{ transform: before[i] }, { transform: n.style.transform }], { duration: ms, easing: GLIDE }));
       // The cake lifts off, comes down with the page, and lands with a little weight.
@@ -109,15 +110,15 @@ export default function Film({ paused, setPaused }) {
       const soft = to === 2 || from === 2 ? 0.55 : 1;
       const cake = el.cake.animate([
         k(0, a, a, 0, 'cubic-bezier(0.4, 0, 0.3, 1)'),
-        k(-46 * soft, to === 2 ? b : a, to === 2 ? b : a, 0.34, 'cubic-bezier(0.45, 0, 0.6, 1)'),
-        k(-34 * soft, to === 2 ? b : a, to === 2 ? b : a, 0.6, 'cubic-bezier(0.5, 0, 0.9, 0.6)'),
+        k(-38 * soft, to === 2 ? b : a, to === 2 ? b : a, 0.34, 'cubic-bezier(0.45, 0, 0.6, 1)'),
+        k(-28 * soft, to === 2 ? b : a, to === 2 ? b : a, 0.6, 'cubic-bezier(0.5, 0, 0.9, 0.6)'),
         k(0, b, b, 0.84, 'ease-out'),
         k(0, b * 1.012, b * 0.982, 0.9, 'ease-in-out'),
         k(0, b * 0.997, b * 1.005, 0.96, 'ease-in-out'),
         k(0, b, b, 1),
       ], { duration: ms * 1.12 });
       el.shadow.animate([{ opacity: 1 }, { opacity: 0, offset: 0.16 }, { opacity: 0, offset: 0.6 }, { opacity: 1, offset: 0.84 }, { opacity: 1 }], { duration: ms * 1.12 });
-      cake.finished.catch(() => {}).then(() => { moving = false; landed = true; landedAt = performance.now(); });
+      cake.finished.catch(() => {}).then(() => { moving = false; landed = true; landedAt = performance.now(); player.current?.goTo(at); });
     };
     // Changes page while the opening is out of sight
     const jump = (i) => { if (i === at) return; at = i; landed = true; setPage(i); settle(i); player.current?.goTo(i); };
@@ -129,7 +130,12 @@ export default function Film({ paused, setPaused }) {
     settle(at); setPage(at); drawLid(at === 2 ? 0 : OPEN); if (at === 2) lid = 0;
     if (!still) {
       player.current = makePlayer({ canvas: el.canvas, videos: el.videos, onFirstFrame: () => { el.start.style.display = 'none'; }, onRefused: () => setPaused(true), onFail: () => setFlat(true) });
-      if (player.current) { if (at) el.start.style.display = 'none'; player.current.start(at); } else setFlat(true);
+      if (player.current) { if (at) el.start.style.display = 'none'; player.current.start(at, 780); } else setFlat(true);
+      if (!at) { // the cake drops in and bounces
+        const y = (n, sx, sy, offset, easing) => ({ transform: `translate3d(0, ${n}px, 0) scale(${sx}, ${sy})`, offset, easing });
+        el.cake.animate([y(-760, 1, 1, 0, 'cubic-bezier(0.5, 0, 0.9, 0.55)'), y(0, 1, 1, 0.42, 'ease-out'), y(0, 1.05, 0.92, 0.5, 'ease-out'), y(-64, 0.99, 1.02, 0.66, 'ease-in'), y(0, 1, 1, 0.8, 'ease-out'), y(0, 1.02, 0.97, 0.87, 'ease-in-out'), y(0, 1, 1, 1)], { duration: 1050 });
+        el.shadow.animate([{ opacity: 0 }, { opacity: 1, offset: 0.42 }, { opacity: 0.6, offset: 0.66 }, { opacity: 1, offset: 0.8 }, { opacity: 1 }], { duration: 1050 });
+      }
     }
     const steps = makeSteps({ sections: () => document.querySelectorAll('[data-step]'), film: { page: () => at, last: LAST, go: move, busy: () => moving, leave: () => { if (window.scrollY > window.innerHeight * 0.9) jump(LAST); } }, still });
     go.current = (i) => {
@@ -142,7 +148,7 @@ export default function Film({ paused, setPaused }) {
 
   useEffect(() => { player.current?.pause(paused); }, [paused, still]);
 
-  const lidShape = (i) => <svg className="lid" viewBox="0 0 1920 1080" aria-hidden="true"><g ref={(g) => { el.lids[i] = g; }}><polygon /><polygon className="lid-edge" /></g></svg>;
+  const lidShape = (i) => <svg className="lid" viewBox="0 0 704 800" aria-hidden="true"><g ref={(g) => { el.lids[i] = g; }}><polygon /><polygon className="lid-edge" /></g></svg>;
 
   return (
     <>
@@ -179,7 +185,7 @@ export default function Film({ paused, setPaused }) {
               <div className="cake" ref={(n) => { el.cake = n; }}>
                 {still
                   ? [1, 2].map((n, i) => <img key={n} src={url(`scene/cake-${n}.webp`)} alt="" ref={(x) => { (el.stills ??= [])[i] = x; }} />)
-                  : <><canvas width="752" height="1440" ref={(n) => { el.canvas = n; }} /><img src={url('scene/start.webp')} alt="" ref={(n) => { el.start = n; }} /></>}
+                  : <><canvas width="616" height="1050" ref={(n) => { el.canvas = n; }} /><img src={url('scene/start.webp')} alt="" ref={(n) => { el.start = n; }} /></>}
               </div>
             </div>
           </div>
