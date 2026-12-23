@@ -1,13 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/caprasimo/latin-400.css';
-import '@fontsource/poppins/latin-400.css';
-import '@fontsource/poppins/latin-700.css';
+import '@fontsource-variable/frank-ruhl-libre/wght.css';
+import '@fontsource-variable/outfit/wght.css';
 import './styles.css';
 import App from './App.jsx';
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
+createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>);
