@@ -4,25 +4,21 @@ import { cravings, custom, hero, nakshi, promise, wa } from './content/site.js';
 import { Chat, Footer, Header, hello, useGoToHash } from './shared.jsx';
 import { Button, Star, url } from './ui.jsx';
 
-/* The stage is a square picture that starts right under the header. The cake stands low in it, so there is
-   a clear path above for sauce to be poured from the top. A square video can replace the picture as it is. */
-const bits = [[4, 80, 21, 6, 0, 9], [0, 9, 33, 4.6, 20, 8], [2, 90, 47, 3.4, 140, 7], [3, 20, 17, 2.6, 200, 10], [1, 71, 13, 2.2, 80, 8]];
-
+/* The cake stands on a counter in window light. Both pictures come from one scene, measured in --u (half a cake
+   width), so a pour video of the middle part can sit exactly on top of either. Above the cake is kept clear for it. */
 function Hero() {
   return (
     <section className="hero" id="top">
+      <picture>
+        <source media="(max-width: 819px)" srcSet={`${url('hero/room-phone-1000.webp')} 1000w, ${url('hero/room-phone.webp')} 1760w`} sizes="150vw" width="1760" height="1914" />
+        <img src={url('hero/room-3300.webp')} srcSet={`${url('hero/room-1800.webp')} 1800w, ${url('hero/room-3300.webp')} 3317w`} sizes="150vw" width="3317" height="1767" alt={hero.alt} fetchPriority="high" />
+      </picture>
       <div className="inner">
         <div className="hero-text">
           <p className="small"><Star />{hero.small}</p>
           <h1>{hero.title[0]} <span>{hero.title[1]}</span></h1>
           <p className="about-us">{hero.text}</p>
           <Button href={hello} light>Order on WhatsApp</Button>
-        </div>
-        <div className="stage">
-          <img src={url('hero/stage.webp')} srcSet={`${url('hero/stage-900.webp')} 900w, ${url('hero/stage.webp')} 1400w`} sizes="(max-width: 819px) 118vw, 640px" width="1400" height="1400" alt={hero.alt} fetchPriority="high" />
-          <div className="bits" aria-hidden="true">
-            {bits.map(([n, x, y, w, turn, s], i) => <img key={i} src={url(`hero/bit-${n}.webp`)} width="180" height="180" alt="" style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, '--turn': `${turn}deg`, animationDuration: `${s}s`, animationDelay: `${-i * 2}s` }} />)}
-          </div>
         </div>
       </div>
     </section>

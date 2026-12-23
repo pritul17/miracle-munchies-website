@@ -15,7 +15,7 @@ export const hero = {
   small: '100% eggless, baked in Ahmedabad',
   title: ['Addictively', 'Delicious'],
   text: 'Celebration cakes, cheesecakes, brownies and gift boxes, made fresh in Nakshi’s home kitchen.',
-  alt: 'Red velvet cake with ivory cream, glossy dark red sauce, chocolate truffles and sugar flowers',
+  alt: 'Red velvet cake with ivory cream, glossy dark red sauce, chocolate truffles and sugar flowers, on a rose counter in window light',
 };
 
 export const cravings = { title: 'What are you craving?' };

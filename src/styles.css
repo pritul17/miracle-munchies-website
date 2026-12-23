@@ -36,7 +36,7 @@ h3 { font-size: 1.15rem; }
 .pill { min-height: 44px; padding-inline: 1.25rem; }
 .pill:hover { background: #732d41; }
 
-.hero { position: relative; overflow-x: clip; }
+.hero { position: relative; }
 
 /* ---------- Bar ---------- */
 .bar { position: sticky; z-index: 10; top: 0; display: flex; align-items: center; gap: 2rem; height: var(--bar); padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 1180px) / 2 + 2.5rem)); background: var(--cream); color: var(--ink); }
@@ -46,18 +46,14 @@ h3 { font-size: 1.15rem; }
 .bar nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; text-underline-offset: 6px; }
 .bar nav a:hover, .bar nav [aria-current] { text-decoration: underline; }
 
-/* ---------- Hero ---------- */
-.hero { --h: min(640px, calc(100svh - var(--bar) - 3rem), 56vw); background: radial-gradient(52% 88% at 71% 52%, #ffc9d2, transparent 78%), linear-gradient(100deg, #b84a65 20%, #d26880 55%, #e58a9d); color: #fff; }
-.hero .inner { display: grid; grid-template-columns: 0.82fr 1fr; align-items: center; min-height: var(--h); }
+/* ---------- Hero: 1 --u is half the width of the cake ---------- */
+.hero { --u: max(min(196px, calc((100svh - var(--bar) - 3rem) / 3.3)), 10.2vw); --x: 71%; height: calc(var(--u) * 3.3); overflow: hidden; background: #873952; color: #fff; }
+.hero picture img { position: absolute; left: calc(var(--x) - var(--u) * 7); top: calc(var(--u) * -1.05); width: calc(var(--u) * 10.7); max-width: none; }
+.hero::before { content: ''; position: absolute; z-index: 1; inset: 0 45% 0 0; background: linear-gradient(90deg, rgb(150 58 84 / 0.6) 45%, transparent); }
+.hero .inner { position: relative; z-index: 1; display: grid; align-items: center; height: 100%; }
 .hero h1 { color: #fff; }
-.hero-text { position: relative; z-index: 1; }
 .about-us { max-width: 36ch; margin: 1rem 0 1.6rem; }
 .small { display: flex; align-items: center; gap: 0.6em; margin-bottom: 0.7rem; }
-.stage { position: relative; width: var(--h); aspect-ratio: 1; justify-self: center; }
-.stage > img { width: 100%; }
-.bits { position: absolute; inset: 0; }
-.bits img { position: absolute; animation: drift 9s ease-in-out infinite alternate; }
-@keyframes drift { from { transform: translateY(-14%) rotate(var(--turn)); } to { transform: translateY(40%) rotate(calc(var(--turn) + 26deg)); } }
 
 /* ---------- Cravings: every category with its picture ---------- */
 .cravings { padding: clamp(2.8rem, 5.5vw, 4.6rem) clamp(1.25rem, 3.4vw, 3.4rem) clamp(3rem, 6vw, 5rem); background: var(--cream); }
@@ -148,10 +144,11 @@ h3 { font-size: 1.15rem; }
   .bar nav { gap: 0; }
   .bar nav a:not(:first-child) { display: none; }
   .bar { gap: 1.2rem; }
-  /* cake first with room above it for the pour, words underneath */
-  .hero { --h: clamp(290px, min(118vw, calc(100svh - var(--bar) - 196px)), 600px); background: radial-gradient(78% 36% at 50% 37%, #ffd3da, transparent 92%), linear-gradient(#d9778c, #c95d76 42%, #a93f5a 66%); }
-  .hero .inner { display: flex; flex-direction: column; justify-content: space-between; min-height: calc(100svh - var(--bar)); max-height: none; padding: 0 1.25rem 1.25rem; text-align: center; }
-  .stage { order: -1; flex: none; align-self: center; margin-bottom: -1.2rem; }
+  /* the words sit on the front of the counter, under the cake */
+  .hero { --u: clamp(112px, min(39.5vw, calc((100svh - var(--bar) - 212px) / 2.56)), 220px); --x: 50%; display: flex; flex-direction: column; justify-content: flex-end; height: auto; min-height: calc(100svh - var(--bar)); padding-top: calc(var(--u) * 2.56 + 14px); }
+  .hero::before { display: none; }
+  .hero picture img { left: calc(50% - var(--u) * 2); top: 0; width: calc(var(--u) * 4); }
+  .hero .inner { display: block; width: 100%; height: auto; padding-bottom: 1.25rem; text-align: center; }
   .hero h1 { font-size: clamp(2.3rem, min(12vw, 6.6svh), 4rem); line-height: 1; }
   .small { justify-content: center; margin-bottom: 0.45rem; }
   .about-us { display: none; }
@@ -181,4 +178,4 @@ h3 { font-size: 1.15rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media (max-width: 430px) { .group ul { grid-template-columns: 1fr; } .tray .button { padding-inline: 1rem; } .tray { width: calc(100vw - 1.5rem); } .tray p { margin-right: auto; } .tray p span { display: none; } .tray .button { white-space: nowrap; } }
-@media (min-width: 600px) and (max-width: 819px) { .about-us { display: block; margin: 0.7rem auto 0; } .hero .inner { min-height: 0; padding-bottom: 2.4rem; } }
+@media (min-width: 600px) and (max-width: 819px) { .about-us { display: block; margin: 0.7rem auto 0; } .hero { min-height: 0; } .hero .inner { padding-bottom: 2.4rem; } }
