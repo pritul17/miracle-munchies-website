@@ -70,11 +70,11 @@ export default function Menu() {
         {hits.map(([c, groups]) => (
           <section key={c.id} id={c.id} className="group" hidden={!groups.length} style={{ '--top': tones[c.id][0], '--low': tones[c.id][1] }}>
             <div className="poster">
-              <h2 className="ghost" style={{ '--fs': fit(c.name) }}>{c.name}</h2>
+              <h2 className="ghost" style={{ '--fs': fit(c.name), '--n': c.name.length }}>{c.name}</h2>
               <Cut id={c.id} lazy={c !== menu[0]} />
-              <p>{c.total} to choose from</p>
             </div>
-            <div>
+            <div className="card">
+              <p className="tally">{c.total} to choose from</p>
               {groups.map((g) => (
                 <div key={g.name || c.id} className="kind">
                   {g.name && <h3 className="kind-name">{g.name}{g.sizes && <span>{g.sizes.join(' / ')}</span>}</h3>}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import menu from './content/menu.js';
-import { clearBox, count, setQty, useBox } from './cart.js';
+import { canRestore, clearBox, count, restoreBox, setQty, useBox } from './cart.js';
 import { note, wa } from './content/site.js';
 import { shop as site } from './content/shop.js';
 import { india } from './lib/hours.js';
@@ -101,7 +101,7 @@ export function Box({ bar }) {
             {tied && <p className="label"><b>{treats}</b>{how}{nice ? `, ${nice}` : ''}</p>}
           </div>
           {!n ? (
-            <div className="empty"><p>Your box is empty. Pick a few treats and watch them drop in.</p><Button href={url('menu/')}>Open the menu</Button><a href={hello} target="_blank" rel="noopener">Or just message us</a></div>
+            <div className="empty">{canRestore() ? <p>You emptied your box. <button type="button" className="back" onClick={restoreBox}>Put it back</button></p> : <p>Your box is empty. Pick a few treats and watch them drop in.</p>}<Button href={url('menu/')}>Open the menu</Button><a href={hello} target="_blank" rel="noopener">Or just message us</a></div>
           ) : wrap ? (
             <div className={`ready ${tied ? 'on' : ''}`} ref={send} inert={tied ? undefined : true}>
               <ul className="inside">{groups.map(([c, l]) => <li key={c.id}><b>{c.name}</b>{l.map((i) => `${box[`${c.id}|${i}`]} x ${i}`).join(', ')}</li>)}</ul>

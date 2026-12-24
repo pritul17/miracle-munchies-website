@@ -718,3 +718,55 @@ html:has(.menu) { scroll-padding-top: calc(var(--bar) + 48px); scroll-padding-bo
 .lost img { width: min(60vw, 300px); margin-top: -1.2rem; filter: drop-shadow(0 26px 20px rgb(30 4 14 / 0.5)); }
 .lost :focus-visible { outline-color: #fff; }
 .brand img, .foot img { aspect-ratio: 480 / 487; }
+
+/* ---------- Menu page: every category on its own deep colour, the list on a cream card ---------- */
+.menu { background: var(--wine); padding-bottom: 0; }
+.menu .intro { background: linear-gradient(100deg, #8b3a50, #a14d67 60%, #8b3a50); }
+.strip { border: 0; background: #48102a; color: #fbe3e6; }
+.strip a:hover { color: #fff; }
+.strip [aria-current] { border-color: #ffd0d8; color: #fff; }
+.strip a:focus-visible, .menu .nothing a:focus-visible { outline-color: #fff; }
+.menu .nothing { min-height: 50svh; color: #fbe3e6; }
+.menu .group { --deep: color-mix(in srgb, var(--low) 34%, var(--top)); max-width: none; align-items: start; grid-template-columns: minmax(0, 400px) minmax(0, 780px); justify-content: center; gap: clamp(1.4rem, 3.4vw, 3.4rem); padding-block: clamp(2.2rem, 4vw, 3.4rem); background: radial-gradient(46% 70% at 24% 46%, color-mix(in srgb, var(--low) 38%, transparent), transparent 80%), linear-gradient(var(--wine), var(--top) 200px, var(--deep) calc(100% - 220px), var(--wine)); }
+.menu .poster { top: calc(var(--bar) + 48px + 1.6rem); aspect-ratio: 0.9; border-radius: 0; overflow: visible; background: none; }
+.menu .poster .ghost { inset: 0 0 auto; padding-bottom: 0.1em; font-size: calc(var(--fs) * 1.18cqw); }
+.menu .poster img { top: 62%; max-width: 100%; max-height: 66%; filter: drop-shadow(0 26px 20px rgb(30 4 14 / 0.5)); }
+.card { position: relative; padding: 1.3rem 1.6rem 1.1rem; border-radius: 22px; background: var(--cream); color: var(--ink); box-shadow: 0 30px 60px -22px rgb(30 4 14 / 0.75); }
+.tally { padding-bottom: 0.6rem; border-bottom: 1.5px dashed rgb(139 58 80 / 0.35); color: var(--soft); font-size: 0.9375rem; line-height: 1.4; }
+.card .kind { margin-top: 0; }
+.card .kind-name { margin: 1.1rem 0 0.1rem; }
+.card .treats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.2rem; }
+.card .treats li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 0.8rem; min-height: 60px; padding: 0.45rem 0; border-radius: 0; border-bottom: 1px solid rgb(139 58 80 / 0.14); background: none; box-shadow: none; }
+.card .treats li.in { box-shadow: none; }
+.card .treats li.in h3 { color: var(--rose); font-weight: 560; }
+.card .treats h3 { font-size: 1.14rem; line-height: 1.25; }
+.card .treats .sizes { grid-row: 2; margin: -0.35rem 0 0 -0.5rem; }
+.card .treats li > :last-child { grid-column: 2; grid-row: 1 / 3; }
+.card .treats li > h3:first-child { grid-row: 1; }
+.card .treats li:not(:has(.sizes)) > * { grid-row: 1; }
+.card .extras { margin-top: 0.4rem; }
+.empty .back { min-height: 44px; padding: 0; border: 0; background: none; color: var(--rose); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 820px) and (max-width: 1080px) {
+  .menu .group { grid-template-columns: minmax(0, 32vw) minmax(0, 1fr); }
+  .card .treats { grid-template-columns: 1fr; }
+}
+@media (max-width: 819px) {
+  .menu .group { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 1.5rem 1rem 2.2rem; background: linear-gradient(var(--wine), var(--top) 110px, var(--deep) 330px, var(--deep) calc(100% - 150px), var(--wine)); }
+  .menu .poster { top: 0; aspect-ratio: 1.62; margin-bottom: -1.1rem; }
+  .menu .poster .ghost { font-size: min(calc(var(--fs) * 0.95cqw), 15cqw, calc(178cqw / var(--n))); }
+  .menu .poster img { top: 63%; max-width: 74%; max-height: 72%; }
+  .card { padding: 1rem 1.1rem 0.6rem; border-radius: 20px; }
+  .card .treats { grid-template-columns: minmax(0, 1fr); }
+  .card .treats li { min-height: 56px; padding: 0.35rem 0; }
+  .card .treats li:last-child { border-bottom: 0; }
+  .card .treats h3 { font-size: 1.1rem; }
+}
+.card .sizes button, .card .sizes [aria-pressed='true'] { border: 0; }
+.card .sizes [aria-pressed='true'] { text-decoration: underline 2px; text-underline-offset: 6px; }
+@media (max-width: 819px) {
+  .menu .poster { aspect-ratio: 1.5; margin-bottom: 1rem; }
+  .menu .poster img { top: auto; bottom: 0; max-height: 72%; transform: translate(-50%, 0); }
+  .menu .group .poster.wait img { transform: translate(-50%, -30%) scale(0.8) rotate(-6deg); }
+  .menu .group .poster.here img { transform: translate(-50%, 0); }
+  .card .treats li { min-height: 52px; padding: 0.2rem 0; }
+}

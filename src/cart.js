@@ -15,10 +15,15 @@ export function setQty(key, n) {
   const next = { ...box };
   if (n > 0) next[key] = Math.min(n, 99); else delete next[key];
   box = next;
+  lost = null;
   try { localStorage.setItem(KEY, JSON.stringify(box)); } catch { /* private mode: the box still works on this page */ }
   tell();
 }
-export function clearBox() { box = {}; try { localStorage.removeItem(KEY); } catch { /* nothing saved */ } tell(); }
+// Emptying can be undone until something new is added or the page is left
+let lost = null;
+export const canRestore = () => !!lost;
+export function restoreBox() { if (!lost) return; box = lost; lost = null; try { localStorage.setItem(KEY, JSON.stringify(box)); } catch { /* still works on this page */ } tell(); }
+export function clearBox() { lost = box; box = {}; try { localStorage.removeItem(KEY); } catch { /* nothing saved */ } tell(); }
 
 const listen = (f) => {
   const other = (e) => { if (e.key === KEY) { box = read(); f(); } };
