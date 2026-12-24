@@ -788,3 +788,11 @@ button img { pointer-events: none; }
 @media (max-width: 819px) { body:has(.show.open) .chat { opacity: 0; visibility: hidden; } }
 p, dd { text-wrap: pretty; }
 @media (max-width: 819px) { .design .inner { grid-template-columns: minmax(0, 1fr); } .design form { grid-template-columns: minmax(0, 1fr); } .design legend { flex-wrap: wrap; } }
+
+/* ---------- Rose header: her white logo, cream box button ---------- */
+.bar { background: var(--rose); color: #fff; }
+.bar.solid { box-shadow: 0 8px 22px -12px rgb(40 6 18 / 0.7); }
+.bar .pill { background: var(--cream); color: var(--rose); }
+.bar .pill b { background: var(--rose); color: #fff; }
+.bar :focus-visible { outline-color: #fff; }
+@media (hover: hover) and (pointer: fine) { .bar .pill:hover { background: #fff; } }

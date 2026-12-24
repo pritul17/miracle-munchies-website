@@ -32,7 +32,7 @@ export function Header({ home, page }) {
     {changed() && <p className="trying">You’re seeing your own changes, on this device only.<a href={url('admin/')}>Back to the board</a></p>}
     {site.notice && <p className="news">{site.notice}</p>}
     <header className={`bar ${solid ? 'solid' : ''}`}>
-      <a className="brand" href={home ? '#top' : url('')} aria-label="Miracle Munchies home"><Logo kind="rose" sizes="70px" /></a>
+      <a className="brand" href={home ? '#top' : url('')} aria-label="Miracle Munchies home"><Logo kind="white" sizes="70px" /></a>
       <nav aria-label="Main">
         <a href={url('menu/')} aria-current={page === 'menu' ? 'page' : undefined}>Menu</a><a href={url('design/')} aria-current={page === 'design' ? 'page' : undefined}>Design<span>{'\u00a0a cake'}</span></a><a href={at('#gifting')}>Gifting</a><a href={at('#visit')}>Our studio</a>
       </nav>
