@@ -20,8 +20,14 @@ export function Header({ home, page }) {
   const n = count(useBox());
   const at = (hash) => (home ? hash : url(hash));
   const [solid, setSolid] = useState(false);
+  const [over, setOver] = useState(false);
   useEffect(() => {
-    const f = () => setSolid(window.scrollY > 300);
+    const f = () => {
+      setSolid(window.scrollY > 300);
+      /* On phones the cake stays pinned behind the header, so no shade is needed until it starts to leave. */
+      const pinned = page === 'design' && window.innerWidth < 820 && document.querySelector('.frame');
+      setOver(pinned ? pinned.getBoundingClientRect().top < -6 : window.scrollY > 24);
+    };
     f();
     window.addEventListener('scroll', f, { passive: true });
     return () => window.removeEventListener('scroll', f);
@@ -31,7 +37,7 @@ export function Header({ home, page }) {
     <a className="skip" href="#main">Skip to the page</a>
     {changed() && <p className="trying">You’re seeing your own changes, on this device only.<a href={url('admin/')}>Back to the board</a></p>}
     {site.notice && <p className="news">{site.notice}</p>}
-    <header className={`bar ${solid ? 'solid' : ''}`}>
+    <header className={`bar ${home ? 'home' : page || ''}-bar ${solid ? 'solid' : ''} ${over ? 'over' : ''}`}>
       <a className="brand" href={home ? '#top' : url('')} aria-label="Miracle Munchies home"><Logo kind="white" sizes="70px" /></a>
       <nav aria-label="Main">
         <a href={url('menu/')} aria-current={page === 'menu' ? 'page' : undefined}>Menu</a><a href={url('design/')} aria-current={page === 'design' ? 'page' : undefined}>Design<span>{'\u00a0a cake'}</span></a><a href={at('#gifting')}>Gifting</a><a href={at('#visit')}>Our studio</a>

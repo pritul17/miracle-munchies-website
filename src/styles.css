@@ -790,8 +790,30 @@ p, dd { text-wrap: pretty; }
 @media (max-width: 819px) { .design .inner { grid-template-columns: minmax(0, 1fr); } .design form { grid-template-columns: minmax(0, 1fr); } .design legend { flex-wrap: wrap; } }
 
 /* ---------- Rose header: her white logo, cream box button ---------- */
-.bar { background: var(--rose); color: #fff; }
-.bar.solid { box-shadow: 0 8px 22px -12px rgb(40 6 18 / 0.7); }
+/* The header has no strip of its own: the page runs up behind it, and a soft shade fades in once you scroll. */
+.bar { margin-bottom: calc(var(--bar) * -1); background: none; color: #fff; }
+.bar::before, .bar::after { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; pointer-events: none; transition: opacity 0.35s ease; }
+.bar::before { height: calc(var(--bar) + 40px); background: linear-gradient(var(--wine) 45%, rgb(91 24 48 / 0.88) 62%, rgb(91 24 48 / 0.5) 80%, rgb(91 24 48 / 0.16) 92%, transparent); opacity: 0; }
+.bar.over::before { opacity: 1; }
+.home-bar::after { height: calc(var(--bar) * 2.4); background: linear-gradient(rgb(128 44 68 / 0.94), rgb(128 44 68 / 0.8) 28%, rgb(128 44 68 / 0.36) 62%, rgb(128 44 68 / 0.1) 84%, transparent); }
+.bar.over::after { opacity: 0; }
+.menu .intro { padding-top: calc(var(--bar) + 0.9rem); background: linear-gradient(#8b3a50, #7f3249 45%, var(--wine)); }
+/* On the menu the shade carries on into the category row, so the fade sits under that instead. */
+.menu-bar::before { height: var(--bar); background: var(--wine); }
+.menu .strip { background: var(--wine); }
+.menu .strip::after { content: ''; position: absolute; inset: 100% 0 auto; height: 26px; background: linear-gradient(var(--wine), transparent); pointer-events: none; }
+.hero { height: calc(var(--u) * 3.3 + var(--bar)); }
+.hero .inner { box-sizing: border-box; padding-top: var(--bar); }
+.hero picture img, .pour { top: calc(var(--u) * -1.05 + var(--bar)); }
+.design .inner { padding-top: calc(var(--bar) + 1.3rem); }
+.lost { padding-top: calc(var(--bar) + 2.4rem); }
+@media (max-width: 819px) {
+  .hero { height: calc(max(var(--tall), 440px) + var(--bar)); }
+  .hero .inner { padding-top: calc(var(--bar) + clamp(1rem, 4.4svh, 2.8rem)); }
+  .hero picture img, .pour { top: auto; }
+  .design .inner { padding-top: 0; }
+  .design .frame { box-sizing: border-box; top: 0; height: calc(min(84vw, 38svh) + var(--bar)); border-top: var(--bar) solid transparent; background: linear-gradient(rgb(30 4 14 / 0.24), transparent 45%) border-box, linear-gradient(var(--top), var(--low)) border-box; }
+}
 .bar .pill { background: var(--cream); color: var(--rose); }
 .bar .pill b { background: var(--rose); color: #fff; }
 .bar :focus-visible { outline-color: #fff; }
