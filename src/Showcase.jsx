@@ -48,6 +48,7 @@ export default function Showcase({ title }) {
   const stage = useRef(null);
   const drag = useRef(null);
   const turns = useRef(0);
+  const tidy = useRef(0);
   const open = stack.length > 0;
 
   useEffect(() => {
@@ -71,11 +72,12 @@ export default function Showcase({ title }) {
     const b = e.currentTarget.getBoundingClientRect();
     setBusy(true);
     setAt(menu.indexOf(c));
-    setStack((l) => [...l.slice(-1), { c, from: [b.left + b.width / 2 - s.left, b.top + b.height / 2 - s.top], key: Date.now() }]);
-    setTimeout(() => setStack((l) => l.slice(-1)), 560);
+    setStack((l) => [...l.slice(-4), { c, from: [b.left + b.width / 2 - s.left, b.top + b.height / 2 - s.top], key: Date.now() }]);
+    clearTimeout(tidy.current); // what is underneath stays until the newest one has covered it, however fast people tap
+    tidy.current = setTimeout(() => setStack((l) => l.slice(-1)), 560);
     if (innerWidth < 820) setTimeout(() => stage.current.scrollIntoView({ behavior: glide(), block: 'start' }), 60);
   };
-  const close = () => { setStack([]); setTimeout(() => stage.current.querySelector('.tall[data-d="0"]')?.focus({ preventScroll: true }), 30); };
+  const close = () => { clearTimeout(tidy.current); setStack([]); setTimeout(() => stage.current.querySelector('.tall[data-d="0"]')?.focus({ preventScroll: true }), 30); };
 
   const down = (e) => { drag.current = { x: e.clientX, moved: false }; };
   const move = (e) => {

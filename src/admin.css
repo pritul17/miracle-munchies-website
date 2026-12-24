@@ -133,7 +133,7 @@ body { background: #fdf0ee; }
 .signin > div > img { width: 132px; }
 .signin h1 { color: #fff; font-size: 2.6rem; }
 .signin .button { width: 100%; min-height: 54px; margin-top: 0.8rem; border: 0; }
-.signin .quiet { color: #fbd9de; }
+.signin .quiet { color: #fff0f2; }
 .signin .cake { position: absolute; right: -9vw; bottom: -8vw; width: min(46vw, 620px); opacity: 0.95; filter: drop-shadow(0 40px 30px rgb(30 4 14 / 0.5)); }
 .signin :focus-visible { outline-color: #fff; }
 

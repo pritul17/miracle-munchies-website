@@ -501,7 +501,7 @@ main { position: relative; z-index: 0; }
 
 /* ---------- Titles pour in, pictures settle ---------- */
 .ghost { background-size: 100% 100%; background-repeat: no-repeat; }
-.ghost.wait { background-size: 100% 0; transition: background-size 1.5s cubic-bezier(0.35, 0.1, 0.2, 1); }
+.ghost.wait { background-size: 100% 0; transition: background-size 0.7s cubic-bezier(0.35, 0.1, 0.2, 1); }
 .ghost.wait.here { background-size: 100% 100%; }
 .gifting .inner > img.wait { transform: translateY(-70px) rotate(-5deg) scale(0.9); opacity: 0; transition: transform 1s var(--ease), opacity 0.35s; }
 .gifting .inner > img.here { transform: none; opacity: 1; }
@@ -511,10 +511,10 @@ main { position: relative; z-index: 0; }
 .room.here { transform: rotate(-1.5deg); }
 .studio figure.wait { transform: rotate(5deg) translateX(30px); transition: transform 1s 0.1s var(--ease); }
 .studio figure.here { transform: rotate(0.8deg); }
-.how li.wait::before { background-size: 100% 0; background-repeat: no-repeat; transition: background-size 1s cubic-bezier(0.35, 0.1, 0.2, 1); }
+.how li.wait::before { background-size: 100% 0; background-repeat: no-repeat; transition: background-size 0.6s cubic-bezier(0.35, 0.1, 0.2, 1); }
 .how li.wait.here::before { background-size: 100% 100%; }
-.how li:nth-child(2)::before { transition-delay: 0.25s; }
-.how li:nth-child(3)::before { transition-delay: 0.5s; }
+.how li:nth-child(2)::before { transition-delay: 0.12s; }
+.how li:nth-child(3)::before { transition-delay: 0.24s; }
 .group .poster.wait img { transform: translate(-50%, -80%) scale(0.8) rotate(-6deg); opacity: 0; }
 .group .poster img { transition: transform 0.9s var(--ease), opacity 0.3s; }
 .group .poster.here img { transform: translate(-50%, -50%); opacity: 1; }
@@ -768,7 +768,7 @@ button img { pointer-events: none; }
 .card h3, .rows li > span, .inside li, .fest-say p, .news, .visit .spot span, .order-list li { min-width: 0; overflow-wrap: anywhere; }
 .rows .step, .card .add, .card .step { flex: none; }
 @media (max-width: 360px) { .ways a { min-width: 0; } .ways i { width: 46px; height: 46px; } .tray { max-width: calc(100vw - 1rem); } .tray em { padding-inline: 0.8rem; } }
-@media (max-width: 340px) { .bar { gap: 0.55rem; padding-inline: 1rem; } .bar .pill { padding-inline: 0.75rem; } }
+@media (max-width: 340px) { .bar { gap: min(0.55rem, 2.6vw); padding-inline: min(1rem, 4vw); } .bar .pill { gap: min(0.5rem, 2vw); padding-inline: min(0.75rem, 3vw); } .bar nav { gap: min(1.1rem, 3.4vw); } .bar .pill .icon { width: 19px; } .brand img { width: 54px; } }
 
 /* ---------- Buttons press in a little under the finger ---------- */
 .add { transition: background-color 0.2s, color 0.2s, scale 0.16s var(--ease); }
@@ -780,3 +780,4 @@ button img { pointer-events: none; }
   .step button:active { scale: 0.86; }
 }
 @media (max-width: 819px) { body:has(.show.open) .chat { opacity: 0; visibility: hidden; } }
+p, dd { text-wrap: pretty; }

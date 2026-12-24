@@ -8,14 +8,15 @@ const name = (id) => designer.styles.find((s) => s[0] === id)[1];
 export default function Maker() {
   const { shows } = designer;
   const [stack, setStack] = useState([{ i: 0, key: 0 }]); // the one before stays while the new one grows over it
-  const stage = useRef(null);
+  const stage = useRef(null), tidy = useRef(0);
   const at = stack[stack.length - 1].i;
   const pick = (i, e) => {
     if (i === at) return;
     const s = stage.current.getBoundingClientRect();
     const b = e.currentTarget.getBoundingClientRect();
-    setStack((l) => [...l.slice(-1), { i, x: b.left + b.width / 2 - s.left, y: b.top + b.height / 2 - s.top, key: Date.now() }]);
-    setTimeout(() => setStack((l) => l.slice(-1)), 950);
+    setStack((l) => [...l.slice(-4), { i, x: b.left + b.width / 2 - s.left, y: b.top + b.height / 2 - s.top, key: Date.now() }]);
+    clearTimeout(tidy.current); // what is underneath stays until the newest one has covered it, however fast people tap
+    tidy.current = setTimeout(() => setStack((l) => l.slice(-1)), 950);
   };
   return (
     <section className="maker" id="custom" ref={stage}>
