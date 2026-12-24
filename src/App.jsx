@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import menu from './content/menu.json';
-import { cravings, gifting, hero, how, nakshi, promise, site, visit, wa } from './content/site.js';
-import Designer from './Designer.jsx';
+import { cravings, designer, gifting, hero, how, nakshi, promise, site, visit, wa } from './content/site.js';
 import { Box, Footer, Header, useGoToHash } from './shared.jsx';
 import Showcase from './Showcase.jsx';
 import { Button, Star, url } from './ui.jsx';
@@ -79,30 +78,37 @@ function How() {
   );
 }
 
-function Visit() {
+function Custom() {
+  const [first, ...rest] = designer.styles;
   return (
-    <section className="visit" id="visit">
-      <div className="inner">
-        <img src={url('studio.webp')} width="1290" height="1462" loading="lazy" alt={visit.alt} />
-        <div>
-          <h2>{visit.title}</h2>
-          <blockquote>“{visit.quote}”<cite>Nakshi, when the studio opened</cite></blockquote>
-          <p className="lead">{visit.text}</p>
-          <dl>{visit.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-          <div className="calls"><Button href={wa(visit.ask)}>Plan a visit</Button><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></div>
-        </div>
+    <section className="custom" id="custom">
+      <a className="lead-cake" href={url('design/')} aria-label="Design your cake"><img src={url(`styles/${first[0]}.webp`)} width="1200" height="1200" loading="lazy" alt="Tall white cake with pink drip, strawberries, blueberries and chocolate hearts" /></a>
+      <div>
+        <h2>{designer.title}</h2>
+        <p className="lead">{designer.text}</p>
+        <ul>{rest.slice(0, 5).map(([id, name]) => <li key={id}><a href={url(`design/#${id}`)}><img src={url(`styles/${id}-240.webp`)} width="240" height="240" loading="lazy" alt="" />{name}</a></li>)}</ul>
+        <Button href={url('design/')}>Start designing</Button>
       </div>
     </section>
   );
 }
 
-function Nakshi() {
+function Studio() {
   return (
-    <section className="nakshi" id="nakshi">
+    <section className="studio" id="visit">
       <div className="inner">
-        <img src={url('nakshi.webp')} width="740" height="716" loading="lazy" alt="Nakshi Shah in her white chef’s jacket, smiling" />
-        <div><h2>{nakshi.title}</h2><p className="lead">{nakshi.placeholder} <em>{nakshi.todo}</em></p></div>
-        <dl>{promise.points.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        <img className="room" src={url('studio.webp')} width="1290" height="1462" loading="lazy" alt={visit.alt} />
+        <div className="meet">
+          <h2>{visit.title}</h2>
+          <p className="lead">{visit.text}</p>
+          <figure id="nakshi">
+            <img src={url('nakshi.webp')} width="740" height="716" loading="lazy" alt="Nakshi Shah in her white chef’s jacket, smiling" />
+            <div><blockquote>“{visit.quote}”</blockquote><figcaption>{nakshi.placeholder} <em>{nakshi.todo}</em></figcaption></div>
+          </figure>
+          <dl>{visit.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+          <div className="calls"><Button href={wa(visit.ask)}>Plan a visit</Button><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></div>
+        </div>
+        <dl className="promises">{promise.points.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </div>
     </section>
   );
@@ -113,7 +119,7 @@ export default function App() {
   return (
     <>
       <Header home />
-      <main><Hero /><Showcase title={cravings.title} /><Designer /><Gifting /><How /><Visit /><Nakshi /></main>
+      <main><Hero /><Showcase title={cravings.title} /><Custom /><Gifting /><How /><Studio /></main>
       <Footer />
       <Box />
     </>

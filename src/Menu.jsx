@@ -35,7 +35,7 @@ export default function Menu() {
   const hits = menu.map((c) => [c, c.items.filter((i) => !q || i.toLowerCase().includes(q) || c.name.toLowerCase().includes(q))]);
   return (
     <>
-      <Header />
+      <Header page="menu" />
       <main className="menu">
         <div className="intro">
           <h1>{menuText.title}</h1>

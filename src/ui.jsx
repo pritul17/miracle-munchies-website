@@ -28,7 +28,7 @@ export function Choice({ label, list, value, set, kind = 'tabs' }) {
       {list.map(([id, name, colour]) => (
         <button key={id} type="button" aria-pressed={value === id} aria-label={name} title={kind === 'tabs' ? undefined : name} onClick={() => set(id)}>
           {kind === 'dots' && <i className={colour ? '' : 'none'} style={colour ? { background: colour } : undefined} />}
-          {kind === 'picks' && (id === 'none' ? <i className="none" /> : <img src={url(`build/pick-${id}.webp`)} width="168" height="168" loading="lazy" alt="" />)}
+          {kind === 'picks' && <img src={url(`styles/${id}-240.webp`)} width="240" height="240" alt="" />}
           {kind === 'tabs' && name}
         </button>
       ))}
@@ -51,6 +51,6 @@ export function Stepper({ name, n, set, small }) {
 // The printed menu. tools/catalogue.py makes it again after menu.json changes.
 export const Catalogue = ({ className }) => (
   <a className={className} href={url('miracle-munchies-menu.pdf')} download="Miracle Munchies menu.pdf">
-    <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>Download the menu
+    <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg><span>Download<span> the menu</span></span>
   </a>
 );

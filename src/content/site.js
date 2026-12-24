@@ -37,24 +37,22 @@ export const menuText = {
   intro: 'Everything is 100% eggless. Fill your box, then send it to us on WhatsApp.',
 };
 
-// The cake designer. Pictures are in public/build. [id, name, dot colour, background tint]
+// The Design page. Pictures are in public/styles: {id}.webp and {id}-240.webp for the button.
+// They are licensed stock photos that show a style, not Nakshi's own cakes. Swap in hers when they arrive.
 export const designer = {
   title: 'Design your cake',
-  text: 'Pick the colours, the drip and what goes on top. We’ll take it from there.',
-  note: 'This is a preview to start from. Nakshi will confirm what’s possible, the price and the date.',
+  text: 'Start from a style you like or add your own photo. Choose the colour, the flavour and the words, and we’ll take it from there.',
+  note: 'The photos show a style to start from. Nakshi will confirm what’s possible, the price and the date.',
+  styles: [
+    ['berries', 'Berries and drip'], ['macarons', 'Macarons and roses'], ['flowers', 'Fresh flowers'], ['chocolate', 'Chocolate drip'],
+    ['rustic', 'Rustic rose'], ['gold', 'Golden celebration'], ['kids', 'Doughnut party'], ['wedding', 'Wedding tiers'],
+    ['citrus', 'Orange and spice'], ['forest', 'Black Forest'], ['candy', 'Candy drip'],
+  ],
   creams: [
-    ['blush', 'Blush', '#f4c6cb', '#f7d3d6'], ['ivory', 'Ivory', '#f3ead3', '#f6e4d4'], ['caramel', 'Caramel', '#e3b67f', '#f6dcbb'],
-    ['chocolate', 'Chocolate', '#6d4030', '#e8c9bb'], ['pistachio', 'Pistachio', '#d0d8ab', '#e6e8cf'], ['lavender', 'Lavender', '#d6c6e2', '#e9dcec'],
+    ['white', 'White', '#fbf7f0'], ['ivory', 'Ivory', '#f3e6c8'], ['blush', 'Blush', '#f4c6cb'], ['rose', 'Rose', '#e08a9d'], ['lavender', 'Lavender', '#cdb8dd'],
+    ['blue', 'Baby blue', '#b9d5e6'], ['pistachio', 'Pistachio', '#c8d2a0'], ['caramel', 'Caramel', '#d9a566'], ['chocolate', 'Chocolate', '#6d4030'],
   ],
-  drips: [
-    ['white', 'White chocolate', '#f3e9d8'], ['chocolate', 'Dark chocolate', '#4c1c18'], ['raspberry', 'Raspberry', '#a3203f'],
-    ['caramel', 'Caramel', '#b8702a'], ['pink', 'Rose', '#e08a9d'], ['none', 'No drip', ''],
-  ],
-  // pictures: top-{id}.webp on the cake, pick-{id}.webp on the button
-  tops: [
-    ['berries', 'Fresh berries'], ['roses', 'Roses'], ['macarons', 'Macarons'], ['cherries', 'Cherries and cream'], ['cookies', 'Cookies and cream'],
-    ['chocolates', 'Chocolates'], ['curls', 'Curls and hazelnuts'], ['truffles', 'Truffles'], ['none', 'Plain'],
-  ],
+  uses: [['copy', 'Make it like this'], ['print', 'Print it on the cake']],
   occasions: ['Birthday', 'Wedding', 'Engagement', 'Anniversary', 'Baby shower', 'Something else'],
   people: ['Up to 10 people', '10 to 20 people', '20 to 40 people', 'More than 40 people'],
 };
