@@ -55,7 +55,7 @@ export default function Designer() {
   ].filter((l) => l !== '' || l === '').filter((l) => l !== undefined && l !== null && l !== false).join('\n');
   const shown = words.trim();
   const fit = Math.min(150, 1350 / Math.max(shown.length, 6));
-  const surprise = () => { setCream(pick(creams)[0]); setDrip(pick(drips)[0]); setTop(pick(tops.slice(1))[0]); };
+  const surprise = () => { setCream(pick(creams)[0]); setDrip(pick(drips)[0]); setTop(pick(tops.slice(0, -1))[0]); };
   return (
     <section className="design" id="custom" style={{ '--tint': creams.find((c) => c[0] === cream)[3] }}>
       <div className="inner">
@@ -76,8 +76,8 @@ export default function Designer() {
           <Swatches label="Cream" list={creams} value={cream} set={setCream} />
           <Swatches label="Drip" list={drips} value={drip} set={setDrip} />
           <fieldset>
-            <legend>On top</legend>
-            <Choice label="On top" list={tops} value={top} set={setTop} />
+            <legend>On top<span>{say(tops, top)}</span></legend>
+            <Choice kind="picks" label="On top" list={tops} value={top} set={setTop} />
           </fieldset>
           <div className="fields">
             <label className="wide">Words on the cake<input type="text" maxLength="18" value={words} placeholder="Happy Birthday" onChange={(e) => setWords(e.target.value)} /></label>

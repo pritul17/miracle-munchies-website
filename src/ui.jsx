@@ -26,8 +26,10 @@ export function Choice({ label, list, value, set, kind = 'tabs' }) {
   return (
     <div className={kind} role="group" aria-label={label}>
       {list.map(([id, name, colour]) => (
-        <button key={id} type="button" aria-pressed={value === id} aria-label={name} title={kind === 'dots' ? name : undefined} onClick={() => set(id)}>
-          {kind === 'dots' ? <i className={colour ? '' : 'none'} style={colour ? { background: colour } : undefined} /> : name}
+        <button key={id} type="button" aria-pressed={value === id} aria-label={name} title={kind === 'tabs' ? undefined : name} onClick={() => set(id)}>
+          {kind === 'dots' && <i className={colour ? '' : 'none'} style={colour ? { background: colour } : undefined} />}
+          {kind === 'picks' && (id === 'none' ? <i className="none" /> : <img src={url(`build/pick-${id}.webp`)} width="168" height="168" loading="lazy" alt="" />)}
+          {kind === 'tabs' && name}
         </button>
       ))}
     </div>

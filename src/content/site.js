@@ -21,7 +21,7 @@ export const hero = {
 
 export const cravings = { title: 'What are you craving?' };
 
-export const note = 'Food pictures on this website are computer-made previews. Photos of Nakshi’s own bakes will replace them.';
+export const note = 'Food pictures on this website are previews. Photos of Nakshi’s own bakes will replace them.';
 
 
 export const promise = {
@@ -50,7 +50,11 @@ export const designer = {
     ['white', 'White chocolate', '#f3e9d8'], ['chocolate', 'Dark chocolate', '#4c1c18'], ['raspberry', 'Raspberry', '#a3203f'],
     ['caramel', 'Caramel', '#b8702a'], ['pink', 'Rose', '#e08a9d'], ['none', 'No drip', ''],
   ],
-  tops: [['none', 'Plain'], ['berries', 'Raspberries'], ['flowers', 'Sugar flowers'], ['truffles', 'Truffles']],
+  // pictures: top-{id}.webp on the cake, pick-{id}.webp on the button
+  tops: [
+    ['berries', 'Fresh berries'], ['roses', 'Roses'], ['macarons', 'Macarons'], ['cherries', 'Cherries and cream'], ['cookies', 'Cookies and cream'],
+    ['chocolates', 'Chocolates'], ['curls', 'Curls and hazelnuts'], ['truffles', 'Truffles'], ['none', 'Plain'],
+  ],
   occasions: ['Birthday', 'Wedding', 'Engagement', 'Anniversary', 'Baby shower', 'Something else'],
   people: ['Up to 10 people', '10 to 20 people', '20 to 40 people', 'More than 40 people'],
 };
