@@ -21,7 +21,7 @@ export const hero = {
 
 export const cravings = { title: 'What are you craving?' };
 
-export const note = 'Pictures on this website are computer-made previews. Photos of Nakshi’s own bakes will replace them.';
+export const note = 'Food pictures on this website are computer-made previews. Photos of Nakshi’s own bakes will replace them.';
 
 
 export const promise = {
@@ -55,14 +55,14 @@ export const designer = {
   people: ['Up to 10 people', '10 to 20 people', '20 to 40 people', 'More than 40 people'],
 };
 
-// PLACEHOLDER: the picture is computer-made. Swap in Nakshi's studio photos, address and hours.
+// PLACEHOLDER: address and hours. The photo and the quote are from Nakshi's Instagram post of 29 September.
 export const visit = {
   title: 'Visit our studio',
   text: 'Come and see what’s baking, talk through your cake with Nakshi, or pick up your order.',
-  caption: 'Preview picture. Photos of the studio go here.',
+  quote: 'When your dream finally becomes a place you can walk into.',
   facts: [['Where', 'Studio address goes here, Ahmedabad'], ['Open', 'Days and hours go here']],
   ask: "Hi Miracle Munchies! I'd like to visit the studio. When is a good time? ",
-  alt: 'Rose counter with the Miracle Munchies logo on the wall, set with bread, jar cakes, a red velvet cake, a gift box and cookies',
+  alt: 'Nakshi at the counter of her studio, beside a lit arch with the Miracle Munchies name on it',
 };
 
 export const gifting = {
@@ -81,7 +81,7 @@ export const how = {
   ],
 };
 
-// PLACEHOLDER: swap for Nakshi's photo and her own words.
+// PLACEHOLDER: her story, in her own words.
 export const nakshi = {
   title: 'Baked by Nakshi',
   placeholder: 'Nakshi Shah runs Miracle Munchies from her baking studio in Ahmedabad.',

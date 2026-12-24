@@ -3,7 +3,7 @@ import menu from './content/menu.json';
 import { tones } from './content/tones.js';
 import { clearBox, count, setQty, useBox } from './cart.js';
 import { note, site, wa } from './content/site.js';
-import { BoxIcon, Button, Stepper, WhatsAppIcon, url } from './ui.jsx';
+import { BoxIcon, Button, Choice, Stepper, WhatsAppIcon, url } from './ui.jsx';
 
 export const hello = wa("Hi Miracle Munchies! I'd like to order ");
 
@@ -45,6 +45,7 @@ export function Footer() {
           <span>{site.area}</span>
         </address>
         <div className="fine">
+          <a href={url('miracle-munchies-menu.pdf')} download="Miracle Munchies menu.pdf">Download the menu (PDF)</a>
           <p>{note}</p>
           <a href="https://nyxtree.com/work/miracle-munchies" target="_blank" rel="noopener">Website by NyxTree</a>
         </div>
@@ -84,7 +85,7 @@ export function Box({ bar }) {
                 ))}
               </div>
               <div className="when">
-                <div className="tabs" role="group" aria-label="Pick-up or delivery">{['Pick-up', 'Delivery'].map((h) => <label key={h}><input type="radio" name="how" checked={how === h} onChange={() => setHow(h)} /><span>{h}</span></label>)}</div>
+                <Choice label="Pick-up or delivery" list={[['Pick-up', 'Pick-up'], ['Delivery', 'Delivery']]} value={how} set={setHow} />
                 <label>For which day?<input type="date" value={day} onChange={(e) => setDay(e.target.value)} /></label>
               </div>
               <Button href={wa(text)}><WhatsAppIcon />Send on WhatsApp</Button>

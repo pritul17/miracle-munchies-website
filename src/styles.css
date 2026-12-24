@@ -42,7 +42,7 @@ h3 { font-size: 1.15rem; }
 .hero { position: relative; }
 
 /* ---------- Bar ---------- */
-.bar { position: sticky; z-index: 10; top: 0; display: flex; align-items: center; gap: 2rem; height: var(--bar); padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 1180px) / 2 + 2.5rem)); background: var(--cream); color: var(--ink); }
+.bar { position: sticky; z-index: 30; top: 0; display: flex; align-items: center; gap: 2rem; height: var(--bar); padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 1180px) / 2 + 2.5rem)); background: var(--cream); color: var(--ink); }
 .brand { margin-right: auto; }
 .brand img { width: 70px; }
 .bar nav { display: flex; gap: 2rem; }
@@ -147,7 +147,6 @@ h3 { font-size: 1.15rem; }
 .treats li { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 0.7rem; min-height: 190px; padding: 1rem; border-radius: 18px; background: #fff; box-shadow: 0 12px 26px -18px rgb(139 58 80 / 0.55); transition: box-shadow 0.25s; }
 .treats li.in { box-shadow: inset 0 0 0 2px var(--rose), 0 14px 28px -16px rgb(139 58 80 / 0.6); }
 .treats h3 { margin-top: auto; font-size: 1.2rem; }
-.peek { width: 68px; height: 68px; border-radius: 50%; background: var(--px) var(--py) / 330% no-repeat, linear-gradient(var(--top), var(--low)); background-color: var(--low); box-shadow: inset 0 0 0 3px #fff, 0 0 0 1px rgb(139 58 80 / 0.18); }
 .nothing { padding: 3rem 1.25rem; text-align: center; }
 
 /* ---------- The box ---------- */
@@ -182,12 +181,10 @@ h3 { font-size: 1.15rem; }
 
 /* form bits shared by the box and the cake designer */
 .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-.tabs label, .dots label { position: relative; cursor: pointer; }
-.tabs input, .dots input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.tabs span { display: grid; place-items: center; min-height: 44px; padding-inline: 1.05rem; border: 1px solid rgb(139 58 80 / 0.4); border-radius: 99px; transition: background-color 0.2s, color 0.2s; }
-.tabs input:checked + span { border-color: var(--rose); background: var(--rose); color: #fff; }
-.tabs input:focus-visible + span, .dots input:focus-visible + i { outline: 2px solid var(--rose); outline-offset: 3px; }
-.when label:not(.tabs label), .fields label { display: grid; gap: 0.3rem; color: var(--soft); font-size: 0.9375rem; }
+.dots button { padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.tabs button { display: grid; place-items: center; min-height: 44px; padding-inline: 1.05rem; background: none; color: inherit; font: inherit; cursor: pointer; border: 1px solid rgb(139 58 80 / 0.4); border-radius: 99px; transition: background-color 0.2s, color 0.2s; }
+.tabs [aria-pressed='true'] { border-color: var(--rose); background: var(--rose); color: #fff; }
+.when label, .fields label { display: grid; gap: 0.3rem; color: var(--soft); font-size: 0.9375rem; }
 .when input[type='date'], .fields input, .fields select { width: 100%; min-width: 0; height: 48px; padding-inline: 0.9rem; border: 1px solid rgb(139 58 80 / 0.4); border-radius: 12px; background: #fff; color: var(--ink); font: 400 1rem var(--text); }
 
 /* ---------- Cake designer ---------- */
@@ -208,7 +205,7 @@ legend span { color: var(--soft); font: 400 0.9375rem/1.6 var(--text); }
 .dots { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 .dots i { display: block; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(74 31 43 / 0.2), inset -5px -7px 11px rgb(74 14 34 / 0.13); transition: transform 0.25s var(--ease); }
 .dots .none { background: linear-gradient(to top left, transparent 48.500%, var(--rose) 48.500% 51.500%, transparent 51.500%) !important; }
-.dots input:checked + i { transform: scale(0.8); outline: 2px solid var(--rose); outline-offset: 5px; }
+.dots [aria-pressed='true'] i { transform: scale(0.8); outline: 2px solid var(--rose); outline-offset: 5px; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
 .fields .wide { grid-column: 1 / -1; }
 .design .pair { margin-top: 0.2rem; }
@@ -234,20 +231,10 @@ legend span { color: var(--soft); font: 400 0.9375rem/1.6 var(--text); }
 .how li p { margin-top: 0.15rem; font-size: 0.9375rem; line-height: 1.4; }
 
 /* ---------- Studio ---------- */
-.visit { background: var(--cream); }
-.visit figure { position: relative; margin: 0; }
-.visit figure img { width: 100%; height: clamp(300px, 46vw, 680px); object-fit: cover; object-position: 50% 60%; }
-.visit figcaption { position: absolute; right: 1rem; bottom: 1rem; padding: 0.35rem 0.9rem; border-radius: 99px; background: rgb(255 246 244 / 0.92); color: var(--rose); font-size: 0.875rem; }
-.visit .inner { display: grid; grid-template-columns: 1.15fr 1fr auto; gap: 1.5rem clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: 2.4rem 2.8rem; }
-.visit dl { display: grid; gap: 0.8rem; margin: 0; }
-.visit dt { color: var(--ink); font: 420 1.1rem/1.3 var(--display); }
-.visit dd { margin: 0; }
 .calls { display: grid; justify-items: center; gap: 0.3rem; }
 .calls a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px; }
 
 /* ---------- Nakshi ---------- */
-.nakshi { display: grid; grid-template-columns: 1fr 1fr; background: var(--blush); }
-.nakshi > img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; }
 .about { align-self: center; max-width: 590px; padding: clamp(2.6rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem); }
 .about dl { margin: 1.8rem 0 0; }
 .about dl div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding-block: 0.85rem; border-top: 1px solid rgb(139 58 80 / 0.22); }
@@ -299,14 +286,11 @@ legend span { color: var(--soft); font: 400 0.9375rem/1.6 var(--text); }
   .treats { grid-template-columns: 1fr 1fr; gap: 0.65rem; }
   .treats li { min-height: 172px; padding: 0.8rem; border-radius: 16px; }
   .treats h3 { font-size: 1.1rem; }
-  .peek { width: 56px; height: 56px; }
   .design { background: radial-gradient(90% 34% at 50% 22%, #fff, transparent 85%), linear-gradient(var(--tint), var(--tint)); }
   .design .inner { grid-template-columns: 1fr; gap: 1rem; padding-block: 0 2.6rem; }
   /* the cake stays in view while you choose */
   .easel { position: sticky; z-index: 3; top: var(--bar); margin-inline: -1.25rem; padding: 2.4rem 0 0.8rem; background: radial-gradient(60% 80% at 50% 55%, #fff, transparent), var(--tint); box-shadow: 0 10px 18px -14px rgb(74 14 34 / 0.45); }
   .turn { width: min(62vw, 34svh, 300px); margin-inline: auto; }
-  .visit .inner { grid-template-columns: 1fr; gap: 1.4rem; padding-block: 2rem 2.4rem; }
-  .visit figure img { object-position: 47% 50%; height: 340px; }
   .calls { justify-items: start; }
   .gifting { grid-template-columns: 1fr; }
   .gifting > img { order: -1; min-height: 0; aspect-ratio: 1.15; }
@@ -314,8 +298,6 @@ legend span { color: var(--soft); font: 400 0.9375rem/1.6 var(--text); }
   .gifting li { font-size: 0.9375rem; }
   .how .inner { grid-template-columns: 1fr; padding-block: 2.2rem; }
   .how ol { grid-template-columns: 1fr; gap: 1rem; }
-  .nakshi { grid-template-columns: 1fr; }
-  .nakshi > img { min-height: 0; aspect-ratio: 1.35; }
   .about dl div { grid-template-columns: 1fr; gap: 0.15rem; }
   .foot { padding-bottom: 4rem; }
   /* the chat button waits until the hero has been read */
@@ -332,4 +314,36 @@ legend span { color: var(--soft); font: 400 0.9375rem/1.6 var(--text); }
 /* small tablets: keep the intro clear of the cake */
 @media (min-width: 820px) and (max-width: 1000px) {
   .hero .about-us { max-width: 33vw; }
+}
+
+/* everything on the page stays under the header */
+main { position: relative; z-index: 0; }
+.stage { isolation: isolate; }
+.alls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2.4rem; margin-top: 1.4rem; }
+.alls .all { margin: 0; gap: 0.45rem; }
+.get { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-top: 0.7rem; color: var(--rose); text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.all .arrow, .get .arrow { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* menu cards: the name does the work, on a wash of the category's colour */
+.treats li { min-height: 132px; background: linear-gradient(160deg, #fff 35%, color-mix(in srgb, var(--low) 34%, #fff)); }
+.treats h3 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+
+/* the studio and Nakshi: a photo beside the words */
+.visit, .nakshi { display: grid; grid-template-columns: 1fr 1fr; }
+.visit { background: var(--cream); }
+.nakshi { background: var(--blush); }
+.nakshi > img { order: 2; }
+.nakshi .about { justify-self: end; }
+.visit > img, .nakshi > img { width: 100%; height: 100%; object-fit: cover; }
+.visit > img { max-height: 760px; object-position: 50% 30%; }
+.nakshi > img { max-height: 640px; object-position: 50% 20%; }
+.visit blockquote { margin: 1rem 0 1.2rem; color: var(--rose); font: 420 clamp(1.35rem, 2vw, 1.7rem)/1.3 var(--display); text-wrap: balance; }
+.visit cite { display: block; margin-top: 0.45rem; color: var(--soft); font: 400 0.9375rem/1.4 var(--text); }
+.visit .calls { justify-items: start; margin-top: 1.4rem; }
+@media (max-width: 819px) {
+  .treats li { min-height: 124px; }
+  .treats h3 { font-size: 1.15rem; }
+  .visit, .nakshi { grid-template-columns: 1fr; }
+  .nakshi > img { order: 0; aspect-ratio: 1.08; }
+  .visit > img { aspect-ratio: 0.95; }
 }

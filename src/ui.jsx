@@ -21,6 +21,19 @@ export function Button({ href, children, light }) {
 export const Arrow = () => <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 export const BoxIcon = () => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M3.500 9h17v11h-17zM2.500 5.500h19V9h-19zM12 5.500V20M12 5.500C10.500 2 6.500 2.200 7 4.200c.2.900 2 1.300 5 1.300zM12 5.500c1.500-3.500 5.500-3.300 5-1.300-.2.900-2 1.300-5 1.300z" /></svg>;
 
+// Pick one of a few. Real buttons drawn from our own state, so what looks chosen is always what is chosen.
+export function Choice({ label, list, value, set, kind = 'tabs' }) {
+  return (
+    <div className={kind} role="group" aria-label={label}>
+      {list.map(([id, name, colour]) => (
+        <button key={id} type="button" aria-pressed={value === id} aria-label={name} title={kind === 'dots' ? name : undefined} onClick={() => set(id)}>
+          {kind === 'dots' ? <i className={colour ? '' : 'none'} style={colour ? { background: colour } : undefined} /> : name}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 // "Add" turns into − 1 +
 export function Stepper({ name, n, set, small }) {
   if (!n) return <button type="button" className={`add ${small ? 'small' : ''}`} onClick={() => set(1)} aria-label={`Add ${name}`}>{small ? <i>+</i> : <>Add<i>+</i></>}</button>;
@@ -32,3 +45,10 @@ export function Stepper({ name, n, set, small }) {
     </span>
   );
 }
+
+// The printed menu. tools/catalogue.py makes it again after menu.json changes.
+export const Catalogue = ({ className }) => (
+  <a className={className} href={url('miracle-munchies-menu.pdf')} download="Miracle Munchies menu.pdf">
+    <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>Download the menu
+  </a>
+);

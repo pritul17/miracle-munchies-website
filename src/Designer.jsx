@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import menu from './content/menu.json';
 import { designer, wa } from './content/site.js';
-import { Button, url } from './ui.jsx';
+import { Button, Choice, url } from './ui.jsx';
 
 const pick = (l) => l[Math.floor(Math.random() * l.length)];
 
@@ -32,11 +32,7 @@ function Swatches({ label, list, value, set }) {
   return (
     <fieldset>
       <legend>{label}<span>{now[1]}</span></legend>
-      <div className="dots">
-        {list.map(([id, name, colour]) => (
-          <label key={id} title={name}><input type="radio" name={label} checked={value === id} onChange={() => set(id)} aria-label={name} /><i style={{ background: colour || 'none' }} className={colour ? '' : 'none'} /></label>
-        ))}
-      </div>
+      <Choice kind="dots" label={label} list={list} value={value} set={set} />
     </fieldset>
   );
 }
@@ -81,7 +77,7 @@ export default function Designer() {
           <Swatches label="Drip" list={drips} value={drip} set={setDrip} />
           <fieldset>
             <legend>On top</legend>
-            <div className="tabs">{tops.map(([id, name]) => <label key={id}><input type="radio" name="On top" checked={top === id} onChange={() => setTop(id)} /><span>{name}</span></label>)}</div>
+            <Choice label="On top" list={tops} value={top} set={setTop} />
           </fieldset>
           <div className="fields">
             <label className="wide">Words on the cake<input type="text" maxLength="18" value={words} placeholder="Happy Birthday" onChange={(e) => setWords(e.target.value)} /></label>

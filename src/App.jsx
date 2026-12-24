@@ -82,12 +82,11 @@ function How() {
 function Visit() {
   return (
     <section className="visit" id="visit">
-      <figure>
-        <img src={url('studio-preview.webp')} width="2000" height="946" loading="lazy" alt={visit.alt} />
-        <figcaption>{visit.caption}</figcaption>
-      </figure>
-      <div className="inner">
-        <div><h2>{visit.title}</h2><p className="lead">{visit.text}</p></div>
+      <img src={url('studio.webp')} width="1290" height="1462" loading="lazy" alt={visit.alt} />
+      <div className="about">
+        <h2>{visit.title}</h2>
+        <blockquote>“{visit.quote}”<cite>Nakshi, when the studio opened</cite></blockquote>
+        <p className="lead">{visit.text}</p>
         <dl>{visit.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
         <div className="calls"><Button href={wa(visit.ask)}>Plan a visit</Button><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></div>
       </div>
@@ -98,7 +97,7 @@ function Visit() {
 function Nakshi() {
   return (
     <section className="nakshi" id="nakshi">
-      <img src={url('cakes/close-redvelvet.webp')} width="1150" height="934" loading="lazy" alt="Swirls of ivory cream on a red velvet cake" />
+      <img src={url('nakshi.webp')} width="740" height="716" loading="lazy" alt="Nakshi Shah in her white chef’s jacket, smiling" />
       <div className="about">
         <h2>{nakshi.title}</h2>
         <p className="lead">{nakshi.placeholder} <em>{nakshi.todo}</em></p>

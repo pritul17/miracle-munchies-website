@@ -5,7 +5,7 @@ import { tones } from './content/tones.js';
 import { setQty, useBox } from './cart.js';
 import { Box, Footer, Header, useGoToHash } from './shared.jsx';
 import { Cut, fit } from './Showcase.jsx';
-import { Stepper, url } from './ui.jsx';
+import { Catalogue, Stepper } from './ui.jsx';
 
 /* The strip of category names that follows the page and marks where you are */
 function Strip() {
@@ -41,6 +41,7 @@ export default function Menu() {
           <h1>{menuText.title}</h1>
           <p>{menuText.intro}</p>
           <label className="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500" /><path d="M16 16l4.500 4.500" /></svg><input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a treat: Biscoff, mango, Nutella" aria-label="Find a treat" /></label>
+          <Catalogue className="get" />
         </div>
         <Strip />
         {hits.map(([c, items]) => (
@@ -51,12 +52,11 @@ export default function Menu() {
               <p>{c.items.length} to choose from</p>
             </div>
             <ul className="treats">
-              {items.map((item, i) => {
+              {items.map((item) => {
                 const k = `${c.id}|${item}`;
                 const n = box[k] || 0;
                 return (
                   <li key={k} className={n ? 'in' : ''}>
-                    <span className="peek" style={{ '--px': `${(i * 37) % 41 + 30}%`, '--py': `${(i * 53) % 31 + 42}%`, backgroundImage: `url(${url(`cut/${c.id}.webp`)})` }} aria-hidden="true" />
                     <h3>{item}</h3>
                     <Stepper name={item} n={n} set={(v) => setQty(k, v)} />
                   </li>

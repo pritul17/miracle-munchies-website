@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import menu from './content/menu.json';
 import { tones } from './content/tones.js';
 import { setQty, useBox } from './cart.js';
-import { Arrow, Stepper, url } from './ui.jsx';
+import { Arrow, Catalogue, Stepper, url } from './ui.jsx';
 
 const N = menu.length;
 const wrap = (n) => ((n % N) + N) % N;
@@ -108,7 +108,7 @@ export default function Showcase({ title }) {
         </div>
         {stack.map((p, i) => <Panel key={p.key} c={p.c} from={p.from} live={i === stack.length - 1} onNext={show} onClose={close} />)}
       </div>
-      <a className="all" href={url('menu/')}>See the full menu</a>
+      <div className="alls"><a className="all" href={url('menu/')}>See the full menu</a><Catalogue className="all" /></div>
     </section>
   );
 }
