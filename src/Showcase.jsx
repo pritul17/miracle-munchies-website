@@ -49,7 +49,8 @@ export default function Showcase({ title }) {
   const drag = useRef(null);
   const turns = useRef(0);
   const tidy = useRef(0);
-  const open = stack.length > 0;
+  const [leaving, setLeaving] = useState(false); // the open card is shrinking back
+  const open = stack.length > 0 && !leaving;
 
   useEffect(() => {
     if (busy || held || open || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -71,13 +72,32 @@ export default function Showcase({ title }) {
     const s = stage.current.getBoundingClientRect();
     const b = e.currentTarget.getBoundingClientRect();
     setBusy(true);
+    setLeaving(false);
     setAt(menu.indexOf(c));
-    setStack((l) => [...l.slice(-4), { c, from: [b.left + b.width / 2 - s.left, b.top + b.height / 2 - s.top], key: Date.now() }]);
+    setStack((l) => [...(leaving ? [] : l.slice(-4)), { c, from: [b.left + b.width / 2 - s.left, b.top + b.height / 2 - s.top], key: Date.now() }]);
     clearTimeout(tidy.current); // what is underneath stays until the newest one has covered it, however fast people tap
-    tidy.current = setTimeout(() => setStack((l) => l.slice(-1)), 560);
+    tidy.current = setTimeout(() => setStack((l) => l.slice(-1)), 620);
     if (innerWidth < 820) setTimeout(() => stage.current.scrollIntoView({ behavior: glide(), block: 'start' }), 60);
   };
-  const close = () => { clearTimeout(tidy.current); setStack([]); setTimeout(() => stage.current.querySelector('.tall[data-d="0"]')?.focus({ preventScroll: true }), 30); };
+  // The colour shrinks back into the card it came from, starting from wherever it had got to
+  const close = () => {
+    clearTimeout(tidy.current);
+    const panels = [...stage.current.querySelectorAll('.panel')];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !panels.length) setStack([]);
+    else {
+      const s = stage.current.getBoundingClientRect();
+      const c = stage.current.querySelector('.tall[data-d="0"]').getBoundingClientRect();
+      const x = c.left + c.width / 2 - s.left, y = c.top + c.height / 2 - s.top;
+      panels.forEach((p) => {
+        const growing = p.getAnimations().some((a) => a.animationName === 'grow' && a.playState === 'running');
+        const now = getComputedStyle(p).clipPath;
+        const from = growing ? now : `circle(${Math.hypot(Math.max(x, s.width - x), Math.max(y, s.height - y))}px at ${x}px ${y}px)`;
+        p.animate([{ clipPath: from }, { clipPath: from.replace(/circle\([^ ]+/, 'circle(0px') }], { duration: 220, easing: 'cubic-bezier(0.4, 0, 0.3, 1)', fill: 'forwards' });
+      });
+      setLeaving(true);
+      tidy.current = setTimeout(() => { setStack([]); setLeaving(false); }, 220);
+    }
+    setTimeout(() => stage.current.querySelector('.tall[data-d="0"]')?.focus({ preventScroll: true }), 30); };
 
   const down = (e) => { drag.current = { x: e.clientX, moved: false }; };
   const move = (e) => {
@@ -90,7 +110,7 @@ export default function Showcase({ title }) {
   };
 
   return (
-    <section className={`show ${open ? 'open' : ''}`} id="cravings" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+    <section className={`show ${stack.length ? 'open' : ''}`} id="cravings" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
       <div className="show-head">
         <h2>{title}</h2>
         <div className="arrows">
@@ -113,7 +133,7 @@ export default function Showcase({ title }) {
             );
           })}
         </div>
-        {stack.map((p, i) => <Panel key={p.key} c={p.c} from={p.from} live={i === stack.length - 1} onNext={show} onClose={close} />)}
+        {stack.map((p, i) => <Panel key={p.key} c={p.c} from={p.from} live={!leaving && i === stack.length - 1} onNext={show} onClose={close} />)}
       </div>
       <div className="alls"><a className="all" href={url('menu/')}>See the full menu</a><Catalogue className="all" /></div>
     </section>

@@ -3,9 +3,10 @@ import menu from './content/menu.js';
 import { designer, wa } from './content/site.js';
 import { record, refFor } from './lib/orders.js';
 import { Box, Footer, Header } from './shared.jsx';
-import { Button, Choice, cakeSet, glide, url } from './ui.jsx';
+import { Button, Choice, cakeSet, glide, url, warmAll } from './ui.jsx';
 
 const { coats, sizes, styles, creams, occasions, people, uses } = designer;
+const SIZES = '(max-width: 819px) 78vw, 440px';
 const say = (l, id) => l.find((o) => o[0] === id)?.[1];
 const start = () => { const h = location.hash.slice(1); return say(styles, h) ? h : styles[0][0]; };
 
@@ -25,6 +26,12 @@ export default function Design() {
     if (b && r.scrollWidth > r.clientWidth) r.scrollTo({ left: b.offsetLeft - r.offsetLeft - r.clientWidth / 2 + b.offsetWidth / 2, behavior: glide() });
     if (location.hash.slice(1) !== style && (location.hash || style !== styles[0][0])) history.replaceState(null, '', `#${style}`);
   }, [style]);
+  useEffect(() => { // the other cakes load quietly once the page itself is there
+    const go = () => setTimeout(() => warmAll(styles.map(([id]) => [id, sizes[id]]), SIZES), 300);
+    if (document.readyState === 'complete') { go(); return undefined; }
+    window.addEventListener('load', go);
+    return () => window.removeEventListener('load', go);
+  }, []);
   useEffect(() => () => { if (photo) URL.revokeObjectURL(photo); }, [photo]);
 
   const add = (e) => {
@@ -54,7 +61,7 @@ export default function Design() {
         <div className="inner">
           <div className="frame" style={{ '--top': coats[style][0], '--low': coats[style][1] }}>
             {!own && <span key={`n${style}`} className="ghost" aria-hidden="true" style={{ "--n": say(styles, style).length }}>{say(styles, style)}</span>}
-            <img key={own ? photo : style} className={own ? 'yours' : 'cake'} fetchPriority="high" srcSet={own ? undefined : cakeSet(style, ...sizes[style])} sizes="(max-width: 819px) 78vw, 440px" src={own ? photo : url(`styles/${style}-cut.webp`)} width="1000" height="1000" alt={own ? 'The photo you added' : `${say(styles, style)} cake`} onError={() => { if (own) { setPhoto(''); setBad(true); } }} />
+            <img key={own ? photo : style} className={own ? 'yours' : 'cake'} fetchPriority="high" srcSet={own ? undefined : cakeSet(style, ...sizes[style])} sizes={SIZES} src={own ? photo : url(`styles/${style}-cut.webp`)} width="1000" height="1000" alt={own ? 'The photo you added' : `${say(styles, style)} cake`} onError={() => { if (own) { setPhoto(''); setBad(true); } }} />
             {words.trim() && <p className="plaque">{words}</p>}
             {photo && use === 'print' && <img className="snap" src={photo} alt="The photo to print on the cake" onError={() => { setPhoto(''); setBad(true); }} />}
           </div>

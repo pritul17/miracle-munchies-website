@@ -156,9 +156,15 @@ h3 { font-size: 1.15rem; }
 .tray em { display: grid; place-items: center; min-height: 46px; margin-left: 0.4rem; padding-inline: 1.2rem; border-radius: 99px; background: var(--rose); color: #fff; font-style: normal; font-weight: 500; }
 @keyframes tray { from { transform: translate(-50%, 130%); } }
 #box { width: min(100vw, 440px); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--cream); color: var(--ink); }
-#box[open] { animation: slide 0.45s var(--ease); }
+/* slides in, and slides away quicker; a browser too old for this just closes it at once */
+#box { transform: translateX(100%); transition: transform 0.2s cubic-bezier(0.4, 0, 0.6, 1), display 0.2s allow-discrete, overlay 0.2s allow-discrete; }
+#box[open] { transform: none; transition: transform 0.45s var(--ease), display 0.45s allow-discrete, overlay 0.45s allow-discrete; }
+@starting-style { #box[open] { transform: translateX(100%); } }
+@supports not (transition-behavior: allow-discrete) { #box[open] { animation: slide 0.45s var(--ease); } }
 @keyframes slide { from { transform: translateX(100%); } }
-#box::backdrop { background: rgb(60 10 28 / 0.55); }
+#box::backdrop { background: rgb(60 10 28 / 0.55); opacity: 0; transition: opacity 0.2s, display 0.2s allow-discrete, overlay 0.2s allow-discrete; }
+#box[open]::backdrop { opacity: 1; }
+@starting-style { #box[open]::backdrop { opacity: 0; } }
 .sheet { display: flex; flex-direction: column; min-height: 100%; padding: 1.1rem 1.4rem 1.3rem; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-right: -0.6rem; }
 .rows { flex: 1; }
@@ -358,12 +364,12 @@ main { position: relative; z-index: 0; }
 
 .maker { position: relative; isolation: isolate; height: clamp(600px, 47vw, 720px); overflow: hidden; container-type: inline-size; color: #fff; }
 .coat { position: absolute; z-index: 0; inset: 0; background: linear-gradient(var(--top), var(--low)); }
-.coat.grows { animation: grow 0.9s var(--ease) both; }
+.coat.grows { animation: grow 0.42s var(--ease) both; }
 .maker > .ghost { position: absolute; z-index: 0; inset: 2.2rem 1rem auto; font-size: min(12.4cqw, 11.5rem); white-space: nowrap; }
 .hold { position: absolute; z-index: 1; left: 50%; bottom: 7%; width: min(37cqw, 540px); height: 66%; transform: translateX(-50%); }
 .hold::after { content: ''; position: absolute; z-index: -1; left: 8%; right: 8%; bottom: -14px; height: 46px; border-radius: 50%; background: rgb(40 6 18 / 0.4); filter: blur(16px); }
 .hold img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 20px 18px rgb(40 6 18 / 0.28)); }
-.grows .hold img { animation: drop 0.85s 0.1s var(--ease) both; }
+.grows .hold img { will-change: transform; animation: drop 0.4s var(--ease) both; }
 @keyframes drop { from { transform: translateY(-90px) scale(0.8) rotate(-5deg); opacity: 0; } }
 .maker .inner { position: absolute; z-index: 2; inset: auto 0 2.6rem; display: flex; align-items: flex-end; justify-content: space-between; pointer-events: none; }
 .maker .inner > * { pointer-events: auto; }
@@ -638,8 +644,8 @@ main { position: relative; z-index: 0; }
 
 /* ---------- Design page: the whole cake, floating on its own colour ---------- */
 .frame { container-type: size; background: linear-gradient(var(--top), var(--low)); }
-.frame > .ghost { position: absolute; inset: 4cqh 1rem auto; font-size: min(11cqw, 17cqh, calc(172cqw / var(--n))); line-height: 1.05; white-space: nowrap; animation: fade 0.5s; }
-.frame > img.cake { position: absolute; left: 7%; top: 19%; width: 86%; height: 74%; object-fit: contain; object-position: 50% 75%; filter: drop-shadow(0 20px 16px rgb(30 4 14 / 0.45)); animation: set 0.7s var(--ease); }
+.frame > .ghost { position: absolute; inset: 4cqh 1rem auto; font-size: min(11cqw, 17cqh, calc(172cqw / var(--n))); line-height: 1.05; white-space: nowrap; animation: fade 0.25s; }
+.frame > img.cake { position: absolute; left: 7%; top: 19%; width: 86%; height: 74%; object-fit: contain; object-position: 50% 75%; filter: drop-shadow(0 20px 16px rgb(30 4 14 / 0.45)); animation: set 0.32s var(--ease); }
 .frame > img.yours { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 @keyframes set { from { transform: translateY(-9%) scale(0.9) rotate(-3deg); opacity: 0; } }
 .picks span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; }

@@ -72,9 +72,12 @@ export function Box({ bar }) {
   const dialog = useRef(null), send = useRef(null);
   useEffect(() => {
     const d = dialog.current;
-    const on = () => setOpen(true), off = () => { setOpen(false); setWrap(false); setTied(false); };
+    let later; // the box keeps its contents while it slides away
+    const clean = () => { setOpen(false); setWrap(false); setTied(false); };
+    const on = () => { if (later) { clearTimeout(later); later = 0; clean(); } setTimeout(() => setOpen(true)); };
+    const off = () => { clearTimeout(later); later = setTimeout(() => { later = 0; clean(); }, 230); };
     d.addEventListener('opened', on); d.addEventListener('close', off);
-    return () => { d.removeEventListener('opened', on); d.removeEventListener('close', off); };
+    return () => { clearTimeout(later); d.removeEventListener('opened', on); d.removeEventListener('close', off); };
   }, []);
   useEffect(() => { if (!n) { setWrap(false); setTied(false); } }, [n]);
   useEffect(() => { if (tied) send.current?.querySelector('a').focus({ preventScroll: true }); }, [tied]);

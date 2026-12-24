@@ -9,6 +9,21 @@ export const Logo = ({ kind, sizes, ...rest }) => <img src={url(`brand/logo-${ki
 // A cut-out cake, in the size the screen needs
 export const cakeSet = (id, w, h) => `${url(`styles/${id}-cut-640.webp`)} ${Math.round((640 * w) / Math.max(w, h))}w, ${url(`styles/${id}-cut.webp`)} ${w}w`;
 
+// Fetch cake pictures quietly ahead of time, so changing the cake never waits for the internet
+const warmed = new Map();
+export function warm(id, [w, h], sizes) {
+  if (warmed.has(id)) return warmed.get(id);
+  const i = new Image();
+  i.sizes = sizes; i.srcset = cakeSet(id, w, h); i.src = url(`styles/${id}-cut.webp`);
+  const ready = i.decode().catch(() => {});
+  warmed.set(id, ready);
+  return ready;
+}
+export async function warmAll(list, sizes) {
+  if (navigator.connection?.saveData) return;
+  for (const [id, size] of list) await warm(id, size, sizes); // one after another, so nothing else is held up
+}
+
 // The four-point star from her logo
 export const Star = () => <svg className="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7.6 4.4 11 12 12-7.600 1-11 4.400-12 12-1-7.600-4.400-11-12-12C7.600 11 11 7.600 12 0z" fill="currentColor" /></svg>;
 
