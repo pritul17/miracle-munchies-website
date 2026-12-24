@@ -6,7 +6,11 @@ export const site = {
   email: 'miraclemunchies7@gmail.com',
   instagram: 'https://www.instagram.com/miracle_munchies/',
   address: 'Shop No. 30, First floor, Vraj Vihar 3, Prernatirth Derasar Rd, Jodhpur Village, Ahmedabad, Gujarat 380015',
-  map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Vraj Vihar 3, Prernatirth Derasar Rd, Jodhpur Village, Ahmedabad, Gujarat 380015'),
+  // from her Google listing. hours: Sunday first, [opens, closes] or null when closed
+  hours: [null, ['11:00', '20:00'], ['11:00', '20:00'], ['11:00', '20:00'], ['11:00', '20:00'], ['11:00', '20:00'], ['11:00', '20:00']],
+  geo: [23.0236875, 72.5204911],
+  map: 'https://www.google.com/maps/search/?api=1&query=Miracle%20Munchies%20Ahmedabad&query_place_id=ChIJ5xar7GKFXjkRhh38Plg9e1Y',
+  rate: 'https://search.google.com/local/writereview?placeid=ChIJ5xar7GKFXjkRhh38Plg9e1Y',
 };
 
 export const wa = (text) =>
@@ -63,10 +67,10 @@ export const designer = {
   people: ['Up to 10 people', '10 to 20 people', '20 to 40 people', 'More than 40 people'],
 };
 
-// The photo and the quote are from Nakshi's Instagram post of 29 September. Opening hours aren't known yet, so visitors are asked to message first.
+// The photo and the quote are from Nakshi's Instagram post of 29 September.
 export const visit = {
   title: 'Visit our studio',
-  text: 'Talk through your cake with Nakshi or pick up your order. Message us before you come.',
+  text: 'Talk through your cake with Nakshi or pick up your order. For a cake design, message us first so she can keep time for you.',
   quote: 'When your dream finally becomes a place you can walk into.',
   ask: "Hi Miracle Munchies! I'd like to visit the studio. When is a good time? ",
   alt: 'Nakshi at the counter of her studio, beside a lit arch with the Miracle Munchies name on it',

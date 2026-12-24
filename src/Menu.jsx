@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import menu, { sized } from './content/menu.js';
 import { gifting, menuText, wa } from './content/site.js';
 import { tones } from './content/tones.js';
-import { setQty, useBox } from './cart.js';
+import { useBox } from './cart.js';
+import { useArrive } from './lib/arrive.js';
+import Take, { Loved } from './Take.jsx';
 import { Box, Footer, Header, useGoToHash } from './shared.jsx';
 import { Cut, fit } from './Showcase.jsx';
-import { Catalogue, Choice, Stepper } from './ui.jsx';
+import { Catalogue, Choice } from './ui.jsx';
 
 /* The strip of category names that follows the page and marks where you are */
 function Strip() {
@@ -32,14 +34,12 @@ function Treat({ c, g, item }) {
   const box = useBox();
   const [size, setSize] = useState(g.sizes?.[0]);
   const label = size ? sized(item, g, size) : item;
-  const k = `${c.id}|${label}`;
-  const n = box[k] || 0;
-  const any = n || g.sizes?.some((s) => box[`${c.id}|${sized(item, g, s)}`]);
+  const any = box[`${c.id}|${label}`] || g.sizes?.some((s) => box[`${c.id}|${sized(item, g, s)}`]);
   return (
     <li className={any ? 'in' : ''}>
-      <h3>{item}</h3>
+      <h3>{item}<Loved c={c} item={item} /></h3>
       {g.sizes && <Choice kind="sizes" label={`Size of ${item}`} list={g.sizes.map((s) => [s, s])} value={size} set={setSize} />}
-      <Stepper name={label} n={n} set={(v) => setQty(k, v)} />
+      <Take c={c} item={item} label={label} />
     </li>
   );
 }
@@ -47,6 +47,7 @@ function Treat({ c, g, item }) {
 export default function Menu() {
   const [find, setFind] = useState('');
   useGoToHash();
+  useArrive();
   const q = find.trim().toLowerCase();
   const has = (t) => t.toLowerCase().includes(q);
   const hits = menu.map((c) => [c, c.groups.map((g) => ({ ...g, items: g.items.filter((i) => !q || has(i) || has(c.name) || (g.name && has(g.name))) })).filter((g) => g.items.length)]);

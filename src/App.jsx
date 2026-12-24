@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import menu from './content/menu.js';
-import { cravings, gifting, hero, how, nakshi, promise, site, visit, wa } from './content/site.js';
+import { cravings, gifting, hero, how, nakshi, promise, visit, wa } from './content/site.js';
+import { shop as site } from './content/shop.js';
+import { status, week } from './lib/hours.js';
+import { useArrive } from './lib/arrive.js';
+import Festival from './Festival.jsx';
+import Opening from './Opening.jsx';
+import Take, { Loved } from './Take.jsx';
 import { Box, Footer, Header, useGoToHash } from './shared.jsx';
 import Maker from './Maker.jsx';
 import Showcase from './Showcase.jsx';
-import { setQty, useBox } from './cart.js';
-import { Button, Star, url, Stepper } from './ui.jsx';
+import { Button, Star, url } from './ui.jsx';
 
 /* The pour, on a loop. It lies exactly over the picture of the finished cake; if it can't play (data saver, low
    power mode, reduced motion) the picture simply shows. It rests while it is off the screen. */
@@ -52,7 +57,6 @@ function Hero() {
 }
 
 function Gifting() {
-  const box = useBox();
   const c = menu.find((x) => x.id === 'gifting');
   return (
     <section className="gifting" id="gifting">
@@ -65,11 +69,11 @@ function Gifting() {
           <Button href={wa(gifting.ask)} light>Ask about gifting</Button>
         </div>
         <img src={url('cut/gifting.webp')} width="824" height="900" loading="lazy" alt={gifting.alt} />
-        <div className="slip flat">
+        {c && <div className="slip flat">
           <p className="slip-head">Gift boxes<span>{c.total} to choose from</span></p>
-          <ul>{c.items.map((item) => { const k = `gifting|${item}`; return <li key={k}><span>{item}</span><Stepper small name={item} n={box[k] || 0} set={(n) => setQty(k, n)} /></li>; })}</ul>
+          <ul>{c.items.map((item) => <li key={item}><span>{item}<Loved c={c} item={item} /></span><Take small c={c} item={item} /></li>)}</ul>
           <a href={url('menu/#gifting')}>See it on the menu</a>
-        </div>
+        </div>}
       </div>
     </section>
   );
@@ -87,6 +91,7 @@ function How() {
 }
 
 function Studio() {
+  const now = status(site);
   return (
     <section className="studio" id="visit">
       <div className="inner">
@@ -101,9 +106,10 @@ function Studio() {
           <p className="story">{nakshi.story}</p>
           <dl>
             <div><dt>Where</dt><dd>{site.address}</dd></div>
+            <div><dt>Open</dt><dd>{week(site.hours).map(([d, h]) => <span key={d} className="day">{d}, {h === 'Closed' ? 'closed' : h}</span>)}<b className={`now ${now.open ? 'on' : ''}`}>{now.text}</b></dd></div>
             <div><dt>Call or WhatsApp</dt><dd>{site.phones.map((p) => <a key={p} href={`tel:${p.replaceAll(' ', '')}`}>{p}</a>)}</dd></div>
           </dl>
-          <div className="calls"><Button href={wa(visit.ask)} light>Plan a visit</Button><a href={site.map} target="_blank" rel="noopener">Open in Google Maps</a></div>
+          <div className="calls"><Button href={wa(visit.ask)} light>Plan a visit</Button><a href={site.map} target="_blank" rel="noopener">Open in Google Maps</a><a href={site.rate} target="_blank" rel="noopener">Rate us on Google</a></div>
         </div>
         <dl className="promises">{promise.points.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </div>
@@ -113,12 +119,15 @@ function Studio() {
 
 export default function App() {
   useGoToHash();
+  useArrive();
+  const [sample] = useState(() => new URLSearchParams(location.search).has('opening'));
   return (
     <>
       <Header home />
-      <main><Hero /><Showcase title={cravings.title} /><Maker /><Gifting /><How /><Studio /></main>
+      <main className="home"><Hero /><Festival /><Showcase title={cravings.title} /><Maker /><Gifting /><How /><Studio /></main>
       <Footer />
       <Box />
+      {sample && <Opening />}
     </>
   );
 }

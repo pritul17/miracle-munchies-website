@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import menu from './content/menu.js';
 import { tones } from './content/tones.js';
-import { setQty, useBox } from './cart.js';
-import { Arrow, Catalogue, Stepper, url } from './ui.jsx';
+import Take, { Loved } from './Take.jsx';
+import { Arrow, Catalogue, url } from './ui.jsx';
 
 const N = menu.length;
 const wrap = (n) => ((n % N) + N) % N;
@@ -14,7 +14,6 @@ export const Cut = ({ id, lazy, sizes = '340px', ...rest }) => <img src={url(`cu
 
 /* One category, filling the stage: name behind the picture, the list as an order slip, and what comes next */
 function Panel({ c, from, onNext, onClose, live }) {
-  const box = useBox();
   const next = menu[wrap(menu.indexOf(c) + 1)];
   const shut = useRef(null);
   useEffect(() => { if (live) shut.current?.focus({ preventScroll: true }); }, [live]);
@@ -27,10 +26,7 @@ function Panel({ c, from, onNext, onClose, live }) {
         <ul tabIndex={0} aria-label={`${c.name} to choose from`}>
           {c.groups.filter((g) => !g.sizes).flatMap((g) => [
             g.name && <li key={g.name} className="sub">{g.name}</li>,
-            ...g.items.map((item) => {
-              const k = `${c.id}|${item}`;
-              return <li key={k}><span>{item}</span><Stepper small name={item} n={box[k] || 0} set={(n) => setQty(k, n)} /></li>;
-            }),
+            ...g.items.map((item) => <li key={`i-${item}`}><span>{item}<Loved c={c} item={item} /></span><Take small c={c} item={item} /></li>),
           ])}
         </ul>
         <a href={url(`menu/#${c.id}`)}>{c.more ? 'Mini bites and tins on the menu' : 'See it on the menu'}</a>

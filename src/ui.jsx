@@ -38,12 +38,12 @@ export function Choice({ label, list, value, set, kind = 'tabs' }) {
 
 // "Add" turns into − 1 +
 export function Stepper({ name, n, set, small }) {
-  if (!n) return <button type="button" className={`add ${small ? 'small' : ''}`} onClick={() => set(1)} aria-label={`Add ${name}`}>{small ? <i>+</i> : <>Add<i>+</i></>}</button>;
+  if (!n) return <button type="button" className={`add ${small ? 'small' : ''}`} onClick={(e) => set(1, e)} aria-label={`Add ${name}`}>{small ? <i>+</i> : <>Add<i>+</i></>}</button>;
   return (
     <span className="step" role="group" aria-label={name}>
       <button type="button" onClick={() => set(n - 1)} aria-label={`One less ${name}`}>−</button>
       <b aria-live="polite">{n}</b>
-      <button type="button" onClick={() => set(n + 1)} aria-label={`One more ${name}`}>+</button>
+      <button type="button" onClick={(e) => set(n + 1, e)} aria-label={`One more ${name}`}>+</button>
     </span>
   );
 }
