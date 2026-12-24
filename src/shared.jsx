@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import menu from './content/menu.json';
+import { tones } from './content/tones.js';
+import { clearBox, count, setQty, useBox } from './cart.js';
 import { note, site, wa } from './content/site.js';
-import { WhatsAppIcon, url } from './ui.jsx';
+import { BoxIcon, Button, Stepper, WhatsAppIcon, url } from './ui.jsx';
 
 export const hello = wa("Hi Miracle Munchies! I'd like to order ");
 
@@ -10,6 +13,7 @@ export function useGoToHash() {
 }
 
 export function Header({ home }) {
+  const n = count(useBox());
   const at = (hash) => (home ? hash : url(hash));
   const [solid, setSolid] = useState(false);
   useEffect(() => {
@@ -22,9 +26,9 @@ export function Header({ home }) {
     <header className={`bar ${solid ? 'solid' : ''}`}>
       <a className="brand" href={home ? '#top' : url('')} aria-label="Miracle Munchies home"><img src={url('brand/logo-rose.webp')} width="480" height="487" alt="Miracle Munchies, Addictively Delicious" /></a>
       <nav aria-label="Main">
-        <a href={url('menu/')} aria-current={home ? undefined : 'page'}>Menu</a><a href={at('#custom')}>Custom cakes</a><a href={at('#gifting')}>Gifting</a><a href={at('#nakshi')}>About</a>
+        <a href={url('menu/')} aria-current={home ? undefined : 'page'}>Menu</a><a href={at('#custom')}>Custom cakes</a><a href={at('#gifting')}>Gifting</a><a href={at('#visit')}>Our studio</a>
       </nav>
-      <a className="pill" href={hello} target="_blank" rel="noopener">Order now</a>
+      <button type="button" className="pill" onClick={openBox}><BoxIcon />Your box{n ? <b key={n}>{n}</b> : null}</button>
     </header>
   );
 }
@@ -49,4 +53,50 @@ export function Footer() {
   );
 }
 
-export const Chat = () => <a className="chat" href={hello} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><WhatsAppIcon /></a>;
+const openBox = () => document.getElementById('box')?.showModal();
+
+/* The box, as an order slip that slides in. It writes the WhatsApp message. */
+export function Box({ bar }) {
+  const box = useBox();
+  const n = count(box);
+  const [how, setHow] = useState('Pick-up');
+  const [day, setDay] = useState('');
+  const dialog = useRef(null);
+  const groups = menu.map((c) => [c, c.items.filter((i) => box[`${c.id}|${i}`])]).filter(([, l]) => l.length);
+  const nice = day && new Date(`${day}T12:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'long' });
+  const text = `Hi Miracle Munchies! I'd like to order:\n${groups.map(([c, l]) => `\n${c.name}\n${l.map((i) => `${box[`${c.id}|${i}`]} x ${i}`).join('\n')}`).join('\n')}\n\n${how}${nice ? ` on ${nice}` : ''}. Please tell me the price and when it can be ready.`;
+  return (
+    <>
+      {bar && n ? (
+        <button type="button" className="tray" onClick={openBox}><BoxIcon /><span aria-live="polite"><b>{n} {n === 1 ? 'treat' : 'treats'}</b> in your box</span><em>View box</em></button>
+      ) : <Chat />}
+      <dialog id="box" ref={dialog} aria-label="Your box" onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}>
+        <div className="sheet">
+          <div className="sheet-head"><h2>Your box</h2><button type="button" className="shut" onClick={() => dialog.current.close()} aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
+          {n ? (
+            <>
+              <div className="rows">
+                {groups.map(([c, l]) => (
+                  <section key={c.id}>
+                    <h3><span style={{ background: `linear-gradient(${tones[c.id][0]}, ${tones[c.id][1]})` }}><img src={url(`cut/${c.id}-480.webp`)} width={tones[c.id][2]} height={tones[c.id][3]} alt="" /></span>{c.name}</h3>
+                    <ul>{l.map((i) => { const k = `${c.id}|${i}`; return <li key={k}><span>{i}</span><Stepper name={i} n={box[k]} set={(v) => setQty(k, v)} /></li>; })}</ul>
+                  </section>
+                ))}
+              </div>
+              <div className="when">
+                <div className="tabs" role="group" aria-label="Pick-up or delivery">{['Pick-up', 'Delivery'].map((h) => <label key={h}><input type="radio" name="how" checked={how === h} onChange={() => setHow(h)} /><span>{h}</span></label>)}</div>
+                <label>For which day?<input type="date" value={day} onChange={(e) => setDay(e.target.value)} /></label>
+              </div>
+              <Button href={wa(text)}><WhatsAppIcon />Send on WhatsApp</Button>
+              <p className="hint">Nakshi will confirm the price and time. <button type="button" onClick={clearBox}>Empty the box</button></p>
+            </>
+          ) : (
+            <div className="empty"><p>Your box is empty. Pick a few treats and they’ll wait here for you.</p><Button href={url('menu/')}>Open the menu</Button><a href={hello} target="_blank" rel="noopener">Or just message us</a></div>
+          )}
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+const Chat = () => <a className="chat" href={hello} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><WhatsAppIcon /></a>;

@@ -13,8 +13,9 @@ export const wa = (text) =>
 
 export const hero = {
   small: '100% eggless, baked in Ahmedabad',
-  title: ['Addictively', 'Delicious'],
-  text: 'Celebration cakes, cheesecakes, brownies and gift boxes, made fresh in Nakshi’s home kitchen.',
+  title: ['Miracle', 'Munchies'],
+  tag: 'Addictively Delicious',
+  text: 'Celebration cakes, cheesecakes, brownies and gift boxes, made fresh in our Ahmedabad studio.',
   alt: 'Red velvet cake with ivory cream, glossy dark red sauce, chocolate truffles and sugar flowers, on a rose counter in window light',
 };
 
@@ -33,13 +34,35 @@ export const promise = {
 
 export const menuText = {
   title: 'The whole menu',
-  intro: 'Everything is 100% eggless. Tap what you’d like, then send your list to Nakshi on WhatsApp.',
+  intro: 'Everything is 100% eggless. Fill your box, then send it to us on WhatsApp.',
 };
 
-export const custom = {
-  title: 'You dream it, we decorate it',
-  text: 'Every custom cake starts plain. Tell us the occasion, send your idea or a photo, and we’ll confirm the price and date on WhatsApp.',
-  occasions: ['Birthday', 'Wedding', 'Engagement', 'Anniversary', 'Something else'],
+// The cake designer. Pictures are in public/build. [id, name, dot colour, background tint]
+export const designer = {
+  title: 'Design your cake',
+  text: 'Pick the colours, the drip and what goes on top. We’ll take it from there.',
+  note: 'This is a preview to start from. Nakshi will confirm what’s possible, the price and the date.',
+  creams: [
+    ['blush', 'Blush', '#f4c6cb', '#f7d3d6'], ['ivory', 'Ivory', '#f3ead3', '#f6e4d4'], ['caramel', 'Caramel', '#e3b67f', '#f6dcbb'],
+    ['chocolate', 'Chocolate', '#6d4030', '#e8c9bb'], ['pistachio', 'Pistachio', '#d0d8ab', '#e6e8cf'], ['lavender', 'Lavender', '#d6c6e2', '#e9dcec'],
+  ],
+  drips: [
+    ['white', 'White chocolate', '#f3e9d8'], ['chocolate', 'Dark chocolate', '#4c1c18'], ['raspberry', 'Raspberry', '#a3203f'],
+    ['caramel', 'Caramel', '#b8702a'], ['pink', 'Rose', '#e08a9d'], ['none', 'No drip', ''],
+  ],
+  tops: [['none', 'Plain'], ['berries', 'Raspberries'], ['flowers', 'Sugar flowers'], ['truffles', 'Truffles']],
+  occasions: ['Birthday', 'Wedding', 'Engagement', 'Anniversary', 'Baby shower', 'Something else'],
+  people: ['Up to 10 people', '10 to 20 people', '20 to 40 people', 'More than 40 people'],
+};
+
+// PLACEHOLDER: the picture is computer-made. Swap in Nakshi's studio photos, address and hours.
+export const visit = {
+  title: 'Visit our studio',
+  text: 'Come and see what’s baking, talk through your cake with Nakshi, or pick up your order.',
+  caption: 'Preview picture. Photos of the studio go here.',
+  facts: [['Where', 'Studio address goes here, Ahmedabad'], ['Open', 'Days and hours go here']],
+  ask: "Hi Miracle Munchies! I'd like to visit the studio. When is a good time? ",
+  alt: 'Rose counter with the Miracle Munchies logo on the wall, set with bread, jar cakes, a red velvet cake, a gift box and cookies',
 };
 
 export const gifting = {
@@ -52,8 +75,8 @@ export const gifting = {
 export const how = {
   title: 'How to order',
   steps: [
-    ['Pick your treats', 'Tap what you like on the menu.'],
-    ['Send your list', 'It opens in WhatsApp, ready to send.'],
+    ['Fill your box', 'Add what you like from the menu.'],
+    ['Send it to us', 'It opens in WhatsApp, ready to send.'],
     ['We confirm', 'Price, date, and pick-up or delivery.'],
   ],
 };
@@ -61,6 +84,6 @@ export const how = {
 // PLACEHOLDER: swap for Nakshi's photo and her own words.
 export const nakshi = {
   title: 'Baked by Nakshi',
-  placeholder: 'Nakshi Shah runs Miracle Munchies from her home kitchen in Ahmedabad.',
+  placeholder: 'Nakshi Shah runs Miracle Munchies from her baking studio in Ahmedabad.',
   todo: 'Her story, in her own words, goes here.',
 };

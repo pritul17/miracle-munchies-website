@@ -1,44 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
 import menu from './content/menu.json';
-import { cravings, custom, gifting, hero, how, nakshi, promise, wa } from './content/site.js';
-import { Chat, Footer, Header, hello, useGoToHash } from './shared.jsx';
+import { cravings, gifting, hero, how, nakshi, promise, site, visit, wa } from './content/site.js';
+import Designer from './Designer.jsx';
+import { Box, Footer, Header, useGoToHash } from './shared.jsx';
+import Showcase from './Showcase.jsx';
 import { Button, Star, url } from './ui.jsx';
 
-/* The pour. It covers the finished-cake picture with the same scene, plays once, then fades away to leave
-   the picture. If it can't play (data saver, low power mode, reduced motion) the finished cake simply shows. */
+/* The pour, on a loop. It lies exactly over the picture of the finished cake; if it can't play (data saver, low
+   power mode, reduced motion) the picture simply shows. It rests while it is off the screen. */
 function Pour() {
   const [kind] = useState(() => (matchMedia('(max-width: 819px)').matches ? 'phone' : 'desk'));
   const [show, setShow] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData);
-  const [state, setState] = useState('playing');
   const film = useRef(null);
   useEffect(() => {
     const v = film.current;
     if (!v) return undefined;
     v.muted = true; // React leaves this off the tag, and phones only autoplay muted films
-    v.play().catch(() => setShow(false));
-    const slow = setTimeout(() => { if (!v.currentTime) setShow(false); }, 7000);
-    // turning the phone changes which picture is underneath, so finish early
-    const wide = matchMedia('(max-width: 819px)');
-    const stop = () => setShow(false);
-    wide.addEventListener('change', stop);
-    return () => { clearTimeout(slow); wide.removeEventListener('change', stop); };
+    const hide = () => setShow(false);
+    const slow = setTimeout(() => { if (!v.currentTime) hide(); }, 7000);
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch((x) => { if (x.name === 'NotAllowedError') hide(); }); else v.pause(); });
+    seen.observe(v.parentElement);
+    const wide = matchMedia('(max-width: 819px)'); // turning a tablet changes the picture underneath
+    wide.addEventListener('change', hide);
+    return () => { clearTimeout(slow); seen.disconnect(); wide.removeEventListener('change', hide); };
   }, []);
   if (!show) return null;
-  const press = () => {
-    const v = film.current;
-    if (state === 'playing') { v.pause(); setState('paused'); } else { v.play(); setState('playing'); }
-  };
-  const label = { playing: 'Pause the pour', paused: 'Carry on', done: 'Pour again' }[state];
-  return (
-    <>
-      <video ref={film} className={`pour ${state}`} src={url(`hero/pour-${kind}-2.mp4`)} poster={url(`hero/start-${kind}-2.webp`)} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} onEnded={() => setState('done')} onError={() => setShow(false)} />
-      <button type="button" className="again" onClick={press} aria-label={label} title={label}>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          {{ playing: <path d="M9 7v10M15 7v10" />, paused: <path d="M9 6.5v11l8.5-5.5z" />, done: <path d="M6 12a6.5 6.5 0 1 0 2.2-4.9M8.500 3.500v4h4" /> }[state]}
-        </svg>
-      </button>
-    </>
-  );
+  return <video ref={film} className="pour" src={url(`hero/pour-${kind}-3.mp4`)} poster={url(`hero/start-${kind}-2.webp`)} muted loop autoPlay playsInline preload="auto" aria-hidden="true" tabIndex={-1} onError={() => setShow(false)} />;
 }
 
 /* The cake stands on a counter in window light. Everything is measured in --u, half the width of the cake. */
@@ -52,87 +39,11 @@ function Hero() {
       <Pour />
       <div className="inner">
         <div className="hero-text">
-          <p className="small"><Star />{hero.small}</p>
           <h1>{hero.title[0]} <span>{hero.title[1]}</span></h1>
+          <p className="tag"><Star />{hero.tag}</p>
+          <p className="small">{hero.small}</p>
           <p className="about-us">{hero.text}</p>
-          <Button href={hello} light>Order on WhatsApp</Button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Cravings() {
-  return (
-    <section className="cravings" id="cravings">
-      <div className="head">
-        <h2>{cravings.title}</h2>
-        <a href={url('menu/')}>See the full menu</a>
-      </div>
-      <ul className="wall">
-        {menu.map((c) => (
-          <li key={c.id}>
-            <a href={url(`menu/#${c.id}`)}>
-              <span><img src={url(`menu/${c.id}-480.webp`)} srcSet={`${url(`menu/${c.id}-480.webp`)} 480w, ${url(`menu/${c.id}-900.webp`)} 900w`} sizes="(max-width: 819px) 46vw, 23vw" width="900" height="900" loading="lazy" alt="" /></span>
-              <h3>{c.name}</h3>
-              <p>{c.items.length} to choose from</p>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-/* A plain cake that turns into the finished one. It plays once when seen, then you can drag it. */
-function Reveal() {
-  const [cut, setCut] = useState(88);
-  const box = useRef(null);
-  const touched = useRef(false);
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setCut(45); return undefined; }
-    let frame;
-    const seen = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      seen.disconnect();
-      const start = performance.now();
-      const step = (now) => {
-        if (touched.current) return;
-        const t = Math.min((now - start) / 2600, 1);
-        setCut(88 - 58 * (t * t * (3 - 2 * t)));
-        if (t < 1) frame = requestAnimationFrame(step);
-      };
-      frame = requestAnimationFrame(step);
-    }, { threshold: 0.55 });
-    seen.observe(box.current);
-    return () => { seen.disconnect(); cancelAnimationFrame(frame); };
-  }, []);
-  return (
-    <div className="reveal" ref={box} style={{ '--cut': `${cut}%` }}>
-      <img src={url('hero/plain.webp')} width="1000" height="980" loading="lazy" alt="Plain ivory cake" />
-      <img className="made" src={url('hero/made.webp')} width="1000" height="980" loading="lazy" alt="The same cake finished with dark red glaze, truffles and sugar flowers" />
-      <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></i>
-      <input type="range" min="0" max="100" value={Math.round(cut)} aria-label="Slide to decorate the cake" onPointerDown={() => { touched.current = true; }} onChange={(e) => { touched.current = true; setCut(Number(e.target.value)); }} />
-    </div>
-  );
-}
-
-function Custom() {
-  const [occasion, setOccasion] = useState(custom.occasions[0]);
-  const text = occasion === 'Something else'
-    ? "Hi Miracle Munchies! I'd like a custom cake. Here's my idea: "
-    : `Hi Miracle Munchies! I'd like a custom cake for: ${occasion}. Here's my idea: `;
-  return (
-    <section className="custom" id="custom">
-      <div className="inner">
-        <Reveal />
-        <div>
-          <h2>{custom.title}</h2>
-          <p className="lead">{custom.text}</p>
-          <div className="picks" role="group" aria-label="Occasion">
-            {custom.occasions.map((o) => <button key={o} type="button" aria-pressed={o === occasion} onClick={() => setOccasion(o)}>{o}</button>)}
-          </div>
-          <Button href={wa(text)} light>Send us your idea</Button>
+          <Button href={url('menu/')} light>Fill your box</Button>
         </div>
       </div>
     </section>
@@ -168,6 +79,22 @@ function How() {
   );
 }
 
+function Visit() {
+  return (
+    <section className="visit" id="visit">
+      <figure>
+        <img src={url('studio-preview.webp')} width="2000" height="946" loading="lazy" alt={visit.alt} />
+        <figcaption>{visit.caption}</figcaption>
+      </figure>
+      <div className="inner">
+        <div><h2>{visit.title}</h2><p className="lead">{visit.text}</p></div>
+        <dl>{visit.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        <div className="calls"><Button href={wa(visit.ask)}>Plan a visit</Button><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></div>
+      </div>
+    </section>
+  );
+}
+
 function Nakshi() {
   return (
     <section className="nakshi" id="nakshi">
@@ -186,9 +113,9 @@ export default function App() {
   return (
     <>
       <Header home />
-      <main><Hero /><Cravings /><Custom /><Gifting /><How /><Nakshi /></main>
+      <main><Hero /><Showcase title={cravings.title} /><Designer /><Gifting /><How /><Visit /><Nakshi /></main>
       <Footer />
-      <Chat />
+      <Box />
     </>
   );
 }

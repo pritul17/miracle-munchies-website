@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import menu from './content/menu.json';
 import { menuText, wa } from './content/site.js';
-import { Chat, Footer, Header, useGoToHash } from './shared.jsx';
-import { Button, url } from './ui.jsx';
+import { tones } from './content/tones.js';
+import { setQty, useBox } from './cart.js';
+import { Box, Footer, Header, useGoToHash } from './shared.jsx';
+import { Cut, fit } from './Showcase.jsx';
+import { Stepper, url } from './ui.jsx';
 
 /* The strip of category names that follows the page and marks where you are */
 function Strip() {
@@ -25,42 +28,47 @@ function Strip() {
 }
 
 export default function Menu() {
-  // chosen items, as "category|item"
-  const [list, setList] = useState([]);
-  const toggle = (k) => setList((l) => (l.includes(k) ? l.filter((x) => x !== k) : [...l, k]));
+  const box = useBox();
+  const [find, setFind] = useState('');
   useGoToHash();
-  const lines = menu.map((c) => [c.name, list.filter((k) => k.startsWith(`${c.id}|`)).map((k) => k.split('|')[1])]).filter(([, l]) => l.length);
-  const text = `Hi Miracle Munchies! I'd like to order:\n${lines.map(([n, l]) => `${n}: ${l.join(', ')}`).join('\n')}\n\nPlease tell me the price and when it can be ready.`;
+  const q = find.trim().toLowerCase();
+  const hits = menu.map((c) => [c, c.items.filter((i) => !q || i.toLowerCase().includes(q) || c.name.toLowerCase().includes(q))]);
   return (
     <>
       <Header />
       <main className="menu">
-        <div className="intro"><h1>{menuText.title}</h1><p>{menuText.intro}</p></div>
+        <div className="intro">
+          <h1>{menuText.title}</h1>
+          <p>{menuText.intro}</p>
+          <label className="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500" /><path d="M16 16l4.500 4.500" /></svg><input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a treat: Biscoff, mango, Nutella" aria-label="Find a treat" /></label>
+        </div>
         <Strip />
-        {menu.map((c, n) => (
-          <section key={c.id} id={c.id} className="group">
-            <img src={url(`menu/${c.id}-900.webp`)} width="900" height="900" loading={n ? 'lazy' : 'eager'} alt={`${c.name} on a rose background`} />
-            <div>
-              <h2>{c.name}</h2>
-              <ul>
-                {c.items.map((item) => {
-                  const k = `${c.id}|${item}`;
-                  const on = list.includes(k);
-                  return <li key={k}><button type="button" aria-pressed={on} onClick={() => toggle(k)}>{item}<i aria-hidden="true" /></button></li>;
-                })}
-              </ul>
+        {hits.map(([c, items]) => (
+          <section key={c.id} id={c.id} className="group" hidden={!items.length} style={{ '--top': tones[c.id][0], '--low': tones[c.id][1] }}>
+            <div className="poster">
+              <h2 className="ghost" style={{ '--fs': fit(c.name) }}>{c.name}</h2>
+              <Cut id={c.id} lazy={c !== menu[0]} />
+              <p>{c.items.length} to choose from</p>
             </div>
+            <ul className="treats">
+              {items.map((item, i) => {
+                const k = `${c.id}|${item}`;
+                const n = box[k] || 0;
+                return (
+                  <li key={k} className={n ? 'in' : ''}>
+                    <span className="peek" style={{ '--px': `${(i * 37) % 41 + 30}%`, '--py': `${(i * 53) % 31 + 42}%`, backgroundImage: `url(${url(`cut/${c.id}.webp`)})` }} aria-hidden="true" />
+                    <h3>{item}</h3>
+                    <Stepper name={item} n={n} set={(v) => setQty(k, v)} />
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         ))}
+        {hits.every(([, l]) => !l.length) && <p className="nothing">Nothing called “{find}” on the menu. <a href={wa(`Hi Miracle Munchies! Can you make ${find}? `)} target="_blank" rel="noopener">Ask us if we can make it</a></p>}
       </main>
       <Footer />
-      {list.length ? (
-        <div className="tray" role="region" aria-label="Your list">
-          <p aria-live="polite"><b>{list.length} {list.length === 1 ? 'item' : 'items'}</b><span> on your list</span></p>
-          <button type="button" onClick={() => setList([])}>Clear</button>
-          <Button href={wa(text)}>Send on WhatsApp</Button>
-        </div>
-      ) : <Chat />}
+      <Box bar />
     </>
   );
 }

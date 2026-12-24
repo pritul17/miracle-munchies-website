@@ -1,0 +1,27 @@
+import { useSyncExternalStore } from 'react';
+
+// "Your box": what the visitor has picked, kept on their own phone so it survives moving between pages.
+// Each entry is "category|item": how many.
+const KEY = 'mm-box';
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+let box = typeof window === 'undefined' ? {} : read();
+const ears = new Set();
+const tell = () => ears.forEach((f) => f());
+
+export function setQty(key, n) {
+  const next = { ...box };
+  if (n > 0) next[key] = Math.min(n, 99); else delete next[key];
+  box = next;
+  try { localStorage.setItem(KEY, JSON.stringify(box)); } catch { /* private mode: the box still works on this page */ }
+  tell();
+}
+export function clearBox() { box = {}; try { localStorage.removeItem(KEY); } catch { /* nothing saved */ } tell(); }
+
+const listen = (f) => {
+  const other = (e) => { if (e.key === KEY) { box = read(); f(); } };
+  ears.add(f);
+  window.addEventListener('storage', other);
+  return () => { ears.delete(f); window.removeEventListener('storage', other); };
+};
+export const useBox = () => useSyncExternalStore(listen, () => box);
+export const count = (b) => Object.values(b).reduce((a, n) => a + n, 0);

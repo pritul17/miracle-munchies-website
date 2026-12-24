@@ -11,6 +11,7 @@
   "dependencies": {
     "@fontsource-variable/frank-ruhl-libre": "^5.3.1",
     "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

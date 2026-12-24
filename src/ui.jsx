@@ -17,3 +17,18 @@ export function Button({ href, children, light }) {
   const out = href.startsWith('http');
   return <a className={`button ${light ? 'light' : ''}`} href={href} {...(out ? { target: '_blank', rel: 'noopener' } : {})}>{children}</a>;
 }
+
+export const Arrow = () => <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+export const BoxIcon = () => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M3.500 9h17v11h-17zM2.500 5.500h19V9h-19zM12 5.500V20M12 5.500C10.500 2 6.500 2.200 7 4.200c.2.900 2 1.300 5 1.300zM12 5.500c1.500-3.500 5.500-3.300 5-1.300-.2.900-2 1.300-5 1.300z" /></svg>;
+
+// "Add" turns into − 1 +
+export function Stepper({ name, n, set, small }) {
+  if (!n) return <button type="button" className={`add ${small ? 'small' : ''}`} onClick={() => set(1)} aria-label={`Add ${name}`}>{small ? <i>+</i> : <>Add<i>+</i></>}</button>;
+  return (
+    <span className="step" role="group" aria-label={name}>
+      <button type="button" onClick={() => set(n - 1)} aria-label={`One less ${name}`}>−</button>
+      <b aria-live="polite">{n}</b>
+      <button type="button" onClick={() => set(n + 1)} aria-label={`One more ${name}`}>+</button>
+    </span>
+  );
+}
