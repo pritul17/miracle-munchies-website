@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pritul17.github.io/miracle-munchies-website/sitemap.xml
