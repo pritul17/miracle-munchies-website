@@ -48,6 +48,11 @@ export const designer = {
     ['rustic', 'Rustic rose'], ['gold', 'Golden celebration'], ['kids', 'Doughnut party'], ['wedding', 'Wedding tiers'],
     ['citrus', 'Orange and spice'], ['forest', 'Black Forest'], ['candy', 'Candy drip'],
   ],
+  // the ones that float on the home page: [style id, top colour, bottom colour, picture width, height] ({id}-cut.webp)
+  shows: [
+    ['berries', '#7c2038', '#b5566c', 1000, 757], ['citrus', '#6f2c0d', '#ab5f27', 1000, 983], ['chocolate', '#3a1a14', '#8c5745', 1000, 939],
+    ['kids', '#6f2050', '#b04c86', 1000, 774], ['forest', '#4a0d1d', '#a04c5e', 1000, 827], ['wedding', '#434a26', '#747c47', 726, 1000],
+  ],
   creams: [
     ['white', 'White', '#fbf7f0'], ['ivory', 'Ivory', '#f3e6c8'], ['blush', 'Blush', '#f4c6cb'], ['rose', 'Rose', '#e08a9d'], ['lavender', 'Lavender', '#cdb8dd'],
     ['blue', 'Baby blue', '#b9d5e6'], ['pistachio', 'Pistachio', '#c8d2a0'], ['caramel', 'Caramel', '#d9a566'], ['chocolate', 'Chocolate', '#6d4030'],

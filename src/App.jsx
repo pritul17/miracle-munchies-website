@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import menu from './content/menu.json';
-import { cravings, designer, gifting, hero, how, nakshi, promise, site, visit, wa } from './content/site.js';
+import { cravings, gifting, hero, how, nakshi, promise, site, visit, wa } from './content/site.js';
 import { Box, Footer, Header, useGoToHash } from './shared.jsx';
+import Maker from './Maker.jsx';
 import Showcase from './Showcase.jsx';
-import { Button, Star, url } from './ui.jsx';
+import { setQty, useBox } from './cart.js';
+import { Button, Star, url, Stepper } from './ui.jsx';
 
 /* The pour, on a loop. It lies exactly over the picture of the finished cake; if it can't play (data saver, low
    power mode, reduced motion) the picture simply shows. It rests while it is off the screen. */
@@ -50,19 +52,24 @@ function Hero() {
 }
 
 function Gifting() {
-  const items = menu.find((c) => c.id === 'gifting').items;
+  const box = useBox();
+  const c = menu.find((x) => x.id === 'gifting');
   return (
     <section className="gifting" id="gifting">
-      <div className="about">
-        <h2>{gifting.title}</h2>
-        <p className="lead">{gifting.text}</p>
-        <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
-        <div className="pair">
-          <Button href={wa(gifting.ask)}>Ask about gifting</Button>
+      <span className="ghost" aria-hidden="true">Gifting</span>
+      <div className="inner">
+        <div className="say">
+          <h2>{gifting.title}</h2>
+          <p>{gifting.text}</p>
+          <Button href={wa(gifting.ask)} light>Ask about gifting</Button>
+        </div>
+        <img src={url('cut/gifting.webp')} width="824" height="900" loading="lazy" alt={gifting.alt} />
+        <div className="slip flat">
+          <p className="slip-head">Gift boxes<span>{c.items.length} to choose from</span></p>
+          <ul>{c.items.map((item) => { const k = `gifting|${item}`; return <li key={k}><span>{item}</span><Stepper small name={item} n={box[k] || 0} set={(n) => setQty(k, n)} /></li>; })}</ul>
           <a href={url('menu/#gifting')}>See it on the menu</a>
         </div>
       </div>
-      <img src={url('menu/gifting-900.webp')} width="900" height="900" loading="lazy" alt={gifting.alt} />
     </section>
   );
 }
@@ -78,35 +85,20 @@ function How() {
   );
 }
 
-function Custom() {
-  const [first, ...rest] = designer.styles;
-  return (
-    <section className="custom" id="custom">
-      <a className="lead-cake" href={url('design/')} aria-label="Design your cake"><img src={url(`styles/${first[0]}.webp`)} width="1200" height="1200" loading="lazy" alt="Tall white cake with pink drip, strawberries, blueberries and chocolate hearts" /></a>
-      <div>
-        <h2>{designer.title}</h2>
-        <p className="lead">{designer.text}</p>
-        <ul>{rest.slice(0, 5).map(([id, name]) => <li key={id}><a href={url(`design/#${id}`)}><img src={url(`styles/${id}-240.webp`)} width="240" height="240" loading="lazy" alt="" />{name}</a></li>)}</ul>
-        <Button href={url('design/')}>Start designing</Button>
-      </div>
-    </section>
-  );
-}
-
 function Studio() {
   return (
     <section className="studio" id="visit">
       <div className="inner">
         <img className="room" src={url('studio.webp')} width="1290" height="1462" loading="lazy" alt={visit.alt} />
         <div className="meet">
-          <h2>{visit.title}</h2>
+          <h2 className="ghost">{visit.title}</h2>
           <p className="lead">{visit.text}</p>
           <figure id="nakshi">
             <img src={url('nakshi.webp')} width="740" height="716" loading="lazy" alt="Nakshi Shah in her white chef’s jacket, smiling" />
             <div><blockquote>“{visit.quote}”</blockquote><figcaption>{nakshi.placeholder} <em>{nakshi.todo}</em></figcaption></div>
           </figure>
           <dl>{visit.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-          <div className="calls"><Button href={wa(visit.ask)}>Plan a visit</Button><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></div>
+          <div className="calls"><Button href={wa(visit.ask)} light>Plan a visit</Button><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></div>
         </div>
         <dl className="promises">{promise.points.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </div>
@@ -119,7 +111,7 @@ export default function App() {
   return (
     <>
       <Header home />
-      <main><Hero /><Showcase title={cravings.title} /><Custom /><Gifting /><How /><Studio /></main>
+      <main><Hero /><Showcase title={cravings.title} /><Maker /><Gifting /><How /><Studio /></main>
       <Footer />
       <Box />
     </>

@@ -101,12 +101,17 @@ export function Box({ bar }) {
   );
 }
 
-// Back to the top, once there is a way to go
+// Back to the top
 function Up() {
   const [far, setFar] = useState(false);
   useEffect(() => {
-    const f = () => setFar(window.scrollY > window.innerHeight * 0.9);
-    f();
+    let last = window.scrollY;
+    const f = () => { // only while heading back up, so it never sits on the buttons someone is reading towards
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      setFar(y < last && y > window.innerHeight * 0.9);
+      last = y;
+    };
     window.addEventListener('scroll', f, { passive: true });
     return () => window.removeEventListener('scroll', f);
   }, []);
