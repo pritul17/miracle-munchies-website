@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import menu from './content/menu.js';
 import { designer, wa } from './content/site.js';
+import { record, refFor } from './lib/orders.js';
 import { Box, Footer, Header } from './shared.jsx';
 import { Button, Choice, url } from './ui.jsx';
 
@@ -29,8 +30,7 @@ export default function Design() {
     if (f.type.startsWith('image/')) setPhoto(URL.createObjectURL(f));
   };
   const own = photo && use === 'copy'; // their picture is the design, so it takes the big frame
-  const text = [
-    "Hi Miracle Munchies! I've designed a cake on your website:",
+  const lines = [
     `Occasion: ${occasion}`,
     own ? 'Style: like the photo I’m sending next' : `Style: ${say(styles, style)}`,
     `Cream colour: ${cream ? say(creams, cream) : own ? 'as in the photo' : 'as shown'}`,
@@ -38,7 +38,9 @@ export default function Design() {
     photo && use === 'print' && 'Photo to print on the cake: I’m sending it next',
     `Flavour: ${flavour || 'please suggest one'}`,
     size && `For: ${size}`,
-  ].filter(Boolean).join('\n') + '\n\nCan you make this? Please tell me the price and when it can be ready.';
+  ].filter(Boolean);
+  const ref = refFor(lines.join());
+  const text = `Hi Miracle Munchies! I've designed a cake on your website (${ref}):\n${lines.join('\n')}` + '\n\nCan you make this? Please tell me the price and when it can be ready.';
 
   return (
     <>
@@ -84,7 +86,7 @@ export default function Design() {
               <label>How many people?<select value={size} onChange={(e) => setSize(e.target.value)}><option value="">Not sure yet</option>{people.map((o) => <option key={o}>{o}</option>)}</select></label>
               <label className="wide">Flavour<select value={flavour} onChange={(e) => setFlavour(e.target.value)}><option value="">Suggest one for me</option>{menu[0].groups.map((g) => <optgroup key={g.name} label={g.name}>{g.items.map((o) => <option key={o}>{o}</option>)}</optgroup>)}</select></label>
             </div>
-            <div><Button href={wa(text)}>Send my design</Button><p className="hint">{photo ? 'WhatsApp opens with your design. Attach your photo in the same chat.' : designer.note}</p></div>
+            <div><Button href={wa(text)} onClick={() => record({ ref, kind: 'cake', day: '', how: '', items: [], style: own ? '' : style, lines })}>Send my design</Button><p className="hint">{photo ? 'WhatsApp opens with your design. Attach your photo in the same chat.' : designer.note}</p></div>
           </form>
         </div>
       </main>

@@ -5,7 +5,6 @@ import { shop as site } from './content/shop.js';
 import { status, week } from './lib/hours.js';
 import { useArrive } from './lib/arrive.js';
 import Festival from './Festival.jsx';
-import Opening from './Opening.jsx';
 import Take, { Loved } from './Take.jsx';
 import { Box, Footer, Header, useGoToHash } from './shared.jsx';
 import Maker from './Maker.jsx';
@@ -120,14 +119,12 @@ function Studio() {
 export default function App() {
   useGoToHash();
   useArrive();
-  const [sample] = useState(() => new URLSearchParams(location.search).has('opening'));
   return (
     <>
       <Header home />
       <main className="home"><Hero /><Festival /><Showcase title={cravings.title} /><Maker /><Gifting /><How /><Studio /></main>
       <Footer />
       <Box />
-      {sample && <Opening />}
     </>
   );
 }

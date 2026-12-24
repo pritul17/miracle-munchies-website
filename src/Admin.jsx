@@ -4,6 +4,7 @@ import { festivals, inDates } from './content/festivals.js';
 import { site } from './content/site.js';
 import { tones } from './content/tones.js';
 import { days, india, status } from './lib/hours.js';
+import { useOrders } from './lib/orders.js';
 import { change, changed, reset, undo, useStore } from './lib/store.js';
 import { FestivalBand } from './Festival.jsx';
 import { Star, url } from './ui.jsx';
@@ -12,13 +13,14 @@ import { Star, url } from './ui.jsx';
 
 const ICONS = {
   home: <path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z" />,
+  orders: <path d="M6 3.500h12v17l-3-2-3 2-3-2-3 2zM9 8.500h6M9 12.500h6" />,
   menu: <path d="M4 6h16M4 12h16M4 18h10" />,
   fest: <path d="M12 3c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8zM19 16v5M16.500 18.500h5" />,
   photos: <path d="M4 6h16v13H4zM4 16l5-5 4 4 2.500-2.500L20 17M15.500 9.500h.01" />,
   shop: <path d="M4 10v10h16V10M3 10l2-6h14l2 6c0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0zM10 20v-5h4v5" />,
 };
 const Icon = ({ n }) => <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>;
-const TABS = [['home', 'Today'], ['menu', 'Menu'], ['fest', 'Festivals'], ['photos', 'Photos'], ['shop', 'Shop']];
+const TABS = [['home', 'Today'], ['orders', 'Orders'], ['menu', 'Menu'], ['fest', 'Festivals'], ['photos', 'Photos'], ['shop', 'Shop']];
 
 const Switch = ({ on, set, label, small }) => <button type="button" role="switch" aria-checked={on} aria-label={label} className={`switch ${small ? 'small' : ''}`} onClick={() => set(!on)}><i /></button>;
 const Thumb = ({ id, photo }) => <span className="thumb" style={{ background: `linear-gradient(${tones[id][0]}, ${tones[id][1]})` }}><img className={photo ? 'own' : ''} src={photo || url(`cut/${id}-480.webp`)} alt="" /></span>;
@@ -29,6 +31,7 @@ const shopOf = (s) => ({ ...site, ...s.shop });
 
 export default function Admin() {
   const s = useStore();
+  const orders = useOrders(s);
   const [inside, setInside] = useState(() => sessionStorage.getItem('mm-board') === '1');
   const [tab, setTab] = useState(() => (TABS.some((t) => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'home'));
   const [said, setSaid] = useState(null);
@@ -37,17 +40,19 @@ export default function Admin() {
   const save = (patch, text = 'Saved', back) => { if (change(patch)) say(text, back); else say('This device is out of room. Remove a photo and try again.'); };
   const go = (t) => { setTab(t); setSaid(null); history.replaceState(null, '', `#${t}`); window.scrollTo(0, 0); };
   if (!inside) return <SignIn enter={() => { sessionStorage.setItem('mm-board', '1'); setInside(true); }} />;
-  const props = { s, save, go };
+  const props = { s, save, go, orders };
+  const fresh = orders.filter((o) => o.status === 'new').length;
   return (
     <div className="board">
       <aside>
         <img src={url('brand/logo-white.webp')} width="480" height="487" alt="Miracle Munchies" />
-        <nav aria-label="Board">{TABS.map(([id, name]) => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}><Icon n={id} />{name}</button>)}</nav>
+        <nav aria-label="Board">{TABS.map(([id, name]) => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}><Icon n={id} />{name}{id === 'orders' && fresh > 0 && <b className="dot" aria-label={`${fresh} new`}>{fresh}</b>}</button>)}</nav>
         <a href={url('')} target="_blank" rel="noopener">See the website</a>
       </aside>
       <main>
         <p className="trial">Preview board. Changes stay on this device, so try anything.{changed() && <button type="button" onClick={() => { reset(); say('Everything is back to how it was', true); }}>Put everything back</button>}</p>
         {tab === 'home' && <Today {...props} />}
+        {tab === 'orders' && <Orders {...props} />}
         {tab === 'menu' && <MenuTab {...props} />}
         {tab === 'fest' && <Festivals {...props} />}
         {tab === 'photos' && <Photos {...props} />}
@@ -76,7 +81,8 @@ function SignIn({ enter }) {
 /* ---------- Today ---------- */
 // made-up bars that only show what the card will look like
 const SAMPLE = [['Mon', 4], ['Tue', 6], ['Wed', 5], ['Thu', 8], ['Fri', 11], ['Sat', 14], ['Sun', 0]];
-function Today({ s, save, go }) {
+function Today({ s, save, go, orders }) {
+  const fresh = orders.filter((o) => o.status === 'new'), due = orders.filter((o) => o.day === india().date && ['confirmed', 'ready'].includes(o.status));
   const shop = shopOf(s), now = india(), st = status(shop);
   const off = (shop.closed || []).includes(now.date);
   const menu = base(s), all = menu.flatMap((c) => c.groups.flatMap((g) => g.items));
@@ -91,6 +97,10 @@ function Today({ s, save, go }) {
           <div><h2>{st.open ? 'You’re open' : 'You’re closed'}</h2><p>{st.text}</p></div>
           <button type="button" className="ghosty" onClick={() => shopSave({ closed: off ? shop.closed.filter((d) => d !== now.date) : [...(shop.closed || []), now.date] }, off ? 'Back to normal hours today' : 'Marked closed for today')}>{off ? 'Use normal hours' : 'Close for today'}</button>
         </section>
+        <button type="button" className="tile wide incoming" onClick={() => go('orders')}>
+          <span className="count"><b>{fresh.length}</b>new {fresh.length === 1 ? 'order' : 'orders'}</span><span className="count"><b>{due.length}</b>to hand over today</span>
+          <span className="peek">{fresh.slice(0, 3).map((o) => <Pic key={o.ref} o={o} />)}</span>{[...fresh, ...due].some((o) => o.sample) && <span className="tag-sample">Sample</span>}
+        </button>
         <button type="button" className="tile stat" onClick={() => go('menu')}><b>{all.length - (s.hidden || []).length}</b>on the menu</button>
         <button type="button" className="tile stat" onClick={() => go('menu')}><b>{(s.sold || []).length}</b>sold out</button>
         <button type="button" className="tile stat" onClick={() => go('menu')}><b>{(s.loved || []).length}</b>marked most loved</button>
@@ -104,6 +114,74 @@ function Today({ s, save, go }) {
         </section>
       </div>
     </>
+  );
+}
+
+/* ---------- Orders ---------- */
+const STEPS = [['new', 'New'], ['confirmed', 'To make'], ['ready', 'Ready'], ['done', 'Finished']];
+const NEXT = { new: ['confirmed', 'Accept order'], confirmed: ['ready', 'Mark ready'], ready: ['done', 'Handed over'] };
+const ago = (t) => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); };
+const when = (d) => (!d ? 'No date yet' : d === india().date ? 'Today' : d === india(new Date(Date.now() + 864e5)).date ? 'Tomorrow' : new Date(`${d}T12:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }));
+const Pic = ({ o }) => (o.kind === 'cake' ? <span className="thumb"><img className="own" src={url(`styles/${o.style || 'berries'}-240.webp`)} alt="" /></span> : <Thumb id={o.items[0][0]} />);
+const title = (o) => (o.kind === 'cake' ? 'Custom cake' : `${o.items.reduce((n, i) => n + i[2], 0)} ${o.items.reduce((n, i) => n + i[2], 0) === 1 ? 'treat' : 'treats'}`);
+
+function Orders({ s, save, orders }) {
+  const [step, setStep] = useState('new');
+  const [open, setOpen] = useState(null);
+  const put = (o, patch, text, back) => save({ orders: { ...s.orders, [o.ref]: { ...s.orders?.[o.ref], ...patch } } }, text, back);
+  const inStep = (id) => orders.filter((o) => (id === 'done' ? ['done', 'declined'].includes(o.status) : o.status === id));
+  const list = inStep(step).sort((a, b) => (['confirmed', 'ready'].includes(step) ? (a.day || '9').localeCompare(b.day || '9') : b.at - a.at));
+  const shown = open && orders.find((o) => o.ref === open);
+  return (
+    <>
+      <h1>Orders</h1>
+      <p className="intro-line">Each order has a number. The same number is in the customer’s WhatsApp message, so you can match them.</p>
+      <div className="steps" role="group" aria-label="Orders to show">{STEPS.map(([id, name]) => <button key={id} type="button" aria-pressed={step === id} onClick={() => setStep(id)}>{name}<b>{inStep(id).length}</b></button>)}</div>
+      {!list.length && <div className="none"><h2>{{ new: 'No new orders', confirmed: 'Nothing to make', ready: 'Nothing waiting', done: 'No finished orders yet' }[step]}</h2><p>{{ new: 'When someone sends a box or a cake design, it lands here.', confirmed: 'Accept a new order and it moves here.', ready: 'Orders you mark ready wait here for pick-up or delivery.', done: 'Orders you’ve handed over are kept here.' }[step]}</p></div>}
+      <div className="slips">{list.map((o) => (
+        <article key={o.ref} className="order">
+          <button type="button" className="order-head" onClick={() => setOpen(o.ref)} aria-label={`Open order ${o.ref}`}>
+            <Pic o={o} /><span><b>{o.name || title(o)}</b><span>{o.sample ? 'Sample order' : o.ref}, {ago(o.at)}</span></span>
+            <em className={o.day === india().date && o.status !== 'done' ? 'soon' : ''}>{when(o.day)}</em>
+          </button>
+          <ul>{o.kind === 'cake' ? o.lines.map((l) => <li key={l}>{l}</li>) : o.items.map(([c, i, n]) => <li key={c + i}><b>{n}</b>{i}</li>)}</ul>
+          <p className="facts">{[o.how, o.price && `₹${o.price}`, o.note].filter(Boolean).map((x) => <span key={x}>{x}</span>)}</p>
+          <div className="acts">
+            {NEXT[o.status] ? <button type="button" className="button" onClick={() => put(o, { status: NEXT[o.status][0] }, { new: 'Moved to To make', confirmed: 'Moved to Ready', ready: 'Order finished' }[o.status], true)}>{NEXT[o.status][1]}</button> : <span className="quiet">{o.status === 'declined' ? 'Declined' : 'Handed over'}</span>}
+            <button type="button" className="mini" onClick={() => setOpen(o.ref)}>Details</button>
+          </div>
+        </article>
+      ))}</div>
+      <p className="quiet foot-note">In this preview, only orders sent from this device appear, along with a few samples. Once the board is connected, every order from the website lands here. <button type="button" onClick={() => save({ samplesOff: !s.samplesOff }, s.samplesOff ? 'Samples are back' : 'Samples hidden')}>{s.samplesOff ? 'Show the samples' : 'Hide the samples'}</button></p>
+      {shown && <OrderSheet key={shown.ref} o={shown} put={put} close={() => setOpen(null)} />}
+    </>
+  );
+}
+
+function OrderSheet({ o, put, close }) {
+  const box = useRef(null);
+  useEffect(() => { box.current.showModal(); }, []);
+  const [f, setF] = useState({ name: o.name || '', phone: o.phone || '', price: o.price || '', day: o.day || '', note: o.note || '' });
+  const field = (k) => ({ value: f[k], onChange: (e) => setF({ ...f, [k]: e.target.value }) });
+  const shut = () => box.current.close();
+  const digits = f.phone.replace(/\D/g, '').replace(/^0+/, ''), to = digits.length === 10 ? `91${digits}` : digits;
+  const words = o.status === 'ready' ? `Hi${f.name ? ` ${f.name}` : ''}! Your Miracle Munchies order ${o.ref} is ready.` : `Hi${f.name ? ` ${f.name}` : ''}! Your Miracle Munchies order ${o.ref} is confirmed${f.day ? ` for ${new Date(`${f.day}T12:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}` : ''}${f.price ? `. The total is ₹${f.price}` : ''}.`;
+  return (
+    <dialog className="drawer" ref={box} onClose={close} onClick={(e) => { if (e.target === box.current) shut(); }} aria-label={`Order ${o.ref}`}>
+      <form onSubmit={(e) => { e.preventDefault(); put(o, f, 'Order saved'); shut(); }}>
+        <div className="drawer-head"><Pic o={o} /><div><h2>{title(o)}</h2><p>{o.sample ? 'Sample order' : o.ref}{o.how ? `, ${o.how}` : ''}</p></div></div>
+        <ul className="order-list">{o.kind === 'cake' ? o.lines.map((l) => <li key={l}>{l}</li>) : o.items.map(([c, i, n]) => <li key={c + i}><b>{n}</b>{i}</li>)}</ul>
+        <div className="two">
+          <label className="field">Customer’s name<input {...field('name')} maxLength={40} autoComplete="off" /></label>
+          <label className="field">Their phone<input {...field('phone')} type="tel" maxLength={16} autoComplete="off" /></label>
+          <label className="field">Price in ₹<input {...field('price')} inputMode="numeric" maxLength={8} autoComplete="off" /></label>
+          <label className="field">For which day<input {...field('day')} type="date" /></label>
+        </div>
+        <label className="field">Note to yourself<input {...field('note')} maxLength={80} autoComplete="off" /></label>
+        {to.length >= 11 && ['new', 'confirmed', 'ready'].includes(o.status) && !o.sample && <a className="tell" href={`https://wa.me/${to}?text=${encodeURIComponent(words)}`} target="_blank" rel="noopener">{o.status === 'ready' ? 'Tell them it’s ready on WhatsApp' : 'Send a confirmation on WhatsApp'}</a>}
+        <div className="acts"><button type="submit" className="button">Save</button>{o.status === 'new' ? <button type="button" className="bin" onClick={() => { put(o, { ...f, status: 'declined' }, 'Order declined', true); shut(); }}>Decline</button> : <button type="button" className="bin" onClick={() => { put(o, { ...f, status: 'new' }, 'Moved back to New', true); shut(); }}>Move back to New</button>}</div>
+      </form>
+    </dialog>
   );
 }
 

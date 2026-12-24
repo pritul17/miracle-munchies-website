@@ -564,11 +564,6 @@ main { position: relative; z-index: 0; }
 .colour i { width: calc(150px * var(--s)); filter: blur(22px); opacity: 0.6; }
 .colour i:nth-child(4n) { color: #f7c948; } .colour i:nth-child(4n + 1) { color: #f0578f; } .colour i:nth-child(4n + 2) { color: #6f8df5; }
 
-/* ---------- The opening (sample) ---------- */
-.opening { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; }
-.opening canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.opening img { position: relative; width: min(46vw, 230px); filter: drop-shadow(0 3px 5px rgb(20 4 2 / 0.6)); }
-.again { position: fixed; z-index: 20; left: 1.1rem; bottom: 1.1rem; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 99px; background: var(--ink); color: #fff; box-shadow: 0 6px 20px rgb(74 14 34 / 0.35); }
 .trying { position: relative; z-index: 31; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 1rem; padding: 0.2rem 1rem; background: var(--ink); color: #fff; font-size: 0.9375rem; }
 .trying a { display: inline-flex; align-items: center; min-height: 40px; }
 .news { display: block; padding: 0.55rem 1.25rem; background: var(--blush); color: var(--ink); font-size: 0.9688rem; text-align: center; }
@@ -610,4 +605,4 @@ main { position: relative; z-index: 0; }
 .hero .inner { z-index: 2; }
 .maker > .ghost { padding-bottom: 0.14em; }
 .fine p { order: 1; width: 100%; padding-bottom: 0.5rem; }
-@media (max-width: 819px) { .again { left: auto; right: 1.1rem; bottom: auto; top: calc(var(--bar) + 0.8rem); } .fine p { padding-top: 0.4rem; } }
+@media (max-width: 819px) { .fine p { padding-top: 0.4rem; } }

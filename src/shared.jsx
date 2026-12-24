@@ -5,6 +5,7 @@ import { note, wa } from './content/site.js';
 import { shop as site } from './content/shop.js';
 import { india, week } from './lib/hours.js';
 import GiftBox, { pieces } from './GiftBox.jsx';
+import { record, refFor } from './lib/orders.js';
 import { changed } from './lib/store.js';
 import { BoxIcon, Button, Choice, Stepper, WhatsAppIcon, url } from './ui.jsx';
 
@@ -88,7 +89,9 @@ export function Box({ bar }) {
   const counts = groups.map(([c, l]) => [c.id, l.reduce((a, i) => a + box[`${c.id}|${i}`], 0)]);
   const shown = pieces(counts).length;
   const nice = day && new Date(`${day}T12:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'long' });
-  const text = `Hi Miracle Munchies! I'd like to order:\n${groups.map(([c, l]) => `\n${c.name}\n${l.map((i) => `${box[`${c.id}|${i}`]} x ${i}`).join('\n')}`).join('\n')}\n\n${how}${nice ? ` on ${nice}` : ''}. Please tell me the price and when it can be ready.`;
+  const items = groups.flatMap(([c, l]) => l.map((i) => [c.id, i, box[`${c.id}|${i}`]]));
+  const ref = wrap ? refFor(JSON.stringify([items, how, day])) : '';
+  const text = `Hi Miracle Munchies! I'd like to order (${ref}):\n${groups.map(([c, l]) => `\n${c.name}\n${l.map((i) => `${box[`${c.id}|${i}`]} x ${i}`).join('\n')}`).join('\n')}\n\n${how}${nice ? ` on ${nice}` : ''}. Please tell me the price and when it can be ready.`;
   const treats = `${n} ${n === 1 ? 'treat' : 'treats'}`;
   return (
     <>
@@ -109,8 +112,8 @@ export function Box({ bar }) {
           ) : wrap ? (
             <div className={`ready ${tied ? 'on' : ''}`} ref={send} inert={tied ? undefined : true}>
               <ul className="inside">{groups.map(([c, l]) => <li key={c.id}><b>{c.name}</b>{l.map((i) => `${box[`${c.id}|${i}`]} x ${i}`).join(', ')}</li>)}</ul>
-              <Button href={wa(text)}><WhatsAppIcon />Send on WhatsApp</Button>
-              <p className="hint">Nakshi will confirm the price and time. <button type="button" onClick={() => { setWrap(false); setTied(false); }}>Open the box again</button></p>
+              <Button href={wa(text)} onClick={() => record({ ref, kind: 'box', day, how, items })}><WhatsAppIcon />Send on WhatsApp</Button>
+              <p className="hint">Your order number is {ref}. Nakshi will confirm the price and time. <button type="button" onClick={() => { setWrap(false); setTied(false); }}>Open the box again</button></p>
             </div>
           ) : (
             <>

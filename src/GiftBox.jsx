@@ -7,6 +7,8 @@ import { url } from './ui.jsx';
 const LIDS = 14, TIES = 8;
 const VIEW = { w: 720, h: 760 }; // size of every picture
 const BEHIND = 90; // while the lid stands open further than this it is behind the treats
+// top edge of the lid in each picture; treats duck below it as it comes down
+const LID_TOP = [15, 15, 15, 23, 43, 82, 142, 220, 309, 379, 379, 379, 379, 379];
 const angle = (i) => { const t = i / (LIDS - 1); return 108 * (1 - t * t * (3 - 2 * t)); };
 // where things stand: [x of the middle, y of the feet, scale], back row first
 const SEATS = {
@@ -49,6 +51,7 @@ export default function GiftBox({ counts, open, wrapped, onDone }) {
       if (stop || !canvas.current) return;
       const [body, front] = f, lids = f.slice(2, 2 + LIDS), ties = f.slice(2 + LIDS);
       const ctx = canvas.current.getContext('2d');
+      const [tray, outline] = [0, 1].map(() => Object.assign(document.createElement('canvas'), { width: VIEW.w, height: VIEW.h }).getContext('2d'));
       // give everyone a seat; the ones already in the box shuffle over, new ones fall in one after another
       const seats = SEATS[ids.length] || [];
       let late = 0;
@@ -67,17 +70,33 @@ export default function GiftBox({ counts, open, wrapped, onDone }) {
         const back = angle(li) > BEHIND;
         if (back && lid) ctx.drawImage(lid, 0, 0);
         if (body) ctx.drawImage(body, 0, 0);
+        // once the lid is over the box, treats are drawn on their own sheet and cut to the outline of box and lid,
+        // so nothing can stick out while it closes
+        const at = s.lid * (LIDS - 1), lo = Math.floor(at), roof = back ? -Infinity : 12 + LID_TOP[lo] + (LID_TOP[Math.min(LIDS - 1, lo + 1)] - LID_TOP[lo]) * (at - lo);
+        const main = ctx, sheet = back ? null : tray;
+        if (sheet) sheet.clearRect(0, 0, VIEW.w, VIEW.h);
         for (const p of s.list) {
+          const ctx = sheet || main;
           if (!p.img || p.wait > 0) continue;
           const [, , w, h] = tones[p.k.split('#')[0]];
           const k = Math.min(178 / Math.sqrt(w * h), 205 / w) * p.z;
           const W = w * k * (1 + p.squash * 0.1), H = h * k * (1 - p.squash * 0.12);
+          const duck = Math.max(0, roof - (p.y - H - p.up));
           const near = 1 - Math.min(1, p.up / 260);
           ctx.save();
           ctx.globalAlpha = 0.34 * near; ctx.fillStyle = '#5a1c30'; ctx.filter = 'blur(9px)';
-          ctx.beginPath(); ctx.ellipse(p.x, p.y - 8, W * 0.46, 13 * p.z, 0, 0, 7); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(p.x, p.y - 8 + duck, W * 0.46, 13 * p.z, 0, 0, 7); ctx.fill();
           ctx.restore();
-          ctx.drawImage(p.img, p.x - W / 2, p.y - H - p.up, W, H);
+          ctx.drawImage(p.img, p.x - W / 2, p.y - H - p.up + duck, W, H);
+        }
+        if (sheet) {
+          outline.clearRect(0, 0, VIEW.w, VIEW.h);
+          if (body) outline.drawImage(body, 0, 0);
+          if (lid) outline.drawImage(lid, 0, 0);
+          sheet.globalCompositeOperation = 'destination-in';
+          sheet.drawImage(outline.canvas, 0, 0);
+          sheet.globalCompositeOperation = 'source-over';
+          main.drawImage(sheet.canvas, 0, 0);
         }
         if (front) ctx.drawImage(front, 0, 0);
         if (!back && lid) ctx.drawImage(lid, 0, 0);
@@ -97,7 +116,7 @@ export default function GiftBox({ counts, open, wrapped, onDone }) {
           if (p.squash > 0.01) { p.squash *= Math.exp(-dt * 11); busy = true; } else p.squash = 0;
           for (const a of ['x', 'y', 'z']) { const d = p[`t${a}`] - p[a]; if (Math.abs(d) > (a === 'z' ? 0.002 : 0.3)) { p[a] += d * (still ? 1 : 1 - Math.exp(-dt * 10)); busy = true; } else p[a] = p[`t${a}`]; }
         }
-        const falling = s.list.some((p) => p.wait > 0 || p.up > 0);
+        const falling = s.list.some((p) => p.wait > 0 || p.up > 0 || p.v);
         if (still) { s.lid = wrapped ? 1 : 0; s.tie = wrapped ? 1 : 0; } else if (wrapped) {
           if (!falling) { if (s.lid < 1) s.lid = Math.min(1, s.lid + dt / 0.85); else if (s.tie < 1) s.tie = Math.min(1, s.tie + dt / 0.75); }
           if (s.tie < 1) busy = true;

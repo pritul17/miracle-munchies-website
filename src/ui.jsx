@@ -13,9 +13,9 @@ export function WhatsAppIcon() {
   );
 }
 
-export function Button({ href, children, light }) {
+export function Button({ href, children, light, onClick }) {
   const out = href.startsWith('http');
-  return <a className={`button ${light ? 'light' : ''}`} href={href} {...(out ? { target: '_blank', rel: 'noopener' } : {})}>{children}</a>;
+  return <a className={`button ${light ? 'light' : ''}`} href={href} onClick={onClick} {...(out ? { target: '_blank', rel: 'noopener' } : {})}>{children}</a>;
 }
 
 export const Arrow = () => <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
