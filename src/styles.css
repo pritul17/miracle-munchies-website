@@ -781,3 +781,4 @@ button img { pointer-events: none; }
 }
 @media (max-width: 819px) { body:has(.show.open) .chat { opacity: 0; visibility: hidden; } }
 p, dd { text-wrap: pretty; }
+@media (max-width: 819px) { .design .inner { grid-template-columns: minmax(0, 1fr); } .design form { grid-template-columns: minmax(0, 1fr); } .design legend { flex-wrap: wrap; } }
