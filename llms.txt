@@ -1,0 +1,14 @@
+# Miracle Munchies
+
+> A 100% eggless bakery studio in Jodhpur Village, Ahmedabad, run by Chef Nakshi Shah. Orders are sent from the website to WhatsApp, and price and date are confirmed there.
+
+- Address: Shop No. 30, First floor, Vraj Vihar 3, Prernatirth Derasar Rd, Jodhpur Village, Ahmedabad, Gujarat 380015
+- Phone and WhatsApp: +91 99045 35542, +91 87585 88332
+- Email: miraclemunchies7@gmail.com
+- Hours: Monday to Saturday, 11 AM to 8 PM. Sunday, Closed
+
+## Pages
+
+- [Menu](https://pritul17.github.io/miracle-munchies-website/menu/): everything she makes, cake, cheese cakes, brownies, tea cakes, cookies, jar cakes, cup cakes, bombolinis, petite pleasures, healthy desserts, artisanal breads, corporate gifting
+- [Design a cake](https://pritul17.github.io/miracle-munchies-website/design/): pick from 11 styles or send your own photo
+- [Home](https://pritul17.github.io/miracle-munchies-website/): the studio, gifting and how ordering works
