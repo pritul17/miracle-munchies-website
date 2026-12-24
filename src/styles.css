@@ -818,3 +818,7 @@ p, dd { text-wrap: pretty; }
 .bar .pill b { background: var(--rose); color: #fff; }
 .bar :focus-visible { outline-color: #fff; }
 @media (hover: hover) and (pointer: fine) { .bar .pill:hover { background: #fff; } }
+/* Room around the logo, now that the header has no strip to hold it. */
+:root { --bar: 98px; }
+html { scroll-padding-top: var(--bar); }
+@media (max-width: 819px) { :root { --bar: 84px; } }
