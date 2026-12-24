@@ -53,6 +53,11 @@ export const designer = {
     ['rustic', 'Rustic rose'], ['gold', 'Golden celebration'], ['kids', 'Doughnut party'], ['wedding', 'Wedding tiers'],
     ['citrus', 'Orange and spice'], ['forest', 'Cherries and chocolate'], ['candy', 'Candy drip'],
   ],
+  // the colour behind each one on the Design page: [top, bottom]
+  coats: {
+    berries: ['#7c2038', '#b5566c'], macarons: ['#8c2f57', '#d17a9a'], flowers: ['#4b2f63', '#9775ae'], chocolate: ['#3a1a14', '#8c5745'], rustic: ['#3d4a33', '#7d8a68'], gold: ['#5b3413', '#ab7a3b'],
+    kids: ['#6f2050', '#b04c86'], wedding: ['#75804f', '#b9bf8c'], citrus: ['#6f2c0d', '#ab5f27'], forest: ['#4a0d1d', '#a04c5e'], candy: ['#5c2410', '#b0683a'],
+  },
   // the ones that float on the home page: [style id, top colour, bottom colour, picture width, height] ({id}-cut.webp)
   shows: [
     ['berries', '#7c2038', '#b5566c', 1000, 757], ['citrus', '#6f2c0d', '#ab5f27', 1000, 983], ['chocolate', '#3a1a14', '#8c5745', 1000, 939],

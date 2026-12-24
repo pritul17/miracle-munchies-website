@@ -9,7 +9,7 @@ import Take, { Loved } from './Take.jsx';
 import { Box, Footer, Header, useGoToHash } from './shared.jsx';
 import Maker from './Maker.jsx';
 import Showcase from './Showcase.jsx';
-import { Button, Star, url } from './ui.jsx';
+import { Button, Sign, Star, url } from './ui.jsx';
 
 /* The pour, on a loop. It lies exactly over the picture of the finished cake; if it can't play (data saver, low
    power mode, reduced motion) the picture simply shows. It rests while it is off the screen. */
@@ -102,15 +102,15 @@ function Studio() {
             <img src={url('nakshi.webp')} width="740" height="716" loading="lazy" alt="Nakshi Shah in her white chef’s jacket, smiling" />
             <div><blockquote>“{visit.quote}”</blockquote><figcaption><b>{nakshi.name}</b>{nakshi.role}</figcaption></div>
           </figure>
-          <p className="story">{nakshi.story}</p>
-          <dl>
-            <div><dt>Where</dt><dd>{site.address}</dd></div>
-            <div><dt>Open</dt><dd>{week(site.hours).map(([d, h]) => <span key={d} className="day">{d}, {h === 'Closed' ? 'closed' : h}</span>)}<b className={`now ${now.open ? 'on' : ''}`}>{now.text}</b></dd></div>
-            <div><dt>Call or WhatsApp</dt><dd>{site.phones.map((p) => <a key={p} href={`tel:${p.replaceAll(' ', '')}`}>{p}</a>)}</dd></div>
-          </dl>
-          <div className="calls"><Button href={wa(visit.ask)} light>Plan a visit</Button><a href={site.map} target="_blank" rel="noopener">Open in Google Maps</a><a href={site.rate} target="_blank" rel="noopener">Rate us on Google</a></div>
+          <div className="visit">
+            <p className={`now ${now.open ? 'on' : ''}`}>{now.text}</p>
+            <dl className="hours">{week(site.hours).map(([d, h]) => <div key={d}><dt>{d}</dt><dd>{h}</dd></div>)}</dl>
+            <a className="spot" href={site.map} target="_blank" rel="noopener"><Sign n="pin" /><span>{site.address}<b>Get directions</b></span></a>
+            <p className="spot"><Sign n="phone" /><span>{site.phones.map((p) => <a key={p} href={`tel:${p.replaceAll(' ', '')}`}>{p}</a>)}</span></p>
+            <Button href={wa(visit.ask)}>Plan a visit</Button>
+          </div>
         </div>
-        <dl className="promises">{promise.points.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        <ul className="promises">{promise.points.map(([t, d], i) => <li key={t}><Sign n={['leaf', 'star', 'shield'][i]} /><b>{t}</b><span>{d}</span></li>)}</ul>
       </div>
     </section>
   );

@@ -3,11 +3,11 @@ import menu from './content/menu.js';
 import { clearBox, count, setQty, useBox } from './cart.js';
 import { note, wa } from './content/site.js';
 import { shop as site } from './content/shop.js';
-import { india, week } from './lib/hours.js';
+import { india } from './lib/hours.js';
 import GiftBox, { pieces } from './GiftBox.jsx';
 import { record, refFor } from './lib/orders.js';
 import { changed } from './lib/store.js';
-import { BoxIcon, Button, Choice, Stepper, WhatsAppIcon, url } from './ui.jsx';
+import { BoxIcon, Button, Choice, Sign, Stepper, WhatsAppIcon, url } from './ui.jsx';
 
 export const hello = wa("Hi Miracle Munchies! I'd like to order ");
 
@@ -42,23 +42,14 @@ export function Header({ home, page }) {
 }
 
 export function Footer() {
+  const ways = [[hello, 'WhatsApp', <WhatsAppIcon key="w" />], [`tel:${site.phones[0].replaceAll(' ', '')}`, 'Call', <Sign key="c" n="phone" />], [site.instagram, 'Instagram', <Sign key="i" n="insta" />], [`mailto:${site.email}`, 'Email', <Sign key="e" n="mail" />], [site.map, 'Find us', <Sign key="m" n="pin" />]];
   return (
     <footer className="foot">
       <div className="inner">
         <img src={url('brand/logo-white.webp')} width="480" height="487" loading="lazy" alt="Miracle Munchies, Addictively Delicious" />
-        <address>
-          {site.phones.map((p) => <a key={p} href={`tel:${p.replaceAll(' ', '')}`}>{p}</a>)}
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
-          <a className="place" href={site.map} target="_blank" rel="noopener">{site.address}</a>
-          <p className="times">{week(site.hours).map(([d, h]) => <span key={d}>{d}, {h === 'Closed' ? 'closed' : h}</span>)}</p>
-        </address>
-        <div className="fine">
-          <a href={url('miracle-munchies-menu.pdf')} download="Miracle Munchies menu.pdf">Download the menu (PDF)</a>
-          <a href={site.rate} target="_blank" rel="noopener">Rate us on Google</a>
-          <p>{note}</p>
-          <a href="https://nyxtree.com/work/miracle-munchies" target="_blank" rel="noopener">Website by NyxTree</a>
-        </div>
+        <ul className="ways">{ways.map(([href, name, icon]) => <li key={name}><a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}><i>{icon}</i>{name}</a></li>)}</ul>
+        <p className="links"><a href={url('miracle-munchies-menu.pdf')} download="Miracle Munchies menu.pdf">Download the menu</a><a href={site.rate} target="_blank" rel="noopener">Rate us on Google</a></p>
+        <div className="fine"><p>{note}</p><a href="https://nyxtree.com/work/miracle-munchies" target="_blank" rel="noopener">Website by NyxTree</a></div>
       </div>
     </footer>
   );
@@ -159,4 +150,14 @@ function Up() {
   return <button type="button" className={`up ${far ? 'on' : ''}`} onClick={go} aria-label="Back to top" inert={far ? undefined : true}><svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg></button>;
 }
 
-const Chat = () => <a className="chat" href={hello} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><WhatsAppIcon /></a>;
+// Steps aside while the footer or the visit card, which have their own WhatsApp buttons, are on the screen
+function Chat() {
+  const [off, setOff] = useState(false);
+  useEffect(() => {
+    const on = new Set();
+    const seen = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? on.add(e.target) : on.delete(e.target))); setOff(on.size > 0); }, { rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.foot, .visit').forEach((e) => seen.observe(e));
+    return () => seen.disconnect();
+  }, []);
+  return <a className={`chat ${off ? 'off' : ''}`} href={hello} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" inert={off ? true : undefined}><WhatsAppIcon /></a>;
+}

@@ -22,13 +22,13 @@ export const Arrow = () => <svg className="arrow" viewBox="0 0 24 24" aria-hidde
 export const BoxIcon = () => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M3.500 9h17v11h-17zM2.500 5.500h19V9h-19zM12 5.500V20M12 5.500C10.500 2 6.500 2.200 7 4.200c.2.900 2 1.300 5 1.300zM12 5.500c1.500-3.500 5.500-3.300 5-1.300-.2.900-2 1.300-5 1.300z" /></svg>;
 
 // Pick one of a few. Real buttons drawn from our own state, so what looks chosen is always what is chosen.
-export function Choice({ label, list, value, set, kind = 'tabs' }) {
+export function Choice({ label, list, value, set, kind = 'tabs', coats }) {
   return (
     <div className={kind} role="group" aria-label={label}>
       {list.map(([id, name, colour]) => (
         <button key={id} type="button" aria-pressed={value === id} aria-label={name} title={kind === 'tabs' ? undefined : name} onClick={() => set(id)}>
           {kind === 'dots' && <i className={colour ? '' : 'none'} style={colour ? { background: colour } : undefined} />}
-          {kind === 'picks' && <img src={url(`styles/${id}-240.webp`)} width="240" height="240" alt="" />}
+          {kind === 'picks' && <span style={{ background: `linear-gradient(${coats[id][0]}, ${coats[id][1]})` }}><img src={url(`styles/${id}-cut-200.webp`)} width="200" height="200" alt="" /></span>}
           {(kind === 'tabs' || kind === 'sizes') && name}
         </button>
       ))}
@@ -54,3 +54,14 @@ export const Catalogue = ({ className }) => (
     <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg><span>Download<span> the menu</span></span>
   </a>
 );
+
+const SIGNS = {
+  pin: <path d="M12 21s-6.500-6.200-6.500-11.200a6.500 6.500 0 0 1 13 0C18.500 14.800 12 21 12 21zM12 7.500a2.300 2.300 0 1 1 0 4.600 2.300 2.300 0 0 1 0-4.600z" />,
+  phone: <path d="M6.500 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3c0 1-.8 1.700-1.800 1.600C10.800 18.500 5.500 13.200 4.900 5.800 4.800 4.800 5.500 4 6.500 4z" />,
+  mail: <path d="M3.500 6h17v12.500h-17zM4 6.500l8 6.500 8-6.500" />,
+  insta: <path d="M8 3.500h8A4.500 4.500 0 0 1 20.500 8v8a4.500 4.500 0 0 1-4.500 4.500H8A4.500 4.500 0 0 1 3.500 16V8A4.500 4.500 0 0 1 8 3.500zM12 8.300a3.700 3.700 0 1 1 0 7.400 3.700 3.700 0 0 1 0-7.400zM16.800 7.200h.01" />,
+  leaf: <path d="M5 19c0-9 5-14 14.500-14.500C20 14 15 19 7.500 17.500M5 19c2-4.500 5-7.500 9-9.500" />,
+  star: <path d="M12 3c1 5.700 3.300 8 9 9-5.700 1-8 3.300-9 9-1-5.700-3.300-8-9-9 5.700-1 8-3.300 9-9z" />,
+  shield: <path d="M12 3.500l7.500 2.500v5.500c0 4.500-3 7.500-7.500 9.500-4.500-2-7.500-5-7.500-9.500V6zM8.500 12l2.500 2.500 4.500-5" />,
+};
+export const Sign = ({ n }) => <svg className="sign" viewBox="0 0 24 24" aria-hidden="true">{SIGNS[n]}</svg>;

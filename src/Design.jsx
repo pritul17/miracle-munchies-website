@@ -5,7 +5,7 @@ import { record, refFor } from './lib/orders.js';
 import { Box, Footer, Header } from './shared.jsx';
 import { Button, Choice, url } from './ui.jsx';
 
-const { styles, creams, occasions, people, uses } = designer;
+const { coats, styles, creams, occasions, people, uses } = designer;
 const say = (l, id) => l.find((o) => o[0] === id)?.[1];
 const start = () => { const h = location.hash.slice(1); return say(styles, h) ? h : styles[0][0]; };
 
@@ -20,6 +20,10 @@ export default function Design() {
   const [use, setUse] = useState(uses[0][0]);
   const [bad, setBad] = useState(false);
   const file = useRef(null);
+  useEffect(() => { // keep the chosen one in view in the sideways strip on phones
+    const b = document.querySelector('.picks [aria-pressed="true"]'), r = b?.parentElement;
+    if (b && r.scrollWidth > r.clientWidth) r.scrollTo({ left: b.offsetLeft - r.offsetLeft - r.clientWidth / 2 + b.offsetWidth / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }, [style]);
   useEffect(() => () => { if (photo) URL.revokeObjectURL(photo); }, [photo]);
 
   const add = (e) => {
@@ -47,8 +51,9 @@ export default function Design() {
       <Header page="design" />
       <main className="design">
         <div className="inner">
-          <div className="frame">
-            <img key={own ? photo : style} src={own ? photo : url(`styles/${style}.webp`)} width="1200" height="1200" alt={own ? 'The photo you added' : `${say(styles, style)} cake`} onError={() => { if (own) { setPhoto(''); setBad(true); } }} />
+          <div className="frame" style={{ '--top': coats[style][0], '--low': coats[style][1] }}>
+            {!own && <span key={`n${style}`} className="ghost" aria-hidden="true" style={{ "--n": say(styles, style).length }}>{say(styles, style)}</span>}
+            <img key={own ? photo : style} className={own ? 'yours' : 'cake'} src={own ? photo : url(`styles/${style}-cut.webp`)} width="1000" height="1000" alt={own ? 'The photo you added' : `${say(styles, style)} cake`} onError={() => { if (own) { setPhoto(''); setBad(true); } }} />
             {words.trim() && <p className="plaque">{words}</p>}
             {photo && use === 'print' && <img className="snap" src={photo} alt="The photo to print on the cake" onError={() => { setPhoto(''); setBad(true); }} />}
           </div>
@@ -56,7 +61,7 @@ export default function Design() {
             <h1>{designer.title}</h1>
             <fieldset>
               <legend>Style<span>{own ? 'Your photo' : say(styles, style)}</span></legend>
-              <Choice kind="picks" label="Style" list={styles} value={own ? null : style} set={(id) => { setStyle(id); if (own) setUse('print'); }} />
+              <Choice kind="picks" coats={coats} label="Style" list={styles} value={own ? null : style} set={(id) => { setStyle(id); if (own) setUse('print'); }} />
             </fieldset>
             <div className={`photo ${photo ? 'has' : ''}`}>
               <input ref={file} type="file" accept="image/*" onChange={add} aria-label="Add your own photo" tabIndex={-1} hidden />
