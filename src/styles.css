@@ -328,22 +328,29 @@ main { position: relative; z-index: 0; }
 .treats li { min-height: 132px; background: linear-gradient(160deg, #fff 35%, color-mix(in srgb, var(--low) 34%, #fff)); }
 .treats h3 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
 
-/* the studio and Nakshi: a photo beside the words */
-.visit, .nakshi { display: grid; grid-template-columns: 1fr 1fr; }
+/* the studio and Nakshi: small framed photos in the same column as the rest of the page */
 .visit { background: var(--cream); }
 .nakshi { background: var(--blush); }
-.nakshi > img { order: 2; }
-.nakshi .about { justify-self: end; }
-.visit > img, .nakshi > img { width: 100%; height: 100%; object-fit: cover; }
-.visit > img { max-height: 760px; object-position: 50% 30%; }
-.nakshi > img { max-height: 640px; object-position: 50% 20%; }
-.visit blockquote { margin: 1rem 0 1.2rem; color: var(--rose); font: 420 clamp(1.35rem, 2vw, 1.7rem)/1.3 var(--display); text-wrap: balance; }
-.visit cite { display: block; margin-top: 0.45rem; color: var(--soft); font: 400 0.9375rem/1.4 var(--text); }
-.visit .calls { justify-items: start; margin-top: 1.4rem; }
+.visit .inner, .nakshi .inner { display: grid; align-items: center; padding-block: clamp(2.4rem, 4.5vw, 3.8rem); }
+.visit .inner { grid-template-columns: 370px 1fr; gap: clamp(2rem, 5vw, 4.5rem); max-width: 1020px; }
+.visit img { width: 100%; height: auto; aspect-ratio: 0.95; border-radius: 24px; object-fit: cover; object-position: 50% 20%; }
+.visit blockquote { margin: 0.6rem 0 0.9rem; color: var(--rose); font: 420 1.3rem/1.3 var(--display); text-wrap: balance; }
+.visit cite { display: block; margin-top: 0.3rem; color: var(--soft); font: 400 0.9375rem/1.4 var(--text); }
+.visit dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.6rem; margin: 1.2rem 0 1.3rem; padding-top: 1rem; border-top: 1px solid rgb(139 58 80 / 0.22); }
+.visit dt, .nakshi dt { color: var(--ink); font: 420 1.1rem/1.35 var(--display); }
+.visit dd, .nakshi dd { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+.visit .calls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.5rem; }
+.nakshi .inner { grid-template-columns: 150px 1fr; gap: 0 1.8rem; max-width: 1020px; }
+.nakshi img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: 50% 0; box-shadow: 0 0 0 5px #fff; }
+.nakshi h2 { margin-bottom: 0.4rem; }
+.nakshi .lead { max-width: 52ch; }
+.nakshi dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin: 1.8rem 0 0; padding-top: 1.3rem; border-top: 1px solid rgb(139 58 80 / 0.22); }
 @media (max-width: 819px) {
   .treats li { min-height: 124px; }
   .treats h3 { font-size: 1.15rem; }
-  .visit, .nakshi { grid-template-columns: 1fr; }
-  .nakshi > img { order: 0; aspect-ratio: 1.08; }
-  .visit > img { aspect-ratio: 0.95; }
+  .visit .inner { grid-template-columns: 1fr; gap: 1.4rem; }
+  .visit img { aspect-ratio: 1.25; border-radius: 20px; object-position: 50% 14%; }
+  .nakshi .inner { grid-template-columns: 92px 1fr; gap: 0 1.1rem; align-items: start; }
+  .nakshi img { width: 92px; height: 92px; box-shadow: 0 0 0 4px #fff; }
+  .nakshi dl { grid-template-columns: 1fr; gap: 0.9rem; margin-top: 1.3rem; padding-top: 1.1rem; }
 }

@@ -82,13 +82,15 @@ function How() {
 function Visit() {
   return (
     <section className="visit" id="visit">
-      <img src={url('studio.webp')} width="1290" height="1462" loading="lazy" alt={visit.alt} />
-      <div className="about">
-        <h2>{visit.title}</h2>
-        <blockquote>“{visit.quote}”<cite>Nakshi, when the studio opened</cite></blockquote>
-        <p className="lead">{visit.text}</p>
-        <dl>{visit.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-        <div className="calls"><Button href={wa(visit.ask)}>Plan a visit</Button><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></div>
+      <div className="inner">
+        <img src={url('studio.webp')} width="1290" height="1462" loading="lazy" alt={visit.alt} />
+        <div>
+          <h2>{visit.title}</h2>
+          <blockquote>“{visit.quote}”<cite>Nakshi, when the studio opened</cite></blockquote>
+          <p className="lead">{visit.text}</p>
+          <dl>{visit.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+          <div className="calls"><Button href={wa(visit.ask)}>Plan a visit</Button><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></div>
+        </div>
       </div>
     </section>
   );
@@ -97,10 +99,9 @@ function Visit() {
 function Nakshi() {
   return (
     <section className="nakshi" id="nakshi">
-      <img src={url('nakshi.webp')} width="740" height="716" loading="lazy" alt="Nakshi Shah in her white chef’s jacket, smiling" />
-      <div className="about">
-        <h2>{nakshi.title}</h2>
-        <p className="lead">{nakshi.placeholder} <em>{nakshi.todo}</em></p>
+      <div className="inner">
+        <img src={url('nakshi.webp')} width="740" height="716" loading="lazy" alt="Nakshi Shah in her white chef’s jacket, smiling" />
+        <div><h2>{nakshi.title}</h2><p className="lead">{nakshi.placeholder} <em>{nakshi.todo}</em></p></div>
         <dl>{promise.points.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </div>
     </section>
