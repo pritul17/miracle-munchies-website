@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import menu from './content/menu.js';
-import { cravings, gifting, hero, how, nakshi, promise, visit, wa } from './content/site.js';
+import { cravings, gifting, hero, how, nakshi, visit, wa } from './content/site.js';
 import { shop as site } from './content/shop.js';
 import { status, week } from './lib/hours.js';
 import { useArrive } from './lib/arrive.js';
@@ -121,7 +121,6 @@ function Studio() {
             <Button href={wa(visit.ask)}>Plan a visit</Button>
           </div>
         </div>
-        <ul className="promises">{promise.points.map(([t, d], i) => <li key={t}><Sign n={['leaf', 'star', 'shield'][i]} /><b>{t}</b><span>{d}</span></li>)}</ul>
       </div>
     </section>
   );

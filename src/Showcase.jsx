@@ -47,6 +47,7 @@ export default function Showcase({ title }) {
   const [held, setHeld] = useState(false); // resting while someone points at it or tabs through it
   const stage = useRef(null);
   const drag = useRef(null);
+  const turns = useRef(0);
   const open = stack.length > 0;
 
   useEffect(() => {
@@ -54,7 +55,11 @@ export default function Showcase({ title }) {
     let timer;
     const seen = new IntersectionObserver(([e]) => {
       clearInterval(timer);
-      if (e.isIntersecting) timer = setInterval(() => setAt((a) => wrap(a + 1)), 3200);
+      if (e.isIntersecting) timer = setInterval(() => {
+        if (turns.current >= N) { clearInterval(timer); return; } // one full round, then it rests
+        turns.current += 1;
+        setAt((a) => wrap(a + 1));
+      }, 3200);
     }, { threshold: 0.5 });
     seen.observe(stage.current);
     return () => { clearInterval(timer); seen.disconnect(); };
@@ -67,7 +72,7 @@ export default function Showcase({ title }) {
     setBusy(true);
     setAt(menu.indexOf(c));
     setStack((l) => [...l.slice(-1), { c, from: [b.left + b.width / 2 - s.left, b.top + b.height / 2 - s.top], key: Date.now() }]);
-    setTimeout(() => setStack((l) => l.slice(-1)), 950);
+    setTimeout(() => setStack((l) => l.slice(-1)), 560);
     if (innerWidth < 820) setTimeout(() => stage.current.scrollIntoView({ behavior: glide(), block: 'start' }), 60);
   };
   const close = () => { setStack([]); setTimeout(() => stage.current.querySelector('.tall[data-d="0"]')?.focus({ preventScroll: true }), 30); };

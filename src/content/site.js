@@ -28,15 +28,6 @@ export const cravings = { title: 'What are you craving?' };
 
 export const note = 'Food pictures on this website are previews. Photos of Nakshi’s own bakes will replace them.';
 
-
-export const promise = {
-  points: [
-    ['100% eggless', 'Every cake, cookie and brownie on the menu. No need to ask.'],
-    ['Top-notch quality', 'Good ingredients and precision in everything we bake.'],
-    ['Clean kitchen', 'Strict hygiene at every stage, from mixing to packing.'],
-  ],
-};
-
 export const menuText = {
   title: 'The whole menu',
   intro: 'Everything is 100% eggless. Fill your box, then send it to us on WhatsApp.',
