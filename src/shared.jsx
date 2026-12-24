@@ -35,7 +35,7 @@ export function Header({ home, page }) {
       <nav aria-label="Main">
         <a href={url('menu/')} aria-current={page === 'menu' ? 'page' : undefined}>Menu</a><a href={url('design/')} aria-current={page === 'design' ? 'page' : undefined}>Design<span>{'\u00a0a cake'}</span></a><a href={at('#gifting')}>Gifting</a><a href={at('#visit')}>Our studio</a>
       </nav>
-      <button type="button" className="pill" onClick={openBox} aria-label={n ? `Your box, ${n} inside` : 'Your box'}><BoxIcon /><span><span>Your </span>box</span>{n ? <b key={n}>{n}</b> : null}</button>
+      <button type="button" className="pill" onClick={openBox}><BoxIcon /><span><span>Your </span>box</span>{n ? <b key={n}>{n}<span className="unseen"> inside</span></b> : null}</button>
     </header>
     </>
   );

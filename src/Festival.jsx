@@ -21,7 +21,7 @@ export function FestivalBand({ f, tag: Tag = 'section' }) {
   return (
     <Tag className={`fest ${f.falls}`} style={{ '--top': top, '--low': low, '--glow': glow }} aria-label={f.name}>
       <div className="falls" aria-hidden="true">{bits.map((b, i) => <i key={i} style={{ '--x': `${b.x}%`, '--s': b.s, '--t': `${b.t}s`, '--w': `${b.w}s`, '--r': `${b.r}deg`, '--n': i % 3 }}><svg viewBox="0 0 24 24" fill="currentColor">{SHAPES[f.falls]}</svg></i>)}</div>
-      <h2 className="ghost" style={{ '--n': Math.max(8, f.title.length) }}>{f.title}</h2>
+      <h2 className="ghost" style={{ '--n': f.title.length > 16 ? f.title.length / 2 + 3 : Math.max(8, f.title.length) }}>{f.title}</h2>
       <div className="trio">{cats.map((id) => <img key={id} src={url(`cut/${id}-480.webp`)} width={tones[id][2]} height={tones[id][3]} alt={menu.find((c) => c.id === id)?.name || ''} />)}</div>
       <div className="fest-say"><p>{f.text}</p><Button href={wa(`Hi Miracle Munchies! I'd like to order for ${f.name}: `)} light>Order for {f.name}</Button></div>
     </Tag>

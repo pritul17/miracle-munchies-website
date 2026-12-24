@@ -10,7 +10,7 @@ const wrap = (n) => ((n % N) + N) % N;
 export const fit = (name) => Math.min(21, 170 / Math.max(...name.split(' ').map((w) => w.length)));
 const paint = (id) => ({ '--top': tones[id][0], '--low': tones[id][1] });
 
-export const Cut = ({ id, lazy, sizes = '340px', ...rest }) => <img src={url(`cut/${id}-480.webp`)} srcSet={`${url(`cut/${id}-480.webp`)} 520w, ${url(`cut/${id}.webp`)} 900w`} sizes={sizes} width={tones[id][2]} height={tones[id][3]} loading={lazy ? 'lazy' : undefined} alt="" draggable="false" {...rest} />;
+export const Cut = ({ id, lazy, sizes = '(max-width: 819px) 230px, 340px', ...rest }) => <img src={url(`cut/${id}-480.webp`)} srcSet={`${url(`cut/${id}-480.webp`)} 520w, ${url(`cut/${id}-700.webp`)} 700w, ${url(`cut/${id}.webp`)} 900w`} sizes={sizes} width={tones[id][2]} height={tones[id][3]} loading={lazy ? 'lazy' : undefined} alt="" draggable="false" {...rest} />;
 
 /* One category, filling the stage: name behind the picture, the list as an order slip, and what comes next */
 function Panel({ c, from, onNext, onClose, live }) {
@@ -20,7 +20,7 @@ function Panel({ c, from, onNext, onClose, live }) {
   return (
     <div className="panel" style={{ ...paint(c.id), '--x': `${from[0]}px`, '--y': `${from[1]}px` }} inert={live ? undefined : true}>
       <h3 className="ghost" style={{ '--n': c.name.length }}>{c.name}</h3>
-      <Cut id={c.id} className="big" sizes="640px" />
+      <Cut id={c.id} className="big" sizes="(max-width: 819px) 270px, 640px" />
       <div className="slip">
         <p className="slip-head">{c.name}<span>{c.total} to choose from</span></p>
         <ul tabIndex={0} aria-label={`${c.name} to choose from`}>

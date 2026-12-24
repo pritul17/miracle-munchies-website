@@ -415,7 +415,7 @@ main { position: relative; z-index: 0; }
 .design { background: radial-gradient(60% 60% at 25% 30%, #b8607a, transparent 80%), linear-gradient(#8b3a50, #5b1830); }
 .design form { padding: 1.5rem clamp(1.1rem, 2.2vw, 1.9rem) 1.7rem; border-radius: 26px; background: var(--cream); box-shadow: 0 30px 60px -22px rgb(30 4 14 / 0.7); }
 .frame { box-shadow: 0 30px 60px -18px rgb(30 4 14 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.28); }
-.menu .intro { max-width: none; padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 1260px) / 2 + 2.5rem)); background: linear-gradient(100deg, #8b3a50, #b05a74 60%, #8b3a50); }
+.menu .intro { max-width: none; padding-inline: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 1260px) / 2 + 2.5rem)); background: linear-gradient(100deg, #8b3a50, #a14d67 60%, #8b3a50); }
 .intro h1, .intro .get { color: #fff; }
 .intro p { color: #fdeaec; }
 .intro :focus-visible { outline-color: #fff; }
@@ -662,7 +662,7 @@ main { position: relative; z-index: 0; }
   .foot { padding-bottom: 0; }
   .foot .inner { padding-bottom: max(1.2rem, env(safe-area-inset-bottom)); }
   .ways { width: 100%; gap: 0; justify-content: space-between; }
-  .ways a { width: auto; min-width: 58px; font-size: 0.875rem; }
+  .ways a { width: auto; min-width: 58px; font-size: min(0.875rem, 5vw); }
   .fine { flex-direction: column; gap: 0; }
   .fine p { max-width: 34ch; padding: 0; }
   .design .picks { display: flex; gap: 0.7rem; margin-inline: -1.25rem; padding: 5px 1.25rem 0.5rem; overflow-x: auto; scrollbar-width: none; }
@@ -673,3 +673,31 @@ main { position: relative; z-index: 0; }
 .frame:has(.snap) > img.cake { top: 8%; height: 72%; }
 .foot .fine p { max-width: 30ch; }
 @media (min-width: 820px) { .foot .fine p { max-width: none; } }
+
+/* ---------- After the audit ---------- */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* hero words always sit on enough colour */
+@media (min-width: 820px) { .hero::before { inset: 0 38% 0 0; background: linear-gradient(90deg, rgb(125 40 66 / 0.78) 38%, rgb(125 40 66 / 0.55) 60%, transparent); } }
+.fest { background: radial-gradient(50% 46% at 50% 50%, color-mix(in srgb, var(--glow) 32%, transparent), transparent 80%), linear-gradient(var(--top), color-mix(in srgb, var(--low) 82%, var(--top)) 58%, color-mix(in srgb, var(--low) 45%, #2c0917) 88%); }
+/* very large text settings: the header keeps to one line and the menu goes to one column */
+@media (max-width: 819px) {
+  .bar { gap: min(0.9rem, 4vw); }
+  .bar nav { gap: min(1.1rem, 4.5vw); }
+  .bar nav, .pill { font-size: min(1rem, 4.7vw); }
+  .bar .pill { padding-inline: min(1.1rem, 4.6vw); }
+  .brand { flex: none; }
+  .treats { grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); }
+  .intro { grid-template-columns: minmax(0, 1fr) auto; }
+  .find input { min-width: 0; }
+  /* cream colours swipe sideways like the styles above them */
+  .design .dots { flex-wrap: nowrap; gap: 0.55rem; margin-inline: -1.25rem; padding: 8px 1.25rem; overflow-x: auto; scrollbar-width: none; }
+  .design .dots button { flex: none; }
+  .design form .button { width: 100%; min-height: 52px; }
+}
+@media (min-width: 820px) {
+  .design .dots { display: grid; grid-template-columns: repeat(9, minmax(0, 46px)); gap: 0.35rem; }
+  .design .dots i { width: 100%; height: auto; aspect-ratio: 1; }
+}
+.falls { z-index: -2; }
+.fest { background: radial-gradient(50% 40% at 50% 46%, color-mix(in srgb, var(--glow) 32%, transparent), transparent 78%), linear-gradient(var(--top), color-mix(in srgb, var(--low) 72%, var(--top)) 45%, color-mix(in srgb, var(--low) 48%, #2c0917) 74%, color-mix(in srgb, var(--low) 38%, #2c0917)); }
+@media (max-width: 819px) { .intro h1 { font-size: min(1.5rem, 6.6vw); } .intro .get { font-size: min(1rem, 4.7vw); } .ways { flex-wrap: wrap; } .links { gap: 0 1.6rem; } }

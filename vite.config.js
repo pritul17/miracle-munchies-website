@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { site } from './src/content/site.js';
+import printed from './src/content/menu.json' with { type: 'json' };
 import { days } from './src/lib/hours.js';
 
 // At launch, set these two on the live host: SITE_URL (her web address, ending in /) and LAUNCH=1 (lets Google list the site)
@@ -18,6 +19,10 @@ const business = () => ({
   openingHoursSpecification: site.hours.map((h, i) => h && { '@type': 'OpeningHoursSpecification', dayOfWeek: days[i], opens: h[0], closes: h[1] }).filter(Boolean),
 });
 
+// What people and simple readers see if scripts don't load: who, where, and for the menu page the whole menu
+const safe = (t) => t.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+const plain = (path) => `<main style="max-width:40rem;margin:auto;padding:1.5rem"><h1>Miracle Munchies</h1><p>100% eggless cakes and desserts in Ahmedabad.</p><p>${safe(site.address)}</p><p>${site.phones.map((p) => `<a href="tel:${p.replaceAll(' ', '')}">${p}</a>`).join(', ')}, <a href="https://wa.me/${site.whatsapp}">WhatsApp</a></p>${path.includes('menu') ? printed.map((c) => `<h2>${safe(c.name)}</h2>${c.groups.map((g) => `${g.name ? `<h3>${safe(g.name)}</h3>` : ''}<ul>${g.items.map((i) => `<li>${safe(i)}</li>`).join('')}</ul>`).join('')}`).join('') : ''}</main>`;
+
 const search = {
   name: 'search-setup',
   transformIndexHtml(html, { path }) {
@@ -32,6 +37,7 @@ const search = {
         { tag: 'link', attrs: { rel: 'canonical', href: at }, injectTo: 'head' },
         meta('og:type', 'website'), meta('og:site_name', site.name), meta('og:locale', 'en_IN'), meta('og:url', at), meta('og:title', title), meta('og:description', text),
         meta('og:image', `${SITE}share.jpg`), meta('og:image:width', '1200'), meta('og:image:height', '630'), meta('og:image:alt', 'Miracle Munchies, 100% eggless cakes and desserts in Ahmedabad'), meta('twitter:card', 'summary_large_image', 'name'),
+        { tag: 'noscript', children: plain(path), injectTo: 'body' },
         { tag: 'script', attrs: { type: 'application/ld+json' }, children: JSON.stringify(business()), injectTo: 'head' },
       ],
     };

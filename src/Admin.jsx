@@ -140,7 +140,7 @@ function Orders({ s, save, orders }) {
       {!list.length && <div className="none"><h2>{{ new: 'No new orders', confirmed: 'Nothing to make', ready: 'Nothing waiting', done: 'No finished orders yet' }[step]}</h2><p>{{ new: 'When someone sends a box or a cake design, it lands here.', confirmed: 'Accept a new order and it moves here.', ready: 'Orders you mark ready wait here for pick-up or delivery.', done: 'Orders you’ve handed over are kept here.' }[step]}</p></div>}
       <div className="slips">{list.map((o) => (
         <article key={o.ref} className="order">
-          <button type="button" className="order-head" onClick={() => setOpen(o.ref)} aria-label={`Open order ${o.ref}`}>
+          <button type="button" className="order-head" onClick={() => setOpen(o.ref)}>
             <Pic o={o} /><span><b>{o.name || title(o)}</b><span>{o.sample ? 'Sample order' : o.ref}, {ago(o.at)}</span></span>
             <em className={o.day === india().date && o.status !== 'done' ? 'soon' : ''}>{when(o.day)}</em>
           </button>

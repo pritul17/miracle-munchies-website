@@ -67,7 +67,7 @@ function Gifting() {
           <dl className="extras">{gifting.extras.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
           <Button href={wa(gifting.ask)} light>Ask about gifting</Button>
         </div>
-        <img src={url('cut/gifting.webp')} width="824" height="900" loading="lazy" alt={gifting.alt} />
+        <img src={url('cut/gifting.webp')} srcSet={`${url('cut/gifting-700.webp')} 700w, ${url('cut/gifting.webp')} 824w`} sizes="(max-width: 819px) 300px, 460px" width="824" height="900" loading="lazy" alt={gifting.alt} />
         {c && <div className="slip flat">
           <p className="slip-head">Gift boxes<span>{c.total} to choose from</span></p>
           <ul>{c.items.map((item) => <li key={item}><span>{item}<Loved c={c} item={item} /></span><Take small c={c} item={item} /></li>)}</ul>
