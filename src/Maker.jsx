@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { designer } from './content/site.js';
-import { Button, url } from './ui.jsx';
+import { Button, cakeSet, url } from './ui.jsx';
 
 const name = (id) => designer.styles.find((s) => s[0] === id)[1];
 
@@ -23,7 +23,7 @@ export default function Maker() {
         const [id, top, low, w, h] = shows[i];
         return (
           <div key={key} className={`coat ${key ? 'grows' : ''}`} style={{ '--top': top, '--low': low, '--x': `${x}px`, '--y': `${y}px` }}>
-            <div className="hold"><img src={url(`styles/${id}-cut.webp`)} width={w} height={h} loading="lazy" alt={i === at ? `${name(id)} cake` : ''} /></div>
+            <div className="hold"><img srcSet={cakeSet(id, w, h)} sizes="(max-width: 819px) 80vw, 540px" src={url(`styles/${id}-cut.webp`)} width={w} height={h} loading="lazy" alt={i === at ? `${name(id)} cake` : ''} /></div>
           </div>
         );
       })}
@@ -32,7 +32,7 @@ export default function Maker() {
         <div className="say"><p>{designer.text}</p><Button href={url(`design/#${shows[at][0]}`)} light>Start designing</Button></div>
         <div className="minis" role="group" aria-label="Cake styles">
           {shows.map(([id, top, low, w, h], i) => (
-            <button key={id} type="button" aria-pressed={i === at} onClick={(e) => pick(i, e)} style={{ '--top': top, '--low': low }}><span><img src={url(`styles/${id}-cut.webp`)} width={w} height={h} loading="lazy" alt="" /></span>{name(id)}</button>
+            <button key={id} type="button" aria-pressed={i === at} onClick={(e) => pick(i, e)} style={{ '--top': top, '--low': low }}><span><img src={url(`styles/${id}-cut-200.webp`)} width={w} height={h} loading="lazy" alt="" /></span>{name(id)}</button>
           ))}
         </div>
       </div>

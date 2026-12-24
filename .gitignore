@@ -1,6 +1,29 @@
 node_modules
 dist
-.env*
 .netlify
+
+# secrets
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account.json
+
+# computers, editors, tools
 .DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea
+.vscode
+.claude
+.agents
+skills-lock.json
+*.whl
+__pycache__
 *.log
+coverage
+tmp

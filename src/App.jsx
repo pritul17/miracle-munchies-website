@@ -13,35 +13,46 @@ import { Button, Sign, Star, url } from './ui.jsx';
 
 /* The pour, on a loop. It lies exactly over the picture of the finished cake; if it can't play (data saver, low
    power mode, reduced motion) the picture simply shows. It rests while it is off the screen. */
-function Pour() {
+const filmed = () => !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+function Pour({ stop }) {
   const [kind] = useState(() => (matchMedia('(max-width: 819px)').matches ? 'phone' : 'desk'));
-  const [show, setShow] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData);
+  const [go, setGo] = useState(false); // the film waits until the page itself has arrived
   const film = useRef(null);
   useEffect(() => {
+    if (document.readyState === 'complete') { setGo(true); return undefined; }
+    const f = () => setGo(true);
+    window.addEventListener('load', f);
+    return () => window.removeEventListener('load', f);
+  }, []);
+  useEffect(() => {
     const v = film.current;
-    if (!v) return undefined;
+    if (!v || !go) return undefined;
     v.muted = true; // React leaves this off the tag, and phones only autoplay muted films
-    const hide = () => setShow(false);
+    const hide = stop;
     const slow = setTimeout(() => { if (!v.currentTime) hide(); }, 7000);
     const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch((x) => { if (x.name === 'NotAllowedError') hide(); }); else v.pause(); });
     seen.observe(v.parentElement);
     const wide = matchMedia('(max-width: 819px)'); // turning a tablet changes the picture underneath
     wide.addEventListener('change', hide);
     return () => { clearTimeout(slow); seen.disconnect(); wide.removeEventListener('change', hide); };
-  }, []);
-  if (!show) return null;
-  return <video ref={film} className="pour" src={url(`hero/pour-${kind}-3.mp4`)} poster={url(`hero/start-${kind}-2.webp`)} muted loop autoPlay playsInline preload="auto" aria-hidden="true" tabIndex={-1} onError={() => setShow(false)} />;
+  }, [go]);
+  return <video ref={film} className="pour" src={go ? url(`hero/pour-${kind}-3.mp4`) : undefined} poster={url(`hero/start-${kind}-2.webp`)} muted loop autoPlay playsInline preload="auto" aria-hidden="true" tabIndex={-1} onError={stop} />;
 }
 
 /* The cake stands on a counter in window light. Everything is measured in --u, half the width of the cake. */
 function Hero() {
+  // The film covers the picture completely, so the picture is only fetched if the film can't play. The film's first
+  // frame stays up until the picture has arrived.
+  const [film, setFilm] = useState(filmed);
+  const [ready, setReady] = useState(false);
   return (
     <section className="hero" id="top">
-      <picture>
+      {!film && <picture>
         <source media="(max-width: 819px)" srcSet={`${url('hero/cake-phone-1100.webp')} 1100w, ${url('hero/cake-phone.webp')} 1840w`} sizes="180vw" width="1840" height="3020" />
-        <img src={url('hero/cake-3300.webp')} srcSet={`${url('hero/cake-1800.webp')} 1800w, ${url('hero/cake-3300.webp')} 3317w`} sizes="150vw" width="3317" height="1767" alt={hero.alt} fetchPriority="high" />
-      </picture>
-      <Pour />
+        <img src={url('hero/cake-3300.webp')} srcSet={`${url('hero/cake-1800.webp')} 1800w, ${url('hero/cake-3300.webp')} 3317w`} sizes="150vw" width="3317" height="1767" alt={hero.alt} fetchPriority="high" onLoad={() => setReady(true)} onError={() => setReady(true)} />
+      </picture>}
+      {(film || (!ready && filmed())) && <Pour stop={() => setFilm(false)} />}
+      {film && <p className="unseen">{hero.alt}</p>}
       <div className="inner">
         <div className="hero-text">
           <h1>{hero.title[0]} <span>{hero.title[1]}</span></h1>
@@ -122,7 +133,7 @@ export default function App() {
   return (
     <>
       <Header home />
-      <main className="home"><Hero /><Festival /><Showcase title={cravings.title} /><Maker /><Gifting /><How /><Studio /></main>
+      <main className="home" id="main"><Hero /><Festival /><Showcase title={cravings.title} /><Maker /><Gifting /><How /><Studio /></main>
       <Footer />
       <Box />
     </>

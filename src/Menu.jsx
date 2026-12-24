@@ -7,7 +7,7 @@ import { useArrive } from './lib/arrive.js';
 import Take, { Loved } from './Take.jsx';
 import { Box, Footer, Header, useGoToHash } from './shared.jsx';
 import { Cut, fit } from './Showcase.jsx';
-import { Catalogue, Choice } from './ui.jsx';
+import { Catalogue, Choice, glide } from './ui.jsx';
 
 /* The strip of category names that follows the page and marks where you are */
 function Strip() {
@@ -20,7 +20,7 @@ function Strip() {
   useEffect(() => {
     const strip = document.querySelector('.strip div');
     const link = strip.querySelector(`[href="#${now}"]`);
-    strip.scrollTo({ left: link.offsetLeft - strip.clientWidth / 2 + link.clientWidth / 2, behavior: 'smooth' });
+    strip.scrollTo({ left: link.offsetLeft - strip.clientWidth / 2 + link.clientWidth / 2, behavior: glide() });
   }, [now]);
   return (
     <nav className="strip" aria-label="Menu categories">
@@ -45,7 +45,12 @@ function Treat({ c, g, item }) {
 }
 
 export default function Menu() {
-  const [find, setFind] = useState('');
+  const [find, setFind] = useState(() => new URLSearchParams(location.search).get('find') || '');
+  useEffect(() => { // the search is part of the address, so it survives a reload and can be shared
+    const u = new URL(location.href);
+    if (find.trim()) u.searchParams.set('find', find.trim()); else u.searchParams.delete('find');
+    history.replaceState(null, '', u);
+  }, [find]);
   useGoToHash();
   useArrive();
   const q = find.trim().toLowerCase();
@@ -54,11 +59,11 @@ export default function Menu() {
   return (
     <>
       <Header page="menu" />
-      <main className="menu">
+      <main className="menu" id="main">
         <div className="intro">
           <h1>{menuText.title}</h1>
           <p>{menuText.intro}</p>
-          <label className="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500" /><path d="M16 16l4.500 4.500" /></svg><input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a treat: Biscoff, mango, Nutella" aria-label="Find a treat" /></label>
+          <label className="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500" /><path d="M16 16l4.500 4.500" /></svg><input type="search" name="find" autoComplete="off" enterKeyHint="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a treat: Biscoff, mango, Nutella" aria-label="Find a treat" /></label>
           <Catalogue className="get" />
         </div>
         <Strip />
@@ -80,7 +85,7 @@ export default function Menu() {
             </div>
           </section>
         ))}
-        {hits.every(([, l]) => !l.length) && <p className="nothing">Nothing called “{find}” on the menu. <a href={wa(`Hi Miracle Munchies! Can you make ${find}? `)} target="_blank" rel="noopener">Ask us if we can make it</a></p>}
+        {hits.every(([, l]) => !l.length) && <p className="nothing" role="status">Nothing called “{find}” on the menu. <a href={wa(`Hi Miracle Munchies! Can you make ${find}? `)} target="_blank" rel="noopener">Ask us if we can make it</a></p>}
       </main>
       <Footer />
       <Box bar />

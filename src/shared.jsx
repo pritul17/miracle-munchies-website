@@ -7,7 +7,7 @@ import { india } from './lib/hours.js';
 import GiftBox, { pieces } from './GiftBox.jsx';
 import { record, refFor } from './lib/orders.js';
 import { changed } from './lib/store.js';
-import { BoxIcon, Button, Choice, Sign, Stepper, WhatsAppIcon, url } from './ui.jsx';
+import { BoxIcon, Button, Choice, Logo, Sign, Stepper, WhatsAppIcon, glide, url } from './ui.jsx';
 
 export const hello = wa("Hi Miracle Munchies! I'd like to order ");
 
@@ -28,15 +28,17 @@ export function Header({ home, page }) {
   }, []);
   return (
     <>
+    <a className="skip" href="#main">Skip to the page</a>
     {changed() && <p className="trying">You’re seeing your own changes, on this device only.<a href={url('admin/')}>Back to the board</a></p>}
     {site.notice && <p className="news">{site.notice}</p>}
     <header className={`bar ${solid ? 'solid' : ''}`}>
-      <a className="brand" href={home ? '#top' : url('')} aria-label="Miracle Munchies home"><img src={url('brand/logo-rose.webp')} width="480" height="487" alt="Miracle Munchies, Addictively Delicious" /></a>
+      <a className="brand" href={home ? '#top' : url('')} aria-label="Miracle Munchies home"><Logo kind="rose" sizes="70px" /></a>
       <nav aria-label="Main">
         <a href={url('menu/')} aria-current={page === 'menu' ? 'page' : undefined}>Menu</a><a href={url('design/')} aria-current={page === 'design' ? 'page' : undefined}>Design<span>{'\u00a0a cake'}</span></a><a href={at('#gifting')}>Gifting</a><a href={at('#visit')}>Our studio</a>
       </nav>
       <button type="button" className="pill" onClick={openBox}><BoxIcon /><span><span>Your </span>box</span>{n ? <b key={n}>{n}<span className="unseen"> inside</span></b> : null}</button>
     </header>
+    <p className="unseen" role="status">{n ? `${n} ${n === 1 ? 'treat' : 'treats'} in your box` : ''}</p>
     </>
   );
 }
@@ -46,7 +48,7 @@ export function Footer() {
   return (
     <footer className="foot">
       <div className="inner">
-        <img src={url('brand/logo-white.webp')} width="480" height="487" loading="lazy" alt="Miracle Munchies, Addictively Delicious" />
+        <Logo kind="white" sizes="128px" loading="lazy" />
         <ul className="ways">{ways.map(([href, name, icon]) => <li key={name}><a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}><i>{icon}</i>{name}</a></li>)}</ul>
         <p className="links"><a href={url('miracle-munchies-menu.pdf')} download="Miracle Munchies menu.pdf">Download the menu</a><a href={site.rate} target="_blank" rel="noopener">Rate us on Google</a></p>
         <div className="fine"><p>{note}</p><a href="https://nyxtree.com/work/miracle-munchies" target="_blank" rel="noopener">Website by NyxTree</a></div>
@@ -87,7 +89,7 @@ export function Box({ bar }) {
   return (
     <>
       {bar && n ? (
-        <button type="button" className="tray" onClick={openBox}><BoxIcon /><span aria-live="polite"><b>{treats}</b> in your box</span><em>View box</em></button>
+        <button type="button" className="tray" onClick={openBox}><BoxIcon /><span><b>{treats}</b> in your box</span><em>View box</em></button>
       ) : <Chat />}
       <Up />
       <dialog id="box" ref={dialog} aria-label="Your box" onClick={(e) => { if (e.target === dialog.current) dialog.current.close(); }}>
@@ -118,10 +120,10 @@ export function Box({ bar }) {
               </div>
               <div className="when">
                 <Choice label="Pick-up or delivery" list={[['Pick-up', 'Pick-up'], ['Delivery', 'Delivery']]} value={how} set={setHow} />
-                <label>For which day?<input type="date" value={day} min={india().date} onChange={(e) => setDay(e.target.value)} /></label>
+                <label>For which day?<input type="date" name="day" autoComplete="off" value={day} min={india().date} onChange={(e) => setDay(e.target.value)} /></label>
               </div>
               <div className="finish">
-                <button type="button" className="button" onClick={() => { dialog.current.scrollTo({ top: 0, behavior: 'smooth' }); setWrap(true); }}><BoxIcon />Wrap my box</button>
+                <button type="button" className="button" onClick={() => { dialog.current.scrollTo({ top: 0, behavior: glide() }); setWrap(true); }}><BoxIcon />Wrap my box</button>
                 <p className="hint">Next, you send it to us on WhatsApp. <button type="button" onClick={clearBox}>Empty the box</button></p>
               </div>
             </>
@@ -146,7 +148,7 @@ function Up() {
     window.addEventListener('scroll', f, { passive: true });
     return () => window.removeEventListener('scroll', f);
   }, []);
-  const go = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  const go = () => window.scrollTo({ top: 0, behavior: glide() });
   return <button type="button" className={`up ${far ? 'on' : ''}`} onClick={go} aria-label="Back to top" inert={far ? undefined : true}><svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg></button>;
 }
 

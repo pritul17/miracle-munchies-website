@@ -702,3 +702,19 @@ main { position: relative; z-index: 0; }
 .fest { background: radial-gradient(50% 40% at 50% 46%, color-mix(in srgb, var(--glow) 32%, transparent), transparent 78%), linear-gradient(var(--top), color-mix(in srgb, var(--low) 72%, var(--top)) 45%, color-mix(in srgb, var(--low) 48%, #2c0917) 74%, color-mix(in srgb, var(--low) 38%, #2c0917)); }
 @media (max-width: 819px) { .intro h1 { font-size: min(1.5rem, 6.6vw); } .intro .get { font-size: min(1rem, 4.7vw); } .ways { flex-wrap: wrap; } .links { gap: 0 1.6rem; } }
 @media (min-width: 820px) and (max-width: 1240px) { .intro { grid-template-columns: auto minmax(0, 1fr) auto; } .intro p { display: none; } }
+
+/* ---------- Under the surface: nothing here changes how the pages look ---------- */
+:root { color-scheme: light; }
+a, button, input, select, label { touch-action: manipulation; }
+/* only shows when someone moves through the page with a keyboard */
+.skip { position: fixed; z-index: 90; left: 1rem; top: 0.6rem; padding: 0.7rem 1.2rem; border-radius: 10px; background: var(--ink); color: #fff; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+/* what is focused never hides under the header, the category strip or the box button */
+html:has(.menu) { scroll-padding-top: calc(var(--bar) + 48px); scroll-padding-bottom: 5.5rem; }
+.menu .group { scroll-margin-top: 0; }
+/* wrong addresses */
+.lost { display: grid; justify-items: center; align-content: center; gap: 1.2rem; min-height: 72svh; padding: 2.4rem 1.25rem; background: radial-gradient(60% 60% at 50% 45%, #84294a, transparent 80%), var(--wine); color: #fdeaec; text-align: center; }
+.lost .ghost { font-size: min(12cqw, 11vw, 7rem); line-height: 1; padding-bottom: 0.08em; }
+.lost img { width: min(60vw, 300px); margin-top: -1.2rem; filter: drop-shadow(0 26px 20px rgb(30 4 14 / 0.5)); }
+.lost :focus-visible { outline-color: #fff; }
+.brand img, .foot img { aspect-ratio: 480 / 487; }

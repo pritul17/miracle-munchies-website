@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import menu from './content/menu.js';
 import { tones } from './content/tones.js';
 import Take, { Loved } from './Take.jsx';
-import { Arrow, Catalogue, url } from './ui.jsx';
+import { Arrow, Catalogue, glide, url } from './ui.jsx';
 
 const N = menu.length;
 const wrap = (n) => ((n % N) + N) % N;
@@ -44,12 +44,13 @@ export default function Showcase({ title }) {
   const [at, setAt] = useState(0);
   const [stack, setStack] = useState([]); // open panels, newest last; the one before it stays while the new one grows
   const [busy, setBusy] = useState(false); // the visitor has taken over, so stop moving by itself
+  const [held, setHeld] = useState(false); // resting while someone points at it or tabs through it
   const stage = useRef(null);
   const drag = useRef(null);
   const open = stack.length > 0;
 
   useEffect(() => {
-    if (busy || open || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (busy || held || open || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     let timer;
     const seen = new IntersectionObserver(([e]) => {
       clearInterval(timer);
@@ -57,7 +58,7 @@ export default function Showcase({ title }) {
     }, { threshold: 0.5 });
     seen.observe(stage.current);
     return () => { clearInterval(timer); seen.disconnect(); };
-  }, [busy, open]);
+  }, [busy, held, open]);
 
   const go = (n) => { setBusy(true); setAt(wrap(n)); };
   const show = (c, e) => {
@@ -67,7 +68,7 @@ export default function Showcase({ title }) {
     setAt(menu.indexOf(c));
     setStack((l) => [...l.slice(-1), { c, from: [b.left + b.width / 2 - s.left, b.top + b.height / 2 - s.top], key: Date.now() }]);
     setTimeout(() => setStack((l) => l.slice(-1)), 950);
-    if (innerWidth < 820) setTimeout(() => stage.current.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    if (innerWidth < 820) setTimeout(() => stage.current.scrollIntoView({ behavior: glide(), block: 'start' }), 60);
   };
   const close = () => { setStack([]); setTimeout(() => stage.current.querySelector('.tall[data-d="0"]')?.focus({ preventScroll: true }), 30); };
 
@@ -82,7 +83,7 @@ export default function Showcase({ title }) {
   };
 
   return (
-    <section className={`show ${open ? 'open' : ''}`} id="cravings">
+    <section className={`show ${open ? 'open' : ''}`} id="cravings" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
       <div className="show-head">
         <h2>{title}</h2>
         <div className="arrows">

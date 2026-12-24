@@ -7,7 +7,7 @@ import { days, india, status } from './lib/hours.js';
 import { useOrders } from './lib/orders.js';
 import { change, changed, reset, undo, useStore } from './lib/store.js';
 import { FestivalBand } from './Festival.jsx';
-import { Star, url } from './ui.jsx';
+import { Star, glide, url } from './ui.jsx';
 
 /* Nakshi's board. A preview for now: everything works, but it is kept on this device only (see lib/store.js). */
 
@@ -199,8 +199,8 @@ function MenuTab({ s, save }) {
   const swapKey = (from, to) => Object.fromEntries(['hidden', 'sold', 'loved'].filter((f) => s[f]).map((f) => [f, s[f].flatMap((k) => (k === from ? (to ? [to] : []) : [k]))]));
   return (
     <>
-      <div className="top"><h1>Menu</h1><input type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find anything" aria-label="Find on the menu" /></div>
-      {!q && <div className="cats" role="group" aria-label="Category">{menu.map((x) => <button key={x.id} type="button" aria-pressed={x.id === at} onClick={(e) => { setAt(x.id); e.currentTarget.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }}><Thumb id={x.id} photo={s.photos?.[x.id]} />{x.name}</button>)}</div>}
+      <div className="top"><h1>Menu</h1><input type="search" name="find" autoComplete="off" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find anything" aria-label="Find on the menu" /></div>
+      {!q && <div className="cats" role="group" aria-label="Category">{menu.map((x) => <button key={x.id} type="button" aria-pressed={x.id === at} onClick={(e) => { setAt(x.id); e.currentTarget.scrollIntoView({ behavior: glide(), inline: 'center', block: 'nearest' }); }}><Thumb id={x.id} photo={s.photos?.[x.id]} />{x.name}</button>)}</div>}
       {show.map((cat) => cat.groups.map((g, gi) => {
         const list = g.items.map((item, i) => [item, i]).filter(([item]) => !q || item.toLowerCase().includes(q));
         if (q && !list.length) return null;
@@ -353,8 +353,8 @@ function Shop({ s, save }) {
       </section>
       <section className="panel-card"><h2>A line at the top of the website</h2><label className="field">Message<input value={shop.notice || ''} maxLength={90} placeholder="For example: Diwali orders close on Friday" onChange={(e) => put({ notice: e.target.value })} /></label><p className="quiet">Leave it empty to show nothing.</p></section>
       <section className="panel-card"><h2>Contact</h2>
-        <div className="two">{shop.phones.map((p, i) => <label key={i} className="field">{i ? 'Second phone' : 'Phone'}<input type="tel" value={p} onChange={(e) => put({ phones: shop.phones.map((x, j) => (j === i ? e.target.value : x)) })} /></label>)}</div>
-        <label className="field">Address<textarea rows={3} value={shop.address} onChange={(e) => put({ address: e.target.value })} /></label>
+        <div className="two">{shop.phones.map((p, i) => <label key={i} className="field">{i ? 'Second phone' : 'Phone'}<input type="tel" maxLength={20} autoComplete="off" value={p} onChange={(e) => put({ phones: shop.phones.map((x, j) => (j === i ? e.target.value : x)) })} /></label>)}</div>
+        <label className="field">Address<textarea rows={3} maxLength={240} value={shop.address} onChange={(e) => put({ address: e.target.value })} /></label>
         <p className="quiet">Orders go to WhatsApp on +91 99045 35542. Ask NyxTree to change that number.</p>
       </section>
     </>

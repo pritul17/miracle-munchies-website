@@ -1,6 +1,14 @@
 // Picture addresses, so the site also works from a sub-folder
 export const url = (path) => `${import.meta.env.BASE_URL}${path}`;
 
+// 'smooth' unless the visitor has asked their device for less movement
+export const glide = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+
+// Her logo, light enough for the small sizes it is shown at
+export const Logo = ({ kind, sizes, ...rest }) => <img src={url(`brand/logo-${kind}.webp`)} srcSet={`${url(`brand/logo-${kind}-240.webp`)} 240w, ${url(`brand/logo-${kind}.webp`)} 480w`} sizes={sizes} width="480" height="487" alt="Miracle Munchies, Addictively Delicious" {...rest} />;
+// A cut-out cake, in the size the screen needs
+export const cakeSet = (id, w, h) => `${url(`styles/${id}-cut-640.webp`)} ${Math.round((640 * w) / Math.max(w, h))}w, ${url(`styles/${id}-cut.webp`)} ${w}w`;
+
 // The four-point star from her logo
 export const Star = () => <svg className="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7.6 4.4 11 12 12-7.600 1-11 4.400-12 12-1-7.600-4.400-11-12-12C7.600 11 11 7.600 12 0z" fill="currentColor" /></svg>;
 

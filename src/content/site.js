@@ -53,6 +53,8 @@ export const designer = {
     ['rustic', 'Rustic rose'], ['gold', 'Golden celebration'], ['kids', 'Doughnut party'], ['wedding', 'Wedding tiers'],
     ['citrus', 'Orange and spice'], ['forest', 'Cherries and chocolate'], ['candy', 'Candy drip'],
   ],
+  // picture shapes of the cut-outs: [width, height]
+  sizes: { berries: [1000, 757], candy: [1000, 604], chocolate: [1000, 939], citrus: [1000, 983], flowers: [862, 662], forest: [1000, 827], gold: [818, 824], kids: [1000, 774], macarons: [879, 887], rustic: [936, 985], wedding: [726, 1000] },
   // the colour behind each one on the Design page: [top, bottom]
   coats: {
     berries: ['#7c2038', '#b5566c'], macarons: ['#8c2f57', '#d17a9a'], flowers: ['#4b2f63', '#9775ae'], chocolate: ['#3a1a14', '#8c5745'], rustic: ['#3d4a33', '#7d8a68'], gold: ['#5b3413', '#ab7a3b'],
