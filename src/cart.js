@@ -1,9 +1,12 @@
 import { useSyncExternalStore } from 'react';
+import menu from './content/menu.js';
 
 // "Your box": what the visitor has picked, kept on their own phone so it survives moving between pages.
 // Each entry is "category|item": how many.
 const KEY = 'mm-box';
-const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+// things that have left the menu since the last visit are dropped
+const known = new Set(menu.flatMap((c) => c.all.map((i) => `${c.id}|${i}`)));
+const read = () => { try { return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(KEY)) || {}).filter(([k]) => known.has(k))); } catch { return {}; } };
 let box = typeof window === 'undefined' ? {} : read();
 const ears = new Set();
 const tell = () => ears.forEach((f) => f());

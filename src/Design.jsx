@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import menu from './content/menu.json';
+import menu from './content/menu.js';
 import { designer, wa } from './content/site.js';
 import { Box, Footer, Header } from './shared.jsx';
 import { Button, Choice, url } from './ui.jsx';
@@ -82,7 +82,7 @@ export default function Design() {
               <label className="wide">Words on the cake<input type="text" maxLength="24" value={words} placeholder="Happy Birthday" onChange={(e) => setWords(e.target.value)} /></label>
               <label>Occasion<select value={occasion} onChange={(e) => setOccasion(e.target.value)}>{occasions.map((o) => <option key={o}>{o}</option>)}</select></label>
               <label>How many people?<select value={size} onChange={(e) => setSize(e.target.value)}><option value="">Not sure yet</option>{people.map((o) => <option key={o}>{o}</option>)}</select></label>
-              <label className="wide">Flavour<select value={flavour} onChange={(e) => setFlavour(e.target.value)}><option value="">Suggest one for me</option>{menu[0].items.map((o) => <option key={o}>{o}</option>)}</select></label>
+              <label className="wide">Flavour<select value={flavour} onChange={(e) => setFlavour(e.target.value)}><option value="">Suggest one for me</option>{menu[0].groups.map((g) => <optgroup key={g.name} label={g.name}>{g.items.map((o) => <option key={o}>{o}</option>)}</optgroup>)}</select></label>
             </div>
             <div><Button href={wa(text)}>Send my design</Button><p className="hint">{photo ? 'WhatsApp opens with your design. Attach your photo in the same chat.' : designer.note}</p></div>
           </form>

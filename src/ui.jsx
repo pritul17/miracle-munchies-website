@@ -29,7 +29,7 @@ export function Choice({ label, list, value, set, kind = 'tabs' }) {
         <button key={id} type="button" aria-pressed={value === id} aria-label={name} title={kind === 'tabs' ? undefined : name} onClick={() => set(id)}>
           {kind === 'dots' && <i className={colour ? '' : 'none'} style={colour ? { background: colour } : undefined} />}
           {kind === 'picks' && <img src={url(`styles/${id}-240.webp`)} width="240" height="240" alt="" />}
-          {kind === 'tabs' && name}
+          {(kind === 'tabs' || kind === 'sizes') && name}
         </button>
       ))}
     </div>
@@ -48,7 +48,7 @@ export function Stepper({ name, n, set, small }) {
   );
 }
 
-// The printed menu. tools/catalogue.py makes it again after menu.json changes.
+// Nakshi's own printed menu, exactly as she made it
 export const Catalogue = ({ className }) => (
   <a className={className} href={url('miracle-munchies-menu.pdf')} download="Miracle Munchies menu.pdf">
     <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg><span>Download<span> the menu</span></span>

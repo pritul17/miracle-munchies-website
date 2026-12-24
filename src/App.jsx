@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import menu from './content/menu.json';
+import menu from './content/menu.js';
 import { cravings, gifting, hero, how, nakshi, promise, site, visit, wa } from './content/site.js';
 import { Box, Footer, Header, useGoToHash } from './shared.jsx';
 import Maker from './Maker.jsx';
@@ -61,11 +61,12 @@ function Gifting() {
         <div className="say">
           <h2>{gifting.title}</h2>
           <p>{gifting.text}</p>
+          <dl className="extras">{gifting.extras.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
           <Button href={wa(gifting.ask)} light>Ask about gifting</Button>
         </div>
         <img src={url('cut/gifting.webp')} width="824" height="900" loading="lazy" alt={gifting.alt} />
         <div className="slip flat">
-          <p className="slip-head">Gift boxes<span>{c.items.length} to choose from</span></p>
+          <p className="slip-head">Gift boxes<span>{c.total} to choose from</span></p>
           <ul>{c.items.map((item) => { const k = `gifting|${item}`; return <li key={k}><span>{item}</span><Stepper small name={item} n={box[k] || 0} set={(n) => setQty(k, n)} /></li>; })}</ul>
           <a href={url('menu/#gifting')}>See it on the menu</a>
         </div>
@@ -95,10 +96,14 @@ function Studio() {
           <p className="lead">{visit.text}</p>
           <figure id="nakshi">
             <img src={url('nakshi.webp')} width="740" height="716" loading="lazy" alt="Nakshi Shah in her white chef’s jacket, smiling" />
-            <div><blockquote>“{visit.quote}”</blockquote><figcaption>{nakshi.placeholder} <em>{nakshi.todo}</em></figcaption></div>
+            <div><blockquote>“{visit.quote}”</blockquote><figcaption><b>{nakshi.name}</b>{nakshi.role}</figcaption></div>
           </figure>
-          <dl>{visit.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-          <div className="calls"><Button href={wa(visit.ask)} light>Plan a visit</Button><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></div>
+          <p className="story">{nakshi.story}</p>
+          <dl>
+            <div><dt>Where</dt><dd>{site.address}</dd></div>
+            <div><dt>Call or WhatsApp</dt><dd>{site.phones.map((p) => <a key={p} href={`tel:${p.replaceAll(' ', '')}`}>{p}</a>)}</dd></div>
+          </dl>
+          <div className="calls"><Button href={wa(visit.ask)} light>Plan a visit</Button><a href={site.map} target="_blank" rel="noopener">Open in Google Maps</a></div>
         </div>
         <dl className="promises">{promise.points.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
       </div>

@@ -2,10 +2,11 @@
 export const site = {
   name: 'Miracle Munchies',
   whatsapp: '919904535542',
-  phone: '+91 99045 35542',
-  email: 'miracle.munchies21@gmail.com',
+  phones: ['+91 99045 35542', '+91 87585 88332'],
+  email: 'miraclemunchies7@gmail.com',
   instagram: 'https://www.instagram.com/miracle_munchies/',
-  area: 'Ahmedabad, Gujarat',
+  address: 'Shop No. 30, First floor, Vraj Vihar 3, Prernatirth Derasar Rd, Jodhpur Village, Ahmedabad, Gujarat 380015',
+  map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Vraj Vihar 3, Prernatirth Derasar Rd, Jodhpur Village, Ahmedabad, Gujarat 380015'),
 };
 
 export const wa = (text) =>
@@ -46,7 +47,7 @@ export const designer = {
   styles: [
     ['berries', 'Berries and drip'], ['macarons', 'Macarons and roses'], ['flowers', 'Fresh flowers'], ['chocolate', 'Chocolate drip'],
     ['rustic', 'Rustic rose'], ['gold', 'Golden celebration'], ['kids', 'Doughnut party'], ['wedding', 'Wedding tiers'],
-    ['citrus', 'Orange and spice'], ['forest', 'Black Forest'], ['candy', 'Candy drip'],
+    ['citrus', 'Orange and spice'], ['forest', 'Cherries and chocolate'], ['candy', 'Candy drip'],
   ],
   // the ones that float on the home page: [style id, top colour, bottom colour, picture width, height] ({id}-cut.webp)
   shows: [
@@ -62,19 +63,19 @@ export const designer = {
   people: ['Up to 10 people', '10 to 20 people', '20 to 40 people', 'More than 40 people'],
 };
 
-// PLACEHOLDER: address and hours. The photo and the quote are from Nakshi's Instagram post of 29 September.
+// The photo and the quote are from Nakshi's Instagram post of 29 September. Opening hours aren't known yet, so visitors are asked to message first.
 export const visit = {
   title: 'Visit our studio',
-  text: 'Come and see what’s baking, talk through your cake with Nakshi, or pick up your order.',
+  text: 'Talk through your cake with Nakshi or pick up your order. Message us before you come.',
   quote: 'When your dream finally becomes a place you can walk into.',
-  facts: [['Where', 'Studio address goes here, Ahmedabad'], ['Open', 'Days and hours go here']],
   ask: "Hi Miracle Munchies! I'd like to visit the studio. When is a good time? ",
   alt: 'Nakshi at the counter of her studio, beside a lit arch with the Miracle Munchies name on it',
 };
 
 export const gifting = {
   title: 'Gifts they’ll open first',
-  text: 'Cookies, brownies, tea cakes and chocolates, boxed for festivals, celebrations and offices. Tell us how many you need and when.',
+  text: 'Brownies, cookies, tea cakes and desserts, boxed for your clients, your team or your guests.',
+  extras: [['Custom Branding', 'Logo stickers, cards, tags'], ['Custom Menus', 'Choose your flavours, products & budget'], ['Bulk Orders', 'Tell us how many and when']],
   ask: "Hi Miracle Munchies! I'd like to order gift boxes. How many and for when: ",
   alt: 'Open rose gift box tied with an ivory ribbon, filled with cookies, truffles and brownies',
 };
@@ -88,9 +89,9 @@ export const how = {
   ],
 };
 
-// PLACEHOLDER: her story, in her own words.
+// From her printed menu
 export const nakshi = {
-  title: 'Baked by Nakshi',
-  placeholder: 'Nakshi Shah runs Miracle Munchies from her baking studio in Ahmedabad.',
-  todo: 'Her story, in her own words, goes here.',
+  name: 'Chef Nakshi Shah',
+  role: 'Founder, Miracle Munchies. Diploma in Culinary Arts & Pâtisserie, AHLEI Certified.',
+  story: 'Chef Nakshi Shah is the founder behind Miracle Munchies, bringing together her passion for culinary arts, creativity and thoughtfully crafted food. She continues to turn her love for baking into creations made to be remembered.',
 };

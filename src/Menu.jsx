@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import menu from './content/menu.json';
-import { menuText, wa } from './content/site.js';
+import menu, { sized } from './content/menu.js';
+import { gifting, menuText, wa } from './content/site.js';
 import { tones } from './content/tones.js';
 import { setQty, useBox } from './cart.js';
 import { Box, Footer, Header, useGoToHash } from './shared.jsx';
 import { Cut, fit } from './Showcase.jsx';
-import { Catalogue, Stepper } from './ui.jsx';
+import { Catalogue, Choice, Stepper } from './ui.jsx';
 
 /* The strip of category names that follows the page and marks where you are */
 function Strip() {
@@ -27,12 +27,29 @@ function Strip() {
   );
 }
 
-export default function Menu() {
+/* One thing on the menu. Where it comes in sizes, pick the size first. */
+function Treat({ c, g, item }) {
   const box = useBox();
+  const [size, setSize] = useState(g.sizes?.[0]);
+  const label = size ? sized(item, g, size) : item;
+  const k = `${c.id}|${label}`;
+  const n = box[k] || 0;
+  const any = n || g.sizes?.some((s) => box[`${c.id}|${sized(item, g, s)}`]);
+  return (
+    <li className={any ? 'in' : ''}>
+      <h3>{item}</h3>
+      {g.sizes && <Choice kind="sizes" label={`Size of ${item}`} list={g.sizes.map((s) => [s, s])} value={size} set={setSize} />}
+      <Stepper name={label} n={n} set={(v) => setQty(k, v)} />
+    </li>
+  );
+}
+
+export default function Menu() {
   const [find, setFind] = useState('');
   useGoToHash();
   const q = find.trim().toLowerCase();
-  const hits = menu.map((c) => [c, c.items.filter((i) => !q || i.toLowerCase().includes(q) || c.name.toLowerCase().includes(q))]);
+  const has = (t) => t.toLowerCase().includes(q);
+  const hits = menu.map((c) => [c, c.groups.map((g) => ({ ...g, items: g.items.filter((i) => !q || has(i) || has(c.name) || (g.name && has(g.name))) })).filter((g) => g.items.length)]);
   return (
     <>
       <Header page="menu" />
@@ -44,25 +61,22 @@ export default function Menu() {
           <Catalogue className="get" />
         </div>
         <Strip />
-        {hits.map(([c, items]) => (
-          <section key={c.id} id={c.id} className="group" hidden={!items.length} style={{ '--top': tones[c.id][0], '--low': tones[c.id][1] }}>
+        {hits.map(([c, groups]) => (
+          <section key={c.id} id={c.id} className="group" hidden={!groups.length} style={{ '--top': tones[c.id][0], '--low': tones[c.id][1] }}>
             <div className="poster">
               <h2 className="ghost" style={{ '--fs': fit(c.name) }}>{c.name}</h2>
               <Cut id={c.id} lazy={c !== menu[0]} />
-              <p>{c.items.length} to choose from</p>
+              <p>{c.total} to choose from</p>
             </div>
-            <ul className="treats">
-              {items.map((item) => {
-                const k = `${c.id}|${item}`;
-                const n = box[k] || 0;
-                return (
-                  <li key={k} className={n ? 'in' : ''}>
-                    <h3>{item}</h3>
-                    <Stepper name={item} n={n} set={(v) => setQty(k, v)} />
-                  </li>
-                );
-              })}
-            </ul>
+            <div>
+              {groups.map((g) => (
+                <div key={g.name || c.id} className="kind">
+                  {g.name && <h3 className="kind-name">{g.name}{g.sizes && <span>{g.sizes.join(' / ')}</span>}</h3>}
+                  <ul className="treats">{g.items.map((item) => <Treat key={item} c={c} g={g} item={item} />)}</ul>
+                </div>
+              ))}
+              {c.id === 'gifting' && <dl className="extras">{gifting.extras.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>}
+            </div>
           </section>
         ))}
         {hits.every(([, l]) => !l.length) && <p className="nothing">Nothing called “{find}” on the menu. <a href={wa(`Hi Miracle Munchies! Can you make ${find}? `)} target="_blank" rel="noopener">Ask us if we can make it</a></p>}

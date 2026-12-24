@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import menu from './content/menu.json';
+import menu from './content/menu.js';
 import { tones } from './content/tones.js';
 import { clearBox, count, setQty, useBox } from './cart.js';
 import { note, site, wa } from './content/site.js';
@@ -39,10 +39,10 @@ export function Footer() {
       <div className="inner">
         <img src={url('brand/logo-white.webp')} width="480" height="487" loading="lazy" alt="Miracle Munchies, Addictively Delicious" />
         <address>
-          <a href={`tel:+${site.whatsapp}`}>{site.phone}</a>
+          {site.phones.map((p) => <a key={p} href={`tel:${p.replaceAll(' ', '')}`}>{p}</a>)}
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
-          <span>{site.area}</span>
+          <a className="place" href={site.map} target="_blank" rel="noopener">{site.address}</a>
         </address>
         <div className="fine">
           <a href={url('miracle-munchies-menu.pdf')} download="Miracle Munchies menu.pdf">Download the menu (PDF)</a>
@@ -63,7 +63,7 @@ export function Box({ bar }) {
   const [how, setHow] = useState('Pick-up');
   const [day, setDay] = useState('');
   const dialog = useRef(null);
-  const groups = menu.map((c) => [c, c.items.filter((i) => box[`${c.id}|${i}`])]).filter(([, l]) => l.length);
+  const groups = menu.map((c) => [c, c.all.filter((i) => box[`${c.id}|${i}`])]).filter(([, l]) => l.length);
   const nice = day && new Date(`${day}T12:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'long' });
   const text = `Hi Miracle Munchies! I'd like to order:\n${groups.map(([c, l]) => `\n${c.name}\n${l.map((i) => `${box[`${c.id}|${i}`]} x ${i}`).join('\n')}`).join('\n')}\n\n${how}${nice ? ` on ${nice}` : ''}. Please tell me the price and when it can be ready.`;
   return (

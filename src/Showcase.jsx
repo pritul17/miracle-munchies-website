@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import menu from './content/menu.json';
+import menu from './content/menu.js';
 import { tones } from './content/tones.js';
 import { setQty, useBox } from './cart.js';
 import { Arrow, Catalogue, Stepper, url } from './ui.jsx';
@@ -20,17 +20,20 @@ function Panel({ c, from, onNext, onClose, live }) {
   useEffect(() => { if (live) shut.current?.focus({ preventScroll: true }); }, [live]);
   return (
     <div className="panel" style={{ ...paint(c.id), '--x': `${from[0]}px`, '--y': `${from[1]}px` }} inert={live ? undefined : true}>
-      <h3 className="ghost">{c.name}</h3>
+      <h3 className="ghost" style={{ '--n': c.name.length }}>{c.name}</h3>
       <Cut id={c.id} className="big" sizes="640px" />
       <div className="slip">
-        <p className="slip-head">{c.name}<span>{c.items.length} to choose from</span></p>
+        <p className="slip-head">{c.name}<span>{c.total} to choose from</span></p>
         <ul tabIndex={0} aria-label={`${c.name} to choose from`}>
-          {c.items.map((item) => {
-            const k = `${c.id}|${item}`;
-            return <li key={k}><span>{item}</span><Stepper small name={item} n={box[k] || 0} set={(n) => setQty(k, n)} /></li>;
-          })}
+          {c.groups.filter((g) => !g.sizes).flatMap((g) => [
+            g.name && <li key={g.name} className="sub">{g.name}</li>,
+            ...g.items.map((item) => {
+              const k = `${c.id}|${item}`;
+              return <li key={k}><span>{item}</span><Stepper small name={item} n={box[k] || 0} set={(n) => setQty(k, n)} /></li>;
+            }),
+          ])}
         </ul>
-        <a href={url(`menu/#${c.id}`)}>See it on the menu</a>
+        <a href={url(`menu/#${c.id}`)}>{c.more ? 'Mini bites and tins on the menu' : 'See it on the menu'}</a>
       </div>
       <button type="button" className="next" onClick={(e) => onNext(next, e)}>
         <Cut id={next.id} sizes="100px" />
