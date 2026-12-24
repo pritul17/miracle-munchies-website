@@ -1,6 +1,6 @@
 // Opening hours. The shop's clock is always India's, wherever the visitor is.
 export const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const clock = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'AM' : 'PM'}`; };
+const clock = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}${m ? `:${String(m).padStart(2, '0')}` : ''}\u00a0${h < 12 ? 'AM' : 'PM'}`; };
 export const span = (d) => (d ? `${clock(d[0])} to ${clock(d[1])}` : 'Closed');
 
 export function india(at = new Date()) {
